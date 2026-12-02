@@ -49,7 +49,30 @@ Déclinaisons du pack, mêmes outils et même prix :
 | Migration d'hébergement ou de domaine | 190 € | 2 h |
 | Organisation documentaire, tableau de suivi des prospects | à partir de 290 € | 3,5 h |
 | Charte d'usage de l'IA (TPE de 5 personnes et plus) | 390 € | 5 h |
-| Intervention ponctuelle | 85 €/h, par demi-heure | — |
+
+## Interventions ponctuelles (grille unique)
+
+Ajoutée le 02/12/2026. Cette grille sert aussi pour les dépassements d'abonnement.
+
+| Format | Prix HT | Équivalent horaire | Conditions |
+| --- | --- | --- | --- |
+| Petite intervention | 50 € | 100 €/h | Jusqu'à 30 min, à distance, **dossier connu** : un site ou des outils que j'ai réalisés ou que j'entretiens, ou un client déjà vu en visite ou en bilan |
+| Intervention | 150 € | 75 €/h | Jusqu'à 2 h. C'est le minimum pour un dossier que je ne connais pas : la prise de connaissance est incluse |
+| Demi-journée | 300 € | 75 €/h | Environ 4 h, sur place ou à distance : chantier, prise en main, atelier individuel |
+| Journée (TJM) | 550 € | ~79 €/h | Environ 7 h : conseil, mise en place, accompagnement d'équipe |
+| Hors jours ouvrés | +50 % | — | Seulement sur accord préalable |
+
+**Pourquoi 550 € par jour.**
+- **Marché** : un développeur web indépendant facture couramment entre 350 et 500 € par jour, et un consultant entre 500 et 800 €. Le double profil business et web justifie le haut de la première fourchette.
+- **Image** : en dessous de 450 €, le prix envoie un signal « petit prix » aux dirigeants de TPE.
+- **TVA** : en franchise en base, 550 € HT = 550 € payés. Un concurrent assujetti au même prix HT coûte 660 € TTC à un client qui ne récupère pas la TVA.
+- **Méthode** : on ajustera après 5 à 10 journées vendues. Si personne ne discute le prix, c'est qu'il est trop bas.
+
+**Pourquoi 50 € et pas 40 €.**
+- 50 € pour 30 min, c'est 100 €/h. Le petit format paie la mise en route et l'interruption : il doit coûter plus cher à l'heure que le reste.
+- 50 €, c'est aussi environ le prix d'un mois d'Entretien (49 €). Une seule petite intervention coûte autant qu'un mois d'abonnement, qui en inclut une chaque mois : l'argument de vente de l'abonnement est tout trouvé.
+
+Les ateliers intra-entreprise restent à 690 € la demi-journée et 1 190 € la journée : leur prix inclut la préparation, les supports et l'évaluation.
 
 ## Déplacements
 

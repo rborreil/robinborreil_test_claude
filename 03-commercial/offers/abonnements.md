@@ -19,7 +19,7 @@ Version 2 du 25/11/2026. Elle passe de 4 formules à 2 formules publiques plus l
 
 - Décompte par demi-heure, noté dans un tableau partagé avec le client.
 - Le temps non utilisé n'est pas reporté. En contrepartie, l'Accompagnement prévoit un point trimestriel qui sert à l'utiliser utilement.
-- Au-delà du temps inclus : 85 €/h, après accord écrit (un email suffit).
+- Au-delà du temps inclus : grille des interventions ponctuelles (50 € jusqu'à 30 min, 150 € jusqu'à 2 h), après accord écrit (un email suffit).
 - Une demande de plus de 2 h fait l'objet d'un devis.
 
 ## Exclus de toutes les formules

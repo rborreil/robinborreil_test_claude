@@ -39,7 +39,7 @@ Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert 
 
 ## Accueil en 8 sections
 
-1. **Accroche** : « Plus de clients, moins de temps perdu. », sous-titre, bouton « Demander une visite gratuite », téléphone, photo réelle.
+1. **Accroche** : « Plus de clients, moins de temps perdu. », sous-titre, bouton « Demander une visite gratuite », téléphone, zone (Pays basque, déplacements en Île-de-France, à Bordeaux, Toulouse et Montpellier, à distance partout en France), photo réelle.
 2. **Vous vous reconnaissez ?** : 4 situations dans les mots du client.
 3. **Les offres** : les 4 produits avec leur prix, plus une ligne sur les abonnements. Elle remplace les anciennes sections « Trois façons de travailler », « Méthode » et « Tarifs ».
 4. **Comment ça se passe** : 3 étapes (visite gratuite → proposition à prix fixe → mise en place et suivi).

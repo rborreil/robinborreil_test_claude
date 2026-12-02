@@ -14,7 +14,8 @@ J'aide les artisans, les restaurants et les petites entreprises du Pays basque �
 | Sous-titre | Site internet, fiche Google et outils simples pour les artisans, restaurants et petites entreprises du Pays basque. Je viens chez vous, je regarde comment vous travaillez, et je ne vous propose que ce qui sert. |
 | Promesse | Un seul interlocuteur, des prix fixes, et quelqu'un qui décroche après la livraison. |
 | Signature courte | Partenaire numérique des petites entreprises · Pays basque |
-| Zone | Basé au Pays basque. J'interviens dans toute la France à distance, et sur place en Île-de-France, à Bordeaux, Toulouse et Montpellier. |
+| Zone (affichée dans l'accroche du site) | Basé au Pays basque. Je me déplace aussi en Île-de-France, à Bordeaux, Toulouse et Montpellier, et j'interviens à distance partout en France. |
+| Parcours | Diplômé de l'ESSEC (BBA), d'abord en gestion de projet, puis formé au développement web par la formation continue. On dit « formation continue », jamais « reconversion ». |
 
 **Pourquoi ce changement** : l'ancienne accroche (« Le web, l'IA et les bons outils, au service de votre activité. Pas l'inverse. ») décrivait des moyens. La nouvelle annonce deux résultats que tout dirigeant de petite entreprise reconnaît, et le sous-titre dit pour qui, où et comment.
 
@@ -22,7 +23,7 @@ J'aide les artisans, les restaurants et les petites entreprises du Pays basque �
 
 1. **Je viens chez vous.** Une première visite de 45 min, gratuite, sur place au Pays basque. Preuve : c'est la porte d'entrée affichée partout.
 2. **Prix fixes et limites écrites.** Quatre produits à prix public, des abonnements à temps inclus, la réversibilité garantie. Preuve : la page Tarifs.
-3. **Le business avant l'outil.** Formation ESSEC (BBA) et gestion de projet : on parle de chantiers, de couverts, de clients, avant de parler de technique. Et parfois la réponse est de ne rien acheter. Preuve : le bilan comporte une rubrique « Ce que je vous déconseille ».
+3. **Le business avant l'outil.** Formation ESSEC (BBA), gestion de projet, puis développement web par la formation continue : on parle de chantiers, de couverts, de clients, avant de parler de technique. Et parfois la réponse est de ne rien acheter. Preuve : le bilan comporte une rubrique « Ce que je vous déconseille ».
 
 ## Ce qui passe au second plan
 
