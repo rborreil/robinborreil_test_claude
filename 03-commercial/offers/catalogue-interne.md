@@ -63,7 +63,7 @@ Ajoutée le 02/12/2026. Cette grille sert aussi pour les dépassements d'abonnem
 | Hors jours ouvrés | +50 % | — | Seulement sur accord préalable |
 
 **Pourquoi 550 € par jour.**
-- **Marché** : un développeur web indépendant facture couramment entre 350 et 500 € par jour, et un consultant entre 500 et 800 €. Le double profil business et web justifie le haut de la première fourchette.
+- **Marché** : un développeur web indépendant facture couramment entre 350 et 500 € par jour, et un consultant entre 500 et 800 € (ordres de grandeur à vérifier sur Malt et auprès de confrères locaux). Le double profil business et web justifie le haut de la première fourchette.
 - **Image** : en dessous de 450 €, le prix envoie un signal « petit prix » aux dirigeants de TPE.
 - **TVA** : en franchise en base, 550 € HT = 550 € payés. Un concurrent assujetti au même prix HT coûte 660 € TTC à un client qui ne récupère pas la TVA.
 - **Méthode** : on ajustera après 5 à 10 journées vendues. Si personne ne discute le prix, c'est qu'il est trop bas.
