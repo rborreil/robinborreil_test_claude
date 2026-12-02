@@ -11,7 +11,7 @@ Les notes vont de 1 (faible) à 3 (fort). « Accès » mesure la facilité à re
 | Secteur | Solvabilité | Récurrence | Accès | Preuve existante | Rôle |
 | --- | --- | --- | --- | --- | --- |
 | Artisans du bâtiment | 3 | 2 | 3 | Couverture Puel | **Prioritaire** : page dédiée, prospection active |
-| Restauration, hébergement, conciergeries | 2 à 3 | 2 à 3 | 3 | La Quincaillerie, La Canaillerie (en cours) | **Prioritaire** : page dédiée, prospection hors saison (novembre à mars) |
+| Restauration, hébergement, conciergeries | 2 à 3 | 2 à 3 | 3 | La Canaillerie (transfert d'hébergement, restitution du projet complet), La Quincaillerie | **Prioritaire** : page dédiée, prospection hors saison (novembre à mars) |
 | Commerçants | 2 | 1 | 3 | — | Pack Google et ateliers collectifs via les associations de commerçants |
 | TPE et PME de services | 3 | 3 | 2 | — | Sur mesure via le réseau et les ateliers intra-entreprise ; pas de prospection à froid |
 | Professions libérales | 3 | 2 | 2 | B.M.C & Associés | Au cas par cas : contraintes déontologiques fortes |
