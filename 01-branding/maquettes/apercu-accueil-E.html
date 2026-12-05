@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robin Borreil — Aperçu E</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, ouvert, rassurant
+   IDEA: la côte basque contemporaine — vert d'eau profond, corail, lumière
+   PICTURE: bandeau vert profond, photo aux coins doux, boutons ronds
+   COLOUR and TYPE: vert #0D4D4A, corail #FF7A59, blanc ; Epilogue
+   LAYOUT: formes douces, beaucoup d'air, contrastes chauds */
+:root{color-scheme:light;--ink:#0F2A2A;--acc:#0D6B66;--acc-h:#0A5752;--acc-soft:#E3F2EF;--acc-text:#0D6B66;--on-acc:#FFFFFF;--focus:#0D6B66;--band:#EEF5F3;--line:#D6E4E1;--line2:#C3D7D3;--ph:#DCEAE7;--muted:#4C6362;--body2:#2A4241;--hero-bg:#0D4D4A;--hero-ink:#FFFFFF;--hero-eyebrow:#A6E6D9;--hero-btn:#FF7A59;--hero-btn-ink:#0F2A2A;--hero-line:rgba(255,255,255,.25);--hero-photo:#16615D;--m-bg:#0F2A2A;--m-ink:#FFFFFF;--m-line:rgba(255,255,255,.2);--m-num:#FF9C80;--cta-bg:#FF7A59;--cta-ink:#0F2A2A;--cta-btn:#0F2A2A;--cta-btn-ink:#FFFFFF;--ff:'Epilogue',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#FFFFFF;color:var(--ink);overflow-x:clip;font-family:var(--ff),system-ui,sans-serif}
+.rb{font-family:var(--ff),system-ui,sans-serif;font-size:18px;line-height:1.6;font-stretch:100%}
+.rb p,.rb h1,.rb h2,.rb h3,.rb ul,.rb ol{margin:0}
+.rb a{color:var(--ink)}.rb a:hover{color:var(--acc-text)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:40px}
+.note{background:var(--ink);color:#FFFFFF;font:13px/1.4 var(--ff),sans-serif;text-align:center;padding:8px 16px}
+.eyebrow{font-size:15px;font-weight:600;color:var(--acc-text);letter-spacing:0}
+.muted{color:var(--muted)}.body2{color:var(--body2)}
+.h1{font-weight:800;font-stretch:115%;font-size:clamp(46px,7.4vw,104px);line-height:.95;letter-spacing:-.035em;text-wrap:balance}
+.h2{font-weight:800;font-stretch:110%;font-size:clamp(30px,4vw,52px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance;max-width:820px}
+.h3{font-weight:700;font-stretch:105%;font-size:23px;line-height:1.2;letter-spacing:-.01em}
+.lead{font-size:21px;max-width:600px}
+.section{padding-block:104px}
+.band{background:var(--band)}
+.dark{background:var(--cta-bg);color:var(--cta-ink)}.dark a{color:var(--cta-ink)}.ondark{color:var(--cta-ink);opacity:.88}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:8px;font:inherit;font-weight:700;font-stretch:105%;text-decoration:none;background:var(--acc);color:var(--on-acc)!important;border:2px solid var(--acc);cursor:pointer;text-align:center}
+.btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
+.btn-ghost{background:transparent;color:var(--ink)!important;border-color:var(--ink)}.btn-ghost:hover{background:var(--ink);color:#FFFFFF!important;border-color:var(--ink)}
+.btn-light{background:var(--cta-btn);color:var(--cta-btn-ink)!important;border-color:var(--cta-btn)}.btn-light:hover{filter:brightness(.94)}
+.ulink{font-weight:700;text-decoration-thickness:2px;text-underline-offset:6px}
+/* en-tête */
+.rb header{position:sticky;top:0;z-index:10;background:#FFFFFF;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.logo{display:flex;align-items:baseline;gap:10px;font-weight:800;font-stretch:115%;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.logo span{font-size:13px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--muted)}
+.nav{display:flex;gap:26px;align-items:center;font-size:16px;font-weight:500}.nav a{text-decoration:none}
+.burger{display:none;width:48px;height:48px;border:2px solid var(--ink);background:transparent;border-radius:8px;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.burger .i-close{display:none}.burger[aria-expanded=true] .i-open{display:none}.burger[aria-expanded=true] .i-close{display:block}
+.drawer{padding:8px 0 24px}.drawer[hidden]{display:none}
+.drawer a.item{display:flex;justify-content:space-between;align-items:center;min-height:60px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-stretch:110%;font-size:22px}
+/* hero */
+.herobg{background:var(--hero-bg);color:var(--hero-ink)}
+.herobg .eyebrow{color:var(--hero-eyebrow)}
+.herobg .lead{color:var(--hero-ink);opacity:.92}
+.herobg a{color:var(--hero-ink)}.herobg a:hover{opacity:.8}
+.herobg .btn{background:var(--hero-btn);color:var(--hero-btn-ink)!important;border-color:var(--hero-btn)}.herobg .btn:hover{filter:brightness(.94)}
+.herobg .muted{color:var(--hero-ink);opacity:.8}
+.hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:end;padding-block:72px 88px}
+.actions{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:36px}
+.rb .zone{display:flex;gap:10px;align-items:flex-start;margin-top:40px;padding-top:20px;border-top:1px solid var(--hero-line);font-size:15px;line-height:1.5;color:var(--hero-ink);max-width:600px}.rb .zone svg{flex:none;margin-top:2px}
+.photo{background:var(--ph);border-radius:10px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-size:15px;line-height:1.4}
+.herobg .photo{background:var(--hero-photo);color:var(--hero-ink)}
+/* situations */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:56px}
+.quotes{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);font-size:26px;font-weight:600;font-stretch:105%;line-height:1.3;letter-spacing:-.01em}
+.quotes li{padding:20px 0;border-bottom:1px solid var(--line2)!important}
+.quotes li:last-child{border-bottom:0!important}
+/* offres en carte de prix */
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+#offres .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 64px}
+.rule{display:flex;flex-direction:column;gap:10px}
+#offres .rule{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;row-gap:8px;border-top:2px solid var(--ink);padding:20px 0 28px}
+#offres .rule h3{grid-column:1;grid-row:1}
+#offres .rule p.body2{grid-column:1 / -1;grid-row:2}
+#offres .rule p:last-child{grid-column:2;grid-row:1;margin:0!important;font-size:24px;font-weight:800;font-stretch:110%;white-space:nowrap;color:var(--acc-text)}
+.offers{margin-top:56px;background:var(--band);border-radius:12px;padding:8px 32px}
+.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) auto;gap:32px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line2)}
+.offer:last-child{border-bottom:0}
+.offer .h3{font-size:20px!important}
+.price{font-weight:800;font-stretch:110%;text-align:right;white-space:nowrap}
+/* méthode */
+#methode{background:var(--m-bg);color:var(--m-ink);border:0}
+#methode .body2{color:var(--m-ink);opacity:.82}
+.step{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--m-line);padding-top:24px}
+.step .n{font-weight:800;font-stretch:120%;font-size:64px;line-height:1;color:var(--m-num)}
+/* réalisations, à propos */
+.shot{aspect-ratio:4 / 3}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:64px;align-items:center}
+/* FAQ */
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:700;font-stretch:105%;font-size:21px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:28px;font-weight:400;color:var(--acc-text)}.faq details[open] summary::after{content:'–'}
+.faq .a{padding:0 0 24px;color:var(--body2);max-width:760px}
+.cta{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+/* pied de page */
+.foot{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:32px;padding:64px 0 32px;font-size:15px}
+.foot h3{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.foot ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}.foot a{text-decoration:none;color:var(--body2)}
+.legal{border-top:1px solid var(--line);padding:24px 0 40px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;font-size:14px;color:var(--muted)}
+.rb a:focus-visible,.rb button:focus-visible,.rb summary:focus-visible,.mbar a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.herobg a:focus-visible,.dark a:focus-visible{outline-color:currentColor}
+/* barre mobile */
+.mbar{display:none}
+/* questionnaire */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(14,17,22,.6);display:flex;align-items:flex-start;justify-content:center;padding:4vh 16px;overflow-y:auto}
+.ov[hidden]{display:none}
+.dlg{background:#FFFFFF;color:var(--ink);width:100%;max-width:640px;border-radius:14px;padding:32px;font:17px/1.55 var(--ff),system-ui,sans-serif;position:relative}
+.dlg h2{font-weight:800;font-stretch:110%;font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 20px;text-wrap:balance}
+.dlg .eyebrow{color:var(--acc-text)}
+.dlg .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:2px solid var(--ink);border-radius:8px;background:transparent;cursor:pointer;font-size:22px;line-height:1;color:var(--ink)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:18px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.step-n{font-size:14px;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0}
+.opt{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 16px;border:2px solid var(--line);border-radius:10px;background:#FFFFFF;cursor:pointer;font-weight:500}
+.opt:hover{border-color:var(--ink)}.opt input{width:20px;height:20px;accent-color:var(--acc);margin:0;flex:none}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap}
+.fld{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.fld label{font-weight:700;font-size:15px}
+.fld input{height:50px;font:16px var(--ff),sans-serif;padding:10px 12px;border:2px solid var(--line2);border-radius:8px;background:#FFFFFF;color:var(--ink)}
+.fld input:focus-visible,.opt:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.err{color:#B42318;font-size:14px;min-height:20px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.reco{border-top:2px solid var(--ink);padding-top:14px;margin-top:18px}.reco h3{font-weight:700;font-stretch:105%;font-size:21px;margin:0 0 6px}
+.reco p{margin:0;color:var(--body2)}.reco .pr{font-weight:800;color:var(--acc-text);margin-top:6px}
+.warn{background:var(--band);border-radius:10px;padding:14px 16px;font-size:15px;margin-top:22px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--ink);color:#FFFFFF;padding:14px 20px;border-radius:10px;font:15px/1.4 var(--ff),sans-serif;max-width:min(92vw,520px);box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+body.lock{overflow:hidden}
+@media (min-width:1081px){.drawer{display:none!important}}
+@media (max-width:1080px){
+  .nav{display:none}.burger{display:inline-flex}
+  .section{padding-block:76px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:40px;padding-block:56px 72px}.hero .photo{height:320px!important}
+  .split,.cta{grid-template-columns:minmax(0,1fr);gap:28px}
+  .g3{gap:24px}.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
+  .about{gap:40px}
+  .foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot .brand{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .rb{font-size:17px}.wrap{padding-inline:20px}.top{min-height:66px}.logo{font-size:20px}
+  .lead{font-size:18px}.quotes{font-size:21px}.quotes li{padding:16px 0}
+  .section{padding-block:56px}.hero{padding-block:40px 56px;gap:28px}.hero .photo{height:220px!important}
+  .actions{flex-direction:column;align-items:stretch;gap:12px;margin-top:28px}.actions .btn{width:100%}.actions .ulink{text-align:center;padding:6px 0}
+  .g3,.g4,#offres .g4{grid-template-columns:minmax(0,1fr);gap:24px}
+  #offres .g4{gap:0}
+  .offers{padding:4px 18px}
+  .offer{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0}.offer .desc{grid-column:1 / -1;grid-row:2;font-size:15px}
+  .step{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px}.step .n{font-size:44px;grid-row:span 2}
+  .about{grid-template-columns:minmax(0,1fr);gap:24px}
+  .faq summary{font-size:18px;min-height:62px}
+  .cta .btn{width:100%}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr));padding:44px 0 24px}
+  .legal{flex-direction:column}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#FFFFFF;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .mbar .btn{min-height:50px;padding:0 12px}
+  body{padding-bottom:76px}
+  body.lock .mbar{display:none}
+  .toast{bottom:92px}
+  .dlg{padding:24px 20px}.dlg h2{font-size:25px}.nav2 .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+
+.btn,.burger{border-radius:999px!important}
+.photo,.offers{border-radius:20px!important}.dlg{border-radius:24px}.opt,.fld input{border-radius:14px}
+.h1{font-weight:700;font-size:clamp(46px,7vw,96px);line-height:1;letter-spacing:-.035em}
+.h2{font-weight:700;letter-spacing:-.03em}.h3{font-weight:600}
+.logo{font-weight:700;letter-spacing:-.02em}
+.herobg .zone svg{color:#FF9C80}
+.mbar .btn:not(.btn-ghost){background:#FF7A59;border-color:#FF7A59;color:#0F2A2A!important}
+.dark .ondark{opacity:1}
+.logo{white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="note">Aperçu de maquette, version E « Littoral » : photos à venir, le formulaire n'envoie rien.</div>
+<div class="rb" style="font-family: var(--ff); color: var(--ink)">
+<header>
+<div class="wrap top">
+<a href="#top" class="logo">Robin Borreil<span>Pays basque</span></a>
+<nav class="nav" aria-label="Navigation principale">
+<a href="#offres">Offres</a>
+<a href="#realisations">Réalisations</a>
+<a href="#" data-soon="La page Ateliers (programmes, dates, fiches PDF) arrive avec le site.">Ateliers</a>
+<a href="#a-propos">À propos</a>
+<a href="tel:+33777890103">07 77 89 01 03</a>
+<a href="#visite" data-diag class="btn" style="min-height: 48px; padding: 0 20px">Demander une visite</a>
+</nav>
+<button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg class="i-open" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M0 1h20M0 7h20M0 13h20"/></svg><svg class="i-close" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 2l14 14M16 2L2 16"/></svg></button>
+</div>
+<div class="wrap drawer" id="drawer" hidden>
+<a href="#offres" class="item">Offres et tarifs <span aria-hidden="true">→</span></a>
+<a href="#realisations" class="item">Réalisations <span aria-hidden="true">→</span></a>
+<a href="#" data-soon="La page Ateliers (programmes, dates, fiches PDF) arrive avec le site." class="item">Ateliers <span aria-hidden="true">→</span></a>
+<a href="#a-propos" class="item">À propos <span aria-hidden="true">→</span></a>
+<a href="#faq" class="item">Questions fréquentes <span aria-hidden="true">→</span></a>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px">
+<a href="#visite" data-diag class="btn">Demander une visite gratuite</a>
+<a href="tel:+33777890103" class="btn btn-ghost">Appeler · 07 77 89 01 03</a>
+</div>
+</div>
+</header>
+
+<main>
+<div class="herobg"><section class="wrap hero" id="top">
+<div>
+<p class="eyebrow" style="margin-bottom: 20px">Partenaire numérique des petites entreprises · Pays basque</p>
+<h1 class="h1">Plus de clients, moins de temps perdu.</h1>
+<p class="lead" style="margin-top: 28px">Site internet, fiche Google et outils simples pour les artisans, restaurants et petites entreprises. Je viens chez vous, je regarde comment vous travaillez, et je ne vous propose que ce qui sert.</p>
+<div class="actions">
+<a href="#visite" data-diag class="btn">Demander une visite gratuite</a>
+<a href="tel:+33777890103" class="ulink">ou appeler le 07 77 89 01 03</a>
+</div>
+<p class="zone"><svg width="16" height="20" viewBox="0 0 16 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 19s6-6.2 6-11A6 6 0 0 0 2 8c0 4.8 6 11 6 11z"/><circle cx="8" cy="8" r="2.2"/></svg><span><strong>Basé au Pays basque.</strong> Je me déplace aussi en Île-de-France, à Bordeaux, Toulouse et Montpellier, et j'interviens à distance partout en France.</span></p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<div class="photo" style="height: 340px">[Photo de Robin au travail, chez un client — à prendre]</div>
+<p class="muted" style="font-size: 15px">Visite découverte : 45 minutes sur place ou en visio. Gratuite et sans engagement.</p>
+</div>
+</section>
+
+</div>
+<section class="band" id="situations">
+<div class="wrap section split">
+<div>
+<h2 class="h2">Vous vous reconnaissez&nbsp;?</h2>
+</div>
+<ul class="quotes">
+<li>« Je passe mes soirées sur les devis. »</li>
+<li>« Sur Google, on trouve surtout mes concurrents. »</li>
+<li style="border-bottom: 0">« Je réponds dix fois par jour aux mêmes questions. »</li>
+<li style="border-bottom: 0">« J'ai payé un site qui ne m'apporte rien. »</li>
+</ul>
+</div>
+</section>
+
+<section class="wrap section" id="offres">
+<h2 class="h2">Quatre offres, des prix fixes, des limites écrites.</h2>
+<p class="body2" style="margin: 16px 0 48px; max-width: 680px">Prix HT, TVA non applicable (art. 293 B du CGI). La visite découverte est toujours gratuite.</p>
+<div class="g4">
+<div class="rule">
+<h3 class="h3">Être trouvé sur Google</h3>
+<p class="body2">Fiche Google complète, annuaires cohérents, méthode simple pour obtenir et répondre aux avis.</p>
+<p style="font-weight: 600; margin-top: auto">390 €</p>
+</div>
+<div class="rule">
+<h3 class="h3">Un site qui rapporte</h3>
+<p class="body2">Rapide, clair sur mobile, avec une demande de contact complète. Fiche Google incluse.</p>
+<p style="font-weight: 600; margin-top: auto">dès 1 290 €</p>
+</div>
+<div class="rule">
+<h3 class="h3">Gagner du temps</h3>
+<p class="body2">Devis et relances, réponses aux clients ou administratif : un outil IA configuré pour votre métier et une automatisation simple.</p>
+<p style="font-weight: 600; margin-top: auto">590 €</p>
+</div>
+<div class="rule">
+<h3 class="h3">Ateliers</h3>
+<p class="body2">Pour les réseaux et les équipes : l'IA au quotidien sans risque pour vos données, la visibilité locale.</p>
+<p style="font-weight: 600; margin-top: auto">dès 350 €</p>
+</div>
+</div>
+<div class="offers" style="margin-top: 56px">
+<div class="offer"><h3 class="h3" style="font-size: 22px">Entretien</h3><p class="desc body2">Hébergement, sauvegardes, mises à jour, 30 min de modifications par mois.</p><p class="price">49 €/mois</p></div>
+<div class="offer"><h3 class="h3" style="font-size: 22px">Accompagnement</h3><p class="desc body2">2 h par mois sur le site, Google et vos outils, point trimestriel, réponse sous 24 h.</p><p class="price">149 €/mois</p></div>
+<div class="offer"><h3 class="h3" style="font-size: 22px">Intervention ponctuelle</h3><p class="desc body2">50 € jusqu'à 30 min si je connais déjà votre dossier, 150 € jusqu'à 2 h, 300 € la demi-journée, 550 € la journée.</p><p class="price">dès 50 €</p></div>
+<div class="offer"><h3 class="h3" style="font-size: 22px">Bilan et plan d'action</h3><p class="desc body2">Facultatif, quand plusieurs chantiers se dessinent. Déduit si vous signez sous 60 jours.</p><p class="price">290 €</p></div>
+</div>
+</section>
+
+<section class="band" id="methode">
+<div class="wrap section">
+<h2 class="h2" style="margin-bottom: 48px">Comment ça se passe.</h2>
+<ol class="g3" style="list-style: none; padding: 0">
+<li class="step"><span class="n" aria-hidden="true">1</span><h3 class="h3">Une visite gratuite</h3><p class="body2">45 minutes chez vous. Je regarde votre fiche Google, votre site et votre façon de travailler.</p></li>
+<li class="step"><span class="n" aria-hidden="true">2</span><h3 class="h3">Une proposition à prix fixe</h3><p class="body2">Sous 48 heures, par écrit. Si rien ne vaut la dépense, je vous le dis.</p></li>
+<li class="step"><span class="n" aria-hidden="true">3</span><h3 class="h3">Mise en place, puis suivi</h3><p class="body2">Livraison avec prise en main. Ensuite, si vous le souhaitez, un entretien mensuel.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="wrap section" id="realisations">
+<h2 class="h2" style="margin-bottom: 48px">Quelques réalisations.</h2>
+<div class="g4">
+<div style="display: flex; flex-direction: column; gap: 14px"><div class="photo shot">[Capture du site Couverture Puel]</div><p class="eyebrow">Couvreur</p><h3 class="h3">Couverture Puel</h3></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div class="photo shot">[Capture du site La Canaillerie]</div><p class="eyebrow">Restaurant · Anglet</p><h3 class="h3">La Canaillerie</h3><p class="body2" style="font-size: 16px">Transfert d'hébergement et restitution du projet complet aux gérants.</p></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div class="photo shot">[Capture du site B.M.C &amp; Associés]</div><p class="eyebrow">Cabinet d'avocats</p><h3 class="h3">B.M.C &amp; Associés</h3></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><div class="photo shot">[Capture du site Jeu Formation]</div><p class="eyebrow">Organisme de formation</p><h3 class="h3">Jeu Formation</h3></div>
+</div>
+<a href="#realisations" data-soon="Les études de cas seront rédigées avec l'accord de chaque client." class="ulink" style="display: inline-block; margin-top: 36px">Toutes les réalisations</a>
+</section>
+
+<section class="band" id="a-propos">
+<div class="wrap section about">
+<div class="photo" style="aspect-ratio: 4 / 5">[Portrait de Robin — à prendre]</div>
+<div>
+<h2 class="h2">Un parcours business, un métier technique.</h2>
+<p class="body2" style="margin-top: 24px">Je suis Robin Borreil, basé au Pays basque. Diplômé de l'ESSEC (BBA), j'ai d'abord travaillé en gestion de projet, puis je me suis formé en continu au développement web et à ses écosystèmes.</p>
+<p class="body2" style="margin-top: 16px">Je parle de vos chantiers, de vos couverts et de vos clients avant de parler d'outils.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap section split" id="faq">
+<div>
+<h2 class="h2">Questions fréquentes.</h2>
+</div>
+<div class="faq">
+<details open><summary>Faut-il forcément refaire mon site&nbsp;?</summary><p class="a">Non. Souvent, une fiche Google bien tenue et une bonne façon de recevoir les demandes suffisent. Je vous le dirai pendant la visite.</p></details>
+<details><summary>J'ai déjà eu un diagnostic de la CCI ou de la CMA.</summary><p class="a">Parfait, apportez-le. Je pars de son plan d'action et je vous aide à le mettre en place, sans refaire le travail.</p></details>
+<details><summary>Et l'intelligence artificielle, dans tout ça&nbsp;?</summary><p class="a">C'est un outil parmi d'autres, utile pour les devis, les réponses aux clients ou l'administratif. On définit ensemble ce qui peut lui être confié, et ce qui ne doit jamais l'être.</p></details>
+<details><summary>Je ne suis pas à l'aise avec le numérique.</summary><p class="a">C'est le cas le plus fréquent. Je vous explique sans jargon, et chaque outil est livré avec une prise en main.</p></details>
+<details><summary>Je peux arrêter un abonnement&nbsp;?</summary><p class="a">Oui. Après la période minimale, avec un mois de préavis. Vous récupérez tous vos accès et fichiers, sans frais.</p></details>
+</div>
+</section>
+
+<section class="dark" id="visite">
+<div class="wrap section cta">
+<h2 class="h2" style="margin: 0">Deux minutes de questions, puis 45 minutes chez vous.</h2>
+<div style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<p class="ondark">Gratuit et sans engagement. Si vous n'avez besoin de rien, je vous le dirai.</p>
+<a href="#visite" data-diag class="btn btn-light">Demander une visite gratuite</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="wrap" id="contact">
+<div class="foot">
+<div class="brand" style="display: flex; flex-direction: column; gap: 10px">
+<a href="#top" class="logo">Robin Borreil</a>
+<p class="muted">Partenaire numérique des petites entreprises. Basé au Pays basque, intervention dans toute la France.</p>
+</div>
+<div><h3>Offres</h3><ul><li><a href="#offres">Être trouvé sur Google</a></li><li><a href="#offres">Site internet</a></li><li><a href="#offres">Gagner du temps</a></li><li><a href="#offres">Entretien et accompagnement</a></li></ul></div>
+<div><h3>Pour qui</h3><ul><li><a href="#" data-soon="Page Artisans : arrive avec le site.">Artisans</a></li><li><a href="#" data-soon="Page Restaurants et hébergements : arrive avec le site.">Restaurants et hébergements</a></li><li><a href="#" data-soon="Les guides pratiques seront publiés avec le site.">Ressources</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="tel:+33777890103">07 77 89 01 03</a></li><li><a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a></li><li><a href="#visite" data-diag>Demander une visite</a></li></ul></div>
+</div>
+<div class="legal">
+<span>© 2026 Robin Borreil · Prix HT, TVA non applicable, art. 293 B du CGI</span>
+<span style="display: flex; flex-wrap: wrap; gap: 20px"><a href="#" data-soon="Rédigées dès réception du statut juridique et du SIRET.">Mentions légales</a><a href="#" data-soon="Rédigée dès réception du statut juridique et du SIRET.">Confidentialité</a><a href="#" data-soon="Rédigées à partir des conditions des abonnements, après relecture juridique.">CGV</a></span>
+</div>
+</footer>
+</div>
+<div class="mbar" id="mbar"><a href="tel:+33777890103" class="btn btn-ghost">Appeler</a><a href="#visite" data-diag class="btn">Visite gratuite</a></div>
+<div class="ov" id="ov" hidden>
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+<button type="button" class="x" id="dlg-x" aria-label="Fermer">×</button>
+<p class="eyebrow">Demande de visite gratuite</p>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+<p class="step-n" id="stepn" aria-live="polite"></p>
+<div id="dlg-body"></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+{
+const $=q=>document.querySelector(q);
+const b=$('#burger'),d=$('#drawer'),h=document.querySelector('.rb header');
+const setMenu=o=>{b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');d.hidden=!o;};
+b.addEventListener('click',()=>setMenu(b.getAttribute('aria-expanded')!=='true'));
+d.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false);});
+const onS=()=>h.classList.toggle('scrolled',window.scrollY>8);window.addEventListener('scroll',onS,{passive:true});onS();
+
+let tt;const toast=$('#toast');
+const say=m=>{toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,4200);};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-soon]');if(!a)return;if(a.getAttribute('href')==='#')e.preventDefault();say(a.dataset.soon);});
+
+const Q=[
+{k:'secteur',t:'Quelle est votre activité ?',o:['Artisan, bâtiment','Restaurant, hébergement, conciergerie','Commerce','Indépendant, cabinet, conseil','Autre (PME, association…)']},
+{k:'site',t:'Votre site internet aujourd\'hui :',o:['Je n\'en ai pas','Il existe, mais il ne m\'apporte rien','Il fonctionne correctement']},
+{k:'google',t:'Votre fiche Google (horaires, avis, photos) :',o:['Je n\'en ai pas, ou je ne l\'ai jamais regardée','Elle existe, mais elle est peu remplie','Elle est à jour, avec des avis']},
+{k:'temps',t:'Qu\'est-ce qui vous prend le plus de temps ?',o:['Les devis et les relances','Répondre aux mêmes questions','L\'administratif et les documents','Rien de particulier']},
+{k:'lieu',t:'Pour la visite, vous préférez :',o:['Sur place, au Pays basque','En visio','Un appel d\'abord']}
+];
+const A={};let i=0,lastFocus=null;
+const ov=$('#ov'),body=$('#dlg-body'),bar=$('#bar'),stepn=$('#stepn');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=Q.length+1;
+function render(){
+  bar.style.width=Math.round(Math.min(i,total)/total*100)+'%';
+  if(i<Q.length){
+    const q=Q[i];stepn.textContent='Question '+(i+1)+' sur '+Q.length;
+    body.innerHTML='<h2 id="dlg-t">'+q.t+'</h2><fieldset class="opts"><legend class="step-n" style="position:absolute;left:-9999px">'+q.t+'</legend>'+
+      q.o.map((o,j)=>'<label class="opt"><input type="radio" name="'+q.k+'" value="'+j+'"'+(A[q.k]===j?' checked':'')+'>'+o+'</label>').join('')+
+      '</fieldset><p class="err" id="err" aria-live="polite"></p><div class="nav2">'+(i>0?'<button type="button" class="btn btn-ghost" id="prev">Retour</button>':'<span></span>')+
+      '<button type="button" class="btn" id="next">Continuer</button></div>';
+    body.querySelectorAll('input').forEach(r=>r.addEventListener('change',()=>{A[q.k]=+r.value;setTimeout(()=>{i++;render();},160);}));
+    $('#next').addEventListener('click',()=>{if(A[q.k]===undefined){$('#err').textContent='Choisissez une réponse pour continuer.';return;}i++;render();});
+    const p=$('#prev');if(p)p.addEventListener('click',()=>{i--;render();});
+    (body.querySelector('input:checked')||body.querySelector('input')).focus();
+  }else if(i===Q.length){
+    stepn.textContent='Dernière étape';
+    body.innerHTML='<h2 id="dlg-t">Où puis-je vous joindre ?</h2><form id="f" novalidate>'+
+      '<div class="fld"><label for="f-n">Prénom et nom</label><input id="f-n" autocomplete="name" required><span class="err" id="e-n"></span></div>'+
+      '<div class="fld"><label for="f-e">Email</label><input id="f-e" type="email" autocomplete="email" required><span class="err" id="e-e"></span></div>'+
+      '<div class="fld"><label for="f-t">Téléphone (facultatif)</label><input id="f-t" type="tel" autocomplete="tel"><span class="err" id="e-t"></span></div>'+
+      '<div class="fld"><label for="f-c">Entreprise et commune</label><input id="f-c" autocomplete="organization"><span class="err"></span></div>'+
+      '<label class="chk"><input type="checkbox" id="f-ok"><span>J\'accepte que ces informations servent uniquement à répondre à ma demande.</span></label><p class="err" id="e-ok"></p>'+
+      '<div class="nav2"><button type="button" class="btn btn-ghost" id="prev">Retour</button><button type="submit" class="btn">Envoyer ma demande</button></div></form>';
+    $('#prev').addEventListener('click',()=>{i--;render();});
+    $('#f').addEventListener('submit',e=>{
+      e.preventDefault();let ok=true;
+      const n=$('#f-n').value.trim(),em=$('#f-e').value.trim(),t=$('#f-t').value.trim();
+      $('#e-n').textContent=n?'':'Indiquez votre nom.';ok=ok&&!!n;
+      const ev=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em);$('#e-e').textContent=ev?'':'Indiquez une adresse email valide.';ok=ok&&ev;
+      const tv=!t||/^[+0-9 .()-]{9,}$/.test(t);$('#e-t').textContent=tv?'':'Ce numéro semble incomplet.';ok=ok&&tv;
+      $('#e-ok').textContent=$('#f-ok').checked?'':'Cette case est nécessaire pour traiter votre demande.';ok=ok&&$('#f-ok').checked;
+      if(!ok){const f=body.querySelector('.err:not(:empty)');if(f)(f.previousElementSibling||f).focus();return;}
+      A.nom=n;A.email=em;A.tel=t;A.ent=$('#f-c').value.trim();i++;render();
+    });
+    $('#f-n').focus();
+  }else{
+    stepn.textContent='Votre orientation';
+    const R=reco();
+    body.innerHTML='<h2 id="dlg-t" tabindex="-1">Merci '+esc(A.nom.split(' ')[0])+'. Voici ce que je regarderai en priorité.</h2>'+
+      R.map(r=>'<div class="reco"><h3>'+r[0]+'</h3><p>'+r[1]+'</p><p class="pr">'+r[2]+'</p></div>').join('')+
+      '<div class="warn"><strong>Aperçu de maquette :</strong> rien n\'a été envoyé. Sur le vrai site, je reçois votre demande et je vous rappelle sous 48 h ouvrées pour fixer la visite.</div>'+
+      '<div class="nav2"><button type="button" class="btn btn-ghost" id="restart">Recommencer</button><button type="button" class="btn" id="close2">Fermer</button></div>';
+    $('#restart').addEventListener('click',()=>{for(const k in A)delete A[k];i=0;render();});
+    $('#close2').addEventListener('click',closeD);
+    $('#dlg-t').focus();
+  }
+}
+function reco(){
+  const r=[];const sec=A.secteur;
+  if(A.google!==2)r.push(['Être trouvé sur Google',sec===1?'Pour un restaurant ou un hébergement : horaires de saison justes, photos, réponses aux avis. C\'est souvent le levier le plus rapide.':'Catégories, photos, services et avis : c\'est souvent là que le client vous choisit, avant même votre site.','390 € HT']);
+  if(A.site!==2)r.push([A.site===0?'Un site simple qui inspire confiance':'Faire travailler votre site',sec===0?'Centré sur vos réalisations, avec une demande de devis complète : travaux, commune, photos.':'Court, rapide sur mobile, avec un seul objectif : vous amener des demandes.','dès 1 290 € HT']);
+  if(A.temps!==3)r.push(['Gagner du temps',A.temps===0?'Demandes de devis structurées, modèles prêts, relance automatique à J+7.':A.temps===1?'Une base de réponses prêtes, en plusieurs langues si besoin, et des réponses aux avis préparées.':'Un assistant configuré sur vos modèles, sans données clients, et une automatisation simple.','590 € HT']);
+  if(r.length===0)r.push(['Un œil extérieur','Tout semble en place : la visite servira à repérer les petits réglages qui comptent, ou à vous confirmer que tout va bien.','Visite gratuite']);
+  return r.slice(0,3);
+}
+function openD(e){if(e)e.preventDefault();lastFocus=document.activeElement;setMenu(false);ov.hidden=false;document.body.classList.add('lock');if(i>Q.length)i=0;render();}
+function closeD(){ov.hidden=true;document.body.classList.remove('lock');if(lastFocus)lastFocus.focus();}
+document.querySelectorAll('[data-diag]').forEach(a=>a.addEventListener('click',openD));
+$('#dlg-x').addEventListener('click',closeD);
+ov.addEventListener('click',e=>{if(e.target===ov)closeD();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!ov.hidden)closeD();else if(!d.hidden){setMenu(false);b.focus();}}
+  if(e.key==='Tab'&&!ov.hidden){const f=[...ov.querySelectorAll('button,input,[href]')].filter(x=>!x.disabled);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+});
+if(location.hash==='#prediagnostic')openD();
+}
+</script>
+</body>
+</html>
