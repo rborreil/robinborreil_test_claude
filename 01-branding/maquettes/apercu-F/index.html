@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robin Borreil — Aperçu F</title>
+<link rel="icon" type="image/png" href="img/favicon-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +39,7 @@ body{margin:0;background:#FFFFFF;color:var(--ink);font:17px/1.6 'Onest',system-u
 .rb header.scrolled{border-bottom-color:var(--line)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
 .logo{display:flex;align-items:center;gap:10px;font-family:'Unbounded',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
-.logo b{width:30px;height:30px;border-radius:9px;background:var(--or);display:grid;place-items:center;font-size:14px;color:var(--ink)}
+.logo img{width:34px;height:34px;border-radius:9px;flex:none;display:block}
 .nav{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:500}
 .nav a{text-decoration:none;padding:10px 14px;border-radius:999px}.nav a:hover{background:var(--soft)}
 .nav .btn{min-height:46px;padding:0 20px;margin-left:8px}.nav .btn:hover{background:var(--ink)}
@@ -103,9 +104,18 @@ body{margin:0;background:#FFFFFF;color:var(--ink);font:17px/1.6 'Onest',system-u
 .steps li:first-child .n{background:var(--or);color:var(--ink)}
 .rb .steps{margin-top:72px}
 /* réalisations */
-.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ctrl{display:flex;gap:8px}
+.cbtn{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:#FFFFFF;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.cbtn:hover{background:var(--ink);color:#FFFFFF}.cbtn:disabled{opacity:.3;cursor:default;background:#FFFFFF;color:var(--ink)}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:32px;padding-bottom:14px;scrollbar-width:thin}
+.track:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
+.track .case{flex:0 0 calc((100% - 48px) / 3.3);scroll-snap-align:start;text-decoration:none;color:var(--ink)}
 .case{border-radius:22px;background:var(--soft);padding:14px;display:flex;flex-direction:column;gap:10px}
-.case .shot{aspect-ratio:4 / 3;border-radius:14px;background:#E3E3E8;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted);padding:12px}
+.case .shot{display:block;width:100%;height:auto;aspect-ratio:16 / 10;object-fit:cover;object-position:top;border-radius:14px;background:#E3E3E8}
+.case .ph{display:grid;place-items:center;background:var(--mi)}.case .ph span{font-family:'Unbounded',sans-serif;font-weight:700;font-size:22px}
+.case .go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
+a.case:hover .go{text-decoration:underline}a.case:hover .shot{transform:translateY(-3px)}.case .shot{transition:transform .2s}
 .case .k{font-size:13px;font-weight:600;color:var(--muted)}
 .case p{font-size:15px;color:#3D3D47}
 /* à propos */
@@ -164,7 +174,7 @@ body.lock{overflow:hidden}
   .stage{min-height:500px}
   .chat,.faqw{grid-template-columns:minmax(0,1fr);gap:28px}
   .t1{grid-column:span 6}.t2{grid-column:span 3}.t3{grid-column:span 3}.t4{grid-column:span 6}
-  .cases{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .track .case{flex-basis:calc((100% - 16px) / 2.2)}
   .cta{grid-template-columns:minmax(0,1fr);padding:48px}.cta .sticker{justify-self:start}
   .foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot .brand{grid-column:1 / -1}
 }
@@ -182,7 +192,7 @@ body.lock{overflow:hidden}
   .list .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 20px}.list .r p{grid-column:1 / -1;grid-row:2;font-size:15px}
   .steps{grid-template-columns:minmax(0,1fr);gap:28px}.rb .steps{margin-top:48px}.steps::before{left:27px;right:auto;top:28px;bottom:28px;border-top:0;border-left:2px dashed #C9C9D1}
   .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px}.steps .n{grid-row:span 2;margin:0}
-  .cases{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding:0 18px 8px}.case{flex:0 0 78%;scroll-snap-align:start}
+  .track{margin-inline:-18px;padding:0 18px 12px;scroll-padding-inline:18px;gap:12px}.track .case{flex-basis:80%}.cbtn{width:46px;height:46px}
   .about{grid-template-columns:minmax(0,1fr);padding:28px;gap:20px}.avatar{width:120px;height:120px}
   .cta{padding:32px 24px;border-radius:26px}.cta .btn{width:100%}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr));padding:48px 0 24px}
@@ -192,7 +202,7 @@ body.lock{overflow:hidden}
   .toast{bottom:92px}
   .dlg{padding:24px 18px;border-radius:22px}.dlg h2{font-size:21px}.nav2 .btn{flex:1}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee .tr{animation:none}.btn{transition:none}.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{scroll-behavior:auto}.case .shot{transition:none}.marquee .tr{animation:none}.btn{transition:none}.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -200,7 +210,7 @@ body.lock{overflow:hidden}
 <div class="rb">
 <header>
 <div class="wrap top">
-<a href="#top" class="logo"><b>RB</b>Robin Borreil</a>
+<a href="#top" class="logo"><img src="img/logo-rb.png" alt="" width="34" height="34">Robin Borreil</a>
 <nav class="nav" aria-label="Navigation principale">
 <a href="#offres">Offres</a>
 <a href="#realisations">Réalisations</a>
@@ -263,8 +273,8 @@ body.lock{overflow:hidden}
 </div>
 </section>
 
-<div class="marquee" aria-label="Pour qui : artisans, restaurants, hébergements, conciergeries, commerces, cabinets">
-<div class="tr" aria-hidden="true"><span>Artisans</span><span>Restaurants</span><span>Hébergements</span><span>Conciergeries</span><span>Commerces</span><span>Cabinets</span><span>Artisans</span><span>Restaurants</span><span>Hébergements</span><span>Conciergeries</span><span>Commerces</span><span>Cabinets</span></div>
+<div class="marquee" aria-label="Pour qui : artisans, commerçants, restaurateurs, indépendants, professions libérales, tpe et pme">
+<div class="tr" aria-hidden="true"><span>Artisans</span><span>Commerçants</span><span>Restaurateurs</span><span>Indépendants</span><span>Professions libérales</span><span>TPE et PME</span><span>Artisans</span><span>Commerçants</span><span>Restaurateurs</span><span>Indépendants</span><span>Professions libérales</span><span>TPE et PME</span></div>
 </div>
 
 <section class="wrap section" id="situations">
@@ -307,12 +317,20 @@ body.lock{overflow:hidden}
 </section>
 
 <section class="wrap section" id="realisations" style="padding-top: 0">
+<div class="rhead">
 <h2 class="display h2">Quelques réalisations.</h2>
-<div class="cases">
-<article class="case"><div class="shot">[Capture du site Couverture Puel]</div><span class="k">Couvreur</span><h3 class="h3">Couverture Puel</h3></article>
-<article class="case"><div class="shot">[Capture du site La Canaillerie]</div><span class="k">Restaurant · Anglet</span><h3 class="h3">La Canaillerie</h3><p>Transfert d'hébergement et restitution du projet complet aux gérants.</p></article>
-<article class="case"><div class="shot">[Capture du site B.M.C &amp; Associés]</div><span class="k">Cabinet d'avocats</span><h3 class="h3">B.M.C &amp; Associés</h3></article>
-<article class="case"><div class="shot">[Capture du site Jeu Formation]</div><span class="k">Organisme de formation</span><h3 class="h3">Jeu Formation</h3></article>
+<div class="ctrl"><button type="button" class="cbtn" id="cprev" aria-label="Projets précédents"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4L6 9l5 5"/></svg></button><button type="button" class="cbtn" id="cnext" aria-label="Projets suivants"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l5 5-5 5"/></svg></button></div>
+</div>
+<div class="track" id="track" tabindex="0" role="region" aria-label="Réalisations, défilement horizontal">
+<a class="case" href="https://rborreil.github.io/couverture-puel/" target="_blank" rel="noopener"><img class="shot" src="img/couverture-puel.webp" alt="Page d'accueil du site Couverture Puel" loading="lazy" width="960" height="490"><span class="k">Couvreur</span><h3 class="h3">Couverture Puel</h3><span class="go">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10L10 4M5 4h5v5"/></svg></span></a>
+<article class="case"><div class="shot ph"><span>La Canaillerie</span></div><span class="k">Restaurant · Anglet</span><h3 class="h3">La Canaillerie</h3><p>Transfert d'hébergement et restitution du projet complet aux gérants.</p></article>
+<a class="case" href="https://rborreil.github.io/bmc-associes/" target="_blank" rel="noopener"><img class="shot" src="img/bmc-associes.webp" alt="Page d'accueil du site B.M.C &amp; Associés" loading="lazy" width="960" height="490"><span class="k">Cabinet d'avocats</span><h3 class="h3">B.M.C &amp; Associés</h3><span class="go">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10L10 4M5 4h5v5"/></svg></span></a>
+<a class="case" href="https://jeuformation.fr/" target="_blank" rel="noopener"><img class="shot" src="img/jeuformation.webp" alt="Page d'accueil du site Jeu Formation" loading="lazy" width="960" height="490"><span class="k">Ateliers soft skills</span><h3 class="h3">Jeu Formation</h3><span class="go">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10L10 4M5 4h5v5"/></svg></span></a>
+<a class="case" href="https://rborreil.github.io/centre-lv/" target="_blank" rel="noopener"><img class="shot" src="img/centre-lv.webp" alt="Page d'accueil du site Centre L&amp;V" loading="lazy" width="960" height="490"><span class="k">Sport et santé</span><h3 class="h3">Centre L&amp;V</h3><span class="go">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10L10 4M5 4h5v5"/></svg></span></a>
+<a class="case" href="https://rborreil.github.io/yoga-baba/" target="_blank" rel="noopener"><img class="shot" src="img/yoga-baba.webp" alt="Page d'accueil du site Baba Yoga" loading="lazy" width="960" height="490"><span class="k">Yoga</span><h3 class="h3">Baba Yoga</h3><span class="go">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10L10 4M5 4h5v5"/></svg></span></a>
+<a class="case" href="https://rborreil.github.io/atelier-damien/" target="_blank" rel="noopener"><img class="shot" src="img/atelier-damien.webp" alt="Page d'accueil du site Atelier Damien" loading="lazy" width="960" height="490"><span class="k">Design de superyachts et résidences</span><h3 class="h3">Atelier Damien</h3><span class="go">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10L10 4M5 4h5v5"/></svg></span></a>
+<a class="case" href="https://rborreil.github.io/teapeak/" target="_blank" rel="noopener"><img class="shot" src="img/teapeak.webp" alt="Page d'accueil du site TeaPeak" loading="lazy" width="960" height="490"><span class="k">Camp d'aventure en plein air</span><h3 class="h3">TeaPeak</h3><span class="go">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10L10 4M5 4h5v5"/></svg></span></a>
+<a class="case" href="https://rborreil.github.io/8drones-menorca/" target="_blank" rel="noopener"><img class="shot" src="img/8drones-menorca.webp" alt="Page d'accueil du site 8 Drones Menorca" loading="lazy" width="960" height="490"><span class="k">Photo et vidéo par drone</span><h3 class="h3">8 Drones Menorca</h3><span class="go">Voir le site <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10L10 4M5 4h5v5"/></svg></span></a>
 </div>
 </section>
 
@@ -356,7 +374,7 @@ body.lock{overflow:hidden}
 <footer class="wrap" id="contact">
 <div class="foot">
 <div class="brand" style="display: flex; flex-direction: column; gap: 10px">
-<a href="#top" class="logo"><b>RB</b>Robin Borreil</a>
+<a href="#top" class="logo"><img src="img/logo-rb.png" alt="" width="34" height="34">Robin Borreil</a>
 <p class="muted">Partenaire numérique des petites entreprises. Basé au Pays basque, intervention dans toute la France.</p>
 </div>
 <div><h3>Offres</h3><ul><li><a href="#offres">Être trouvé sur Google</a></li><li><a href="#offres">Site internet</a></li><li><a href="#offres">Gagner du temps</a></li><li><a href="#offres">Entretien et accompagnement</a></li></ul></div>
@@ -467,6 +485,17 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab'&&!ov.hidden){const f=[...ov.querySelectorAll('button,input,[href]')].filter(x=>!x.disabled);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
 });
 if(location.hash==='#prediagnostic')openD();
+}
+</script>
+<script>
+{
+const t=document.getElementById('track'),p=document.getElementById('cprev'),n=document.getElementById('cnext');
+const step=()=>{const c=t.querySelector('.case');return c?c.getBoundingClientRect().width+16:300;};
+const upd=()=>{p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;};
+p.addEventListener('click',()=>t.scrollBy({left:-step()}));
+n.addEventListener('click',()=>t.scrollBy({left:step()}));
+t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();t.scrollBy({left:step()});}if(e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:-step()});}});
+t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 }
 </script>
 </body>
