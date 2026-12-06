@@ -1,0 +1,19 @@
+# Sources des documents imprimables
+
+| Document | Source | PDF |
+| --- | --- | --- |
+| Plaquette des offres (6 pages A4) | `plaquette-offres.html` | `exports/plaquette-offres.pdf` |
+| Guides d'intervention (13 pages, interne) | `guides-intervention.html` | `exports/guides-intervention.pdf` |
+
+Style commun : `print-base.css` (direction F : Unbounded + Onest, orange, lilas, menthe). Les polices sont incluses dans `fonts/` (licence SIL Open Font License), il n'y a donc aucune dépendance réseau.
+
+## Régénérer un PDF
+
+```
+pip install playwright && playwright install chromium
+python3 render.py plaquette-offres.html ../../exports/plaquette-offres.pdf
+python3 render_flow.py guides-intervention.html ../../exports/guides-intervention.pdf
+```
+
+Les scripts supposent que les fichiers sont dans `/home/claude/print/` : adapter le chemin de `goto` si besoin.
+Modifier les textes directement dans le HTML, puis régénérer. Vérifier les tarifs dans `03-commercial/offers/` avant chaque diffusion.

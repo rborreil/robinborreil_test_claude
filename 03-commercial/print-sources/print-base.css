@@ -1,0 +1,39 @@
+/* Robin Borreil — base des documents imprimables (direction F) */
+@font-face{font-family:'Unbounded';src:url(fonts/unbounded-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Unbounded';src:url(fonts/unbounded-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Unbounded';src:url(fonts/unbounded-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Onest';src:url(fonts/onest-latin-400-normal.woff2) format('woff2');font-weight:400}
+@font-face{font-family:'Onest';src:url(fonts/onest-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Onest';src:url(fonts/onest-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Onest';src:url(fonts/onest-latin-700-normal.woff2) format('woff2');font-weight:700}
+:root{--ink:#111114;--muted:#55555F;--body:#2E2E36;--line:#E2E2E6;--soft:#F4F4F1;--or:#FF5A1F;--li:#CDBDFF;--mi:#BDEFD3}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Onest',sans-serif;font-size:11pt;line-height:1.5;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#D9D9DE}
+.page{width:210mm;height:297mm;padding:16mm 16mm 14mm;position:relative;overflow:hidden;background:#FFFFFF;display:flex;flex-direction:column;page-break-after:always;break-after:page;margin:0 auto}
+@media screen{.page{margin:10mm auto;box-shadow:0 4px 24px rgba(0,0,0,.12)}}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+.display{font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.05}
+h2.display{font-size:24pt}
+h3{font-family:'Unbounded',sans-serif;font-weight:600;font-size:13pt;letter-spacing:-.01em;line-height:1.2}
+h4{font-size:10pt;font-weight:700;text-transform:none;margin-bottom:3pt}
+.muted{color:var(--muted)}
+.small{font-size:9.5pt}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4pt 10pt;border-radius:999px;background:var(--soft);font-size:9.5pt;font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--or)}
+.run{display:flex;justify-content:space-between;align-items:center;font-size:9pt;color:var(--muted);margin-bottom:10mm}
+.run img{width:26px;height:26px;border-radius:7px;display:block}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:8.5pt;color:var(--muted);padding-top:6mm;border-top:1px solid var(--line)}
+ul.tick{list-style:none;padding:0;display:flex;flex-direction:column;gap:3pt}
+ul.tick li{padding-left:15pt;position:relative}
+ul.tick li::before{content:'';position:absolute;left:0;top:6.5pt;width:7pt;height:7pt;border-radius:50%;background:var(--or)}
+.tile{border-radius:16px;padding:7mm}
+.t-or{background:var(--or)}.t-li{background:var(--li)}.t-mi{background:var(--mi)}.t-ink{background:var(--ink);color:#FFFFFF}.t-soft{background:var(--soft)}
+.price{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20pt;letter-spacing:-.02em;white-space:nowrap}
+.price small{font-family:'Onest',sans-serif;font-size:10pt;font-weight:600;letter-spacing:0}
+table{border-collapse:collapse;width:100%;font-size:10pt}
+th,td{text-align:left;padding:5pt 6pt;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:9pt;color:var(--muted)}
+td.num,th.num{text-align:right;white-space:nowrap}
+.box{border:1.5px dashed #C4C4CC;border-radius:12px;padding:5mm}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Robin Borreil — Offres et accompagnement</title>
+<link rel="stylesheet" href="print-base.css">
+<style>
+.cover{padding:0;background:#FFFFFF}
+.cover .top{padding:16mm 16mm 0;display:flex;justify-content:space-between;align-items:center}
+.cover .top img{width:40px;height:40px;border-radius:11px;display:block}
+.cover .hero{padding:14mm 16mm 0}
+.cover h1{font-size:40pt;margin-top:8mm}
+.cover .lead{font-size:13pt;color:var(--body);margin-top:7mm;max-width:150mm}
+.stage{margin:12mm 16mm 0;height:96mm;border-radius:20px;background:var(--li);position:relative;overflow:hidden}
+.stage .blob{position:absolute;width:90mm;height:90mm;border-radius:50%;background:var(--or);right:-22mm;bottom:-38mm}
+.stage .card{position:absolute;left:12mm;top:12mm;width:84mm;background:#FFFFFF;border-radius:14px;padding:5mm;box-shadow:0 10px 30px rgba(17,17,20,.18)}
+.stage .card .ph{height:22mm;border-radius:8px;background:linear-gradient(135deg,var(--mi),#8FD9B2)}
+.stage .card .nm{font-weight:700;margin-top:3mm}.stage .card .st{color:#E8A400;letter-spacing:1px;font-size:10pt}
+.stage .card .row{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin-top:3mm}
+.stage .card .row span{border-radius:999px;background:var(--soft);font-size:8pt;font-weight:600;text-align:center;padding:2mm 0}
+.stage .card .row span:first-child{background:var(--ink);color:#FFFFFF}
+.stage .notif{position:absolute;right:16mm;top:16mm;width:70mm;background:#FFFFFF;border-radius:12px;padding:4mm;font-size:9pt;line-height:1.35;box-shadow:0 10px 30px rgba(17,17,20,.18);transform:rotate(2deg)}
+.stage .notif b{display:block}
+.stage .sticker{position:absolute;right:20mm;bottom:12mm;width:30mm;height:30mm;border-radius:50%;background:var(--ink);color:#FFFFFF;display:grid;place-items:center;text-align:center;font-family:'Unbounded',sans-serif;font-weight:600;font-size:8.5pt;line-height:1.25;transform:rotate(10deg);padding:3mm}
+.stage .cap{position:absolute;left:4mm;bottom:3mm;font-size:7.5pt;font-weight:600;background:rgba(255,255,255,.8);padding:1mm 3mm;border-radius:999px}
+.cover .bottom{margin-top:auto;padding:0 16mm 14mm;display:grid;grid-template-columns:1.3fr 1fr;gap:8mm;align-items:end;font-size:10pt}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:7mm}
+.steps .s{background:var(--soft);border-radius:14px;padding:5mm}
+.steps .n{width:10mm;height:10mm;border-radius:50%;background:var(--ink);color:#FFFFFF;display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-weight:700;font-size:11pt;margin-bottom:3mm}
+.steps .s:first-child .n{background:var(--or);color:var(--ink)}
+.offer{display:grid;grid-template-columns:1fr auto;gap:2mm 6mm;align-items:start}
+.offer .cols{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:5mm 7mm;margin-top:3mm}
+.offer p.intro{grid-column:1 / -1}
+.t-ink ul.tick li::before{background:var(--or)}
+.t-or ul.tick li::before{background:var(--ink)}
+.three{grid-column:1 / -1}
+.t-ink .muted{color:rgba(255,255,255,.75)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:4mm}
+.three div{background:rgba(255,255,255,.1);border-radius:10px;padding:4mm;font-size:9.5pt}
+.three b{display:block;margin-bottom:1mm}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:5mm}
+.subs .tile{padding:6mm;display:flex;flex-direction:column;gap:2mm}
+.about{display:grid;grid-template-columns:52mm 1fr;gap:9mm;align-items:center;margin-top:4mm}
+.about .av{width:52mm;height:52mm;border-radius:50%;background:var(--li);overflow:hidden}
+.about .av img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.cta{background:var(--or);border-radius:20px;padding:9mm;display:grid;grid-template-columns:1fr auto;gap:8mm;align-items:center}
+.cta .stk{width:32mm;height:32mm;border-radius:50%;background:var(--ink);color:#FFFFFF;display:grid;place-items:center;text-align:center;font-family:'Unbounded',sans-serif;font-weight:600;font-size:9pt;line-height:1.25;transform:rotate(-8deg);padding:3mm}
+</style>
+</head>
+<body>
+
+<!-- 1. Couverture -->
+<section class="page cover">
+<div class="top"><img src="img/logo-rb.png" alt="Logo RB"><span class="pill"><i></i>Offres et accompagnement · 2026</span></div>
+<div class="hero">
+<span class="small muted">Robin Borreil · Partenaire numérique des petites entreprises</span>
+<h1 class="display">Plus de clients, moins de temps perdu.</h1>
+<p class="lead">Site internet, fiche Google et outils simples pour les artisans, commerçants, indépendants et petites entreprises. Je viens chez vous, je regarde comment vous travaillez, et je ne vous propose que ce qui sert.</p>
+</div>
+<div class="stage">
+<div class="blob"></div>
+<div class="card"><div class="ph"></div><div class="nm">Votre entreprise</div><div class="st">★★★★★ <span class="small muted" style="letter-spacing:0">avis clients</span></div><div class="small muted">Ouvert · Votre métier · Votre commune</div><div class="row"><span>Appeler</span><span>Itinéraire</span><span>Site web</span></div></div>
+<div class="notif"><b>Nouvelle demande de devis</b>Toiture · Anglet · 3 photos jointes</div>
+<div class="sticker">Visite gratuite · 45&nbsp;min</div>
+<span class="cap">Illustration</span>
+</div>
+<div class="bottom">
+<div><strong>Basé au Pays basque.</strong> Déplacements en Île-de-France, à Bordeaux, Toulouse et Montpellier. À distance partout en France.</div>
+<div style="text-align:right"><strong>07 77 89 01 03</strong><br>contact@robinborreil.fr<br>robinborreil.fr</div>
+</div>
+</section>
+
+<!-- 2. Méthode -->
+<section class="page">
+<div class="run"><img src="img/logo-rb.png" alt=""><span>Offres et accompagnement</span></div>
+<h2 class="display">Comment je travaille.</h2>
+<p style="margin-top:5mm;font-size:12pt;color:var(--body);max-width:160mm">Je commence toujours par comprendre votre activité : vos clients, votre organisation, ce qui vous fait perdre du temps. Je ne propose ensuite que ce qui vaut la dépense, à prix fixe.</p>
+<div class="steps">
+<div class="s"><div class="n">1</div><h3 style="font-size:11pt">Visite découverte</h3><p class="small" style="margin-top:2mm">45 minutes chez vous ou en visio. Gratuite et sans engagement.</p></div>
+<div class="s"><div class="n">2</div><h3 style="font-size:11pt">Proposition écrite</h3><p class="small" style="margin-top:2mm">Sous 48 heures ouvrées, à prix fixe. Ou le conseil de ne rien acheter.</p></div>
+<div class="s"><div class="n">3</div><h3 style="font-size:11pt">Mise en place</h3><p class="small" style="margin-top:2mm">Étapes validées avec vous, prise en main incluse à la livraison.</p></div>
+<div class="s"><div class="n">4</div><h3 style="font-size:11pt">Suivi, si vous voulez</h3><p class="small" style="margin-top:2mm">Un entretien mensuel ou un accompagnement, résiliable.</p></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:10mm">
+<div class="tile t-soft">
+<h3>Mes engagements</h3>
+<ul class="tick" style="margin-top:4mm">
+<li><strong>Des prix fixes</strong>, annoncés avant de commencer.</li>
+<li><strong>Des limites écrites</strong> : ce qui est inclus, ce qui ne l'est pas.</li>
+<li><strong>Vos comptes restent à votre nom</strong> : domaine, fiche Google, outils.</li>
+<li><strong>Réversibilité</strong> : à l'arrêt d'un abonnement, vous récupérez tout, sans frais.</li>
+<li><strong>Pas de jargon</strong>, et une prise en main pour chaque outil livré.</li>
+</ul>
+</div>
+<div class="tile t-mi">
+<h3>Pour qui</h3>
+<p style="margin-top:4mm">Artisans, commerçants, indépendants, professions libérales, TPE et PME.</p>
+<h4 style="margin-top:5mm">Vous vous reconnaissez ?</h4>
+<ul class="tick">
+<li>« Je passe mes soirées sur les devis. »</li>
+<li>« Sur Google, on trouve surtout mes concurrents. »</li>
+<li>« Je réponds dix fois par jour aux mêmes questions. »</li>
+<li>« J'ai payé un site qui ne m'apporte rien. »</li>
+</ul>
+</div>
+</div>
+<div class="box" style="margin-top:8mm">
+<h4>Vous avez déjà eu un diagnostic numérique (CCI, CMA…) ?</h4>
+<p class="small">Apportez-le : je pars de son plan d'action et je vous aide à le mettre en place, sans refaire le travail.</p>
+</div>
+<div class="foot"><span>Robin Borreil · robinborreil.fr</span><span>2</span></div>
+</section>
+
+<!-- 3. Google + Site -->
+<section class="page">
+<div class="run"><img src="img/logo-rb.png" alt=""><span>Offres et accompagnement</span></div>
+<h2 class="display">Être trouvé, et donner envie de vous appeler.</h2>
+<div class="tile t-or offer" style="margin-top:7mm">
+<h3 style="font-size:15pt">Être trouvé sur Google</h3><span class="price">390&nbsp;€</span>
+<p class="intro">Votre fiche Google est souvent le premier contact avec un client, avant même votre site.</p>
+<div class="cols">
+<div><h4>Ce que je fais</h4><ul class="tick small"><li>Fiche complète : catégories, services, zone, horaires (y compris de saison), photos</li><li>Cohérence de vos coordonnées dans les principaux annuaires</li><li>Kit avis : QR code, message type à envoyer, 5 modèles de réponse</li></ul></div>
+<div><h4>Ce qu'il faut de votre côté</h4><ul class="tick small"><li>L'accès à votre fiche, ou 20 min pour la récupérer ensemble</li><li>10 à 20 photos récentes</li></ul><h4 style="margin-top:3mm">Délai et livraison</h4><p class="small">Environ 2 semaines après réception des accès. 30 min de prise en main incluses.</p></div>
+</div>
+</div>
+<div class="tile t-li offer" style="margin-top:6mm">
+<h3 style="font-size:15pt">Un site qui rapporte</h3><span class="price"><small>dès </small>1&nbsp;290&nbsp;€</span>
+<p class="intro">Un site rapide, clair sur mobile, avec un seul objectif : vous amener des demandes.</p>
+<div class="cols">
+<div><h4>Ce qui est inclus</h4><ul class="tick small"><li>Une page (1 290 €) ou jusqu'à 5 pages (2 190 €)</li><li>Demande de contact complète (pour un artisan : travaux, commune, photos)</li><li>Référencement local de base, mise en ligne de la fiche Google</li><li>Mentions légales et gestion des cookies</li></ul></div>
+<div><h4>Ce qu'il faut de votre côté</h4><ul class="tick small"><li>Vos textes et photos, ou leur rédaction en option</li><li>Un interlocuteur pour valider chaque étape</li></ul><h4 style="margin-top:3mm">Délai et livraison</h4><p class="small">3 à 6 semaines selon les contenus. Site, nom de domaine et accès à votre nom.</p></div>
+</div>
+</div>
+<p class="small muted" style="margin-top:5mm">Prix HT, TVA non applicable (art. 293 B du CGI). Hébergement et entretien : voir page 5.</p>
+<div class="foot"><span>Robin Borreil · robinborreil.fr</span><span>3</span></div>
+</section>
+
+<!-- 4. Gagner du temps + ateliers -->
+<section class="page">
+<div class="run"><img src="img/logo-rb.png" alt=""><span>Offres et accompagnement</span></div>
+<h2 class="display">Gagner du temps, sans perdre la main.</h2>
+<div class="tile t-ink offer" style="margin-top:6mm;padding:6mm">
+<h3 style="font-size:15pt">Gagner du temps</h3><span class="price">590&nbsp;€</span>
+<p class="intro" style="color:rgba(255,255,255,.85)">Un outil d'intelligence artificielle configuré pour votre métier, une automatisation simple, et des règles claires pour vos données.</p>
+<div class="three">
+<div><b>Devis et relances</b>Demandes structurées, modèles prêts, relance automatique à J+7.</div>
+<div><b>Réponses clients</b>Réponses prêtes aux questions fréquentes, aux avis, aux voyageurs, en plusieurs langues si besoin.</div>
+<div><b>Administratif</b>Assistant configuré sur vos modèles, classement des documents, une automatisation.</div>
+</div>
+<div class="cols">
+<div><h4>Ce qui est inclus</h4><ul class="tick small"><li>Configuration de l'outil et de ses consignes</li><li>Une automatisation simple, testée et documentée</li><li>Une règle écrite : ce qu'on confie à l'IA, ce qu'on ne lui confie jamais</li><li>1 h de prise en main et un point à 30 jours</li></ul></div>
+<div><h4>Ce qu'il faut de votre côté</h4><ul class="tick small"><li>Un abonnement professionnel à l'outil d'IA (environ 20 à 25 € par mois et par utilisateur)</li><li>Vos modèles de documents, sans données clients</li></ul><p class="small muted" style="margin-top:3mm">Programme pilote : 3 premiers clients à 350 €, en échange d'une mesure du temps gagné et d'un témoignage.</p></div>
+</div>
+</div>
+<div class="tile t-mi offer" style="margin-top:5mm;padding:6mm">
+<h3 style="font-size:15pt">Ateliers</h3><span class="price"><small>dès </small>350&nbsp;€</span>
+<p class="intro">Des ateliers pratiques pour les réseaux professionnels et les équipes. Utiles même sans suite commerciale.</p>
+<div class="cols">
+<div><h4>Thèmes</h4><ul class="tick small"><li>L'IA au quotidien, sans risque pour vos données</li><li>Être visible localement sans exploser son budget</li><li>Repérer les tâches qui vous coûtent du temps</li></ul></div>
+<div><h4>Formats</h4><ul class="tick small"><li>Atelier collectif de 2 h : 350 à 600 € le forfait</li><li>En entreprise : 690 € la demi-journée, 1 190 € la journée</li><li>Supports et fiche pratique remis aux participants</li></ul></div>
+</div>
+</div>
+<div class="foot"><span>Robin Borreil · robinborreil.fr</span><span>4</span></div>
+</section>
+
+<!-- 5. Suivi et tarifs -->
+<section class="page">
+<div class="run"><img src="img/logo-rb.png" alt=""><span>Offres et accompagnement</span></div>
+<h2 class="display">Après la livraison.</h2>
+<p style="margin-top:5mm;font-size:12pt;color:var(--body)">Un interlocuteur qui connaît vos outils, avec du temps inclus et des limites claires. Ou des interventions ponctuelles, quand vous en avez besoin.</p>
+<div class="subs">
+<div class="tile t-soft"><h3>Entretien</h3><span class="price">49&nbsp;€<small> /mois</small></span><ul class="tick small"><li>Hébergement, sauvegardes, mises à jour, surveillance</li><li>30 min de modifications par mois</li><li>Réponse sous 48 h ouvrées</li><li>Engagement 12 mois</li></ul></div>
+<div class="tile t-or"><h3>Accompagnement</h3><span class="price">149&nbsp;€<small> /mois</small></span><ul class="tick small"><li>Tout l'Entretien</li><li>2 h par mois : site, fiche Google, outils</li><li>Point trimestriel de 45 min</li><li>Réponse sous 24 h ouvrées · 6 mois, puis sans engagement</li></ul></div>
+<div class="tile t-li"><h3>Sur mesure</h3><span class="price"><small>dès </small>390&nbsp;€<small> /mois</small></span><ul class="tick small"><li>Pour les structures de 5 personnes et plus</li><li>Temps et périmètre définis ensemble</li><li>Point mensuel</li></ul></div>
+</div>
+<h3 style="margin-top:7mm">Interventions ponctuelles et bilan</h3>
+<table style="margin-top:3mm">
+<tr><th>Format</th><th>Conditions</th><th class="num">Prix HT</th></tr>
+<tr><td><strong>Petite intervention</strong></td><td>Jusqu'à 30 min, à distance, si je connais déjà votre dossier</td><td class="num">50&nbsp;€</td></tr>
+<tr><td><strong>Intervention</strong></td><td>Jusqu'à 2 h, prise de connaissance incluse</td><td class="num">150&nbsp;€</td></tr>
+<tr><td><strong>Demi-journée</strong></td><td>Environ 4 h, sur place ou à distance</td><td class="num">300&nbsp;€</td></tr>
+<tr><td><strong>Journée</strong></td><td>Environ 7 h : conseil, mise en place, équipe</td><td class="num">550&nbsp;€</td></tr>
+<tr><td><strong>Bilan et plan d'action</strong></td><td>Facultatif, quand plusieurs chantiers se dessinent. Déduit si vous signez sous 60 jours</td><td class="num">290&nbsp;€</td></tr>
+</table>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:6mm">
+<div class="box"><h4>Non inclus dans les abonnements</h4><p class="small">Abonnements logiciels tiers, rédaction de contenus longs, photos, nouveaux sites ou nouvelles automatisations, interventions le soir et le week-end sans accord préalable.</p></div>
+<div class="box"><h4>Déplacements</h4><p class="small">Inclus au Pays basque (environ 40 km). Île-de-France, Bordeaux, Toulouse, Montpellier : frais réels ou forfait annoncé sur le devis.</p></div>
+</div>
+<p class="small muted" style="margin-top:5mm">Prix HT, TVA non applicable (art. 293 B du CGI). Tarifs en vigueur au 6 décembre 2026.</p>
+<div class="foot"><span>Robin Borreil · robinborreil.fr</span><span>5</span></div>
+</section>
+
+<!-- 6. À propos + contact -->
+<section class="page">
+<div class="run"><img src="img/logo-rb.png" alt=""><span>Offres et accompagnement</span></div>
+<h2 class="display">Un parcours business, un métier technique.</h2>
+<div class="about">
+<div class="av"><img src="img/robin.webp" alt="Robin Borreil"></div>
+<div>
+<p style="font-size:12pt;color:var(--body)">Je suis Robin Borreil, basé au Pays basque. Diplômé de l'ESSEC (BBA), j'ai d'abord travaillé en gestion de projet, puis je me suis formé en continu au développement web et à ses écosystèmes.</p>
+<p style="font-size:12pt;color:var(--body);margin-top:3mm">Je parle de vos chantiers, de vos couverts et de vos clients avant de parler d'outils.</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:10mm">
+<div class="tile t-soft"><h3>La première visite, concrètement</h3><ul class="tick small" style="margin-top:3mm"><li>45 minutes, chez vous ou en visio</li><li>Je regarde votre fiche Google, votre site, et la façon dont vous recevez vos demandes</li><li>Vous repartez avec 3 conseils concrets, même si vous n'achetez rien</li><li>Si un projet a du sens, une proposition écrite à prix fixe sous 48 h ouvrées</li></ul></div>
+<div class="tile t-soft"><h3>Ils m'ont fait confiance</h3><ul class="tick small" style="margin-top:3mm"><li><strong>Jeu Formation</strong>, organisme de formation : conception et développement du site</li><li><strong>La Canaillerie</strong>, restaurant à Anglet : transfert d'hébergement et reprise en main du dossier web</li></ul><p class="small muted" style="margin-top:3mm">Projets de démonstration visibles sur robinborreil.fr.</p></div>
+</div>
+<div class="cta" style="margin-top:10mm">
+<div><h2 class="display" style="font-size:20pt">Deux minutes de questions, puis 45 minutes chez vous.</h2><p style="margin-top:4mm"><strong>07 77 89 01 03</strong> · contact@robinborreil.fr · robinborreil.fr</p></div>
+<div class="stk">Visite gratuite</div>
+</div>
+<div class="foot"><span>Robin Borreil · Basé au Pays basque · Intervention dans toute la France</span><span>6</span></div>
+</section>
+
+</body>
+</html>
