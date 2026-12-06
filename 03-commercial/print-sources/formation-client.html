@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Robin Borreil — Mise en pratique et formation client</title>
+<link rel="stylesheet" href="print-base.css">
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+body{background:#FFFFFF;font-size:10.5pt}
+.cover{height:263mm;display:flex;flex-direction:column;break-after:page}
+.cover img{width:40px;height:40px;border-radius:11px}
+.cover h1{font-size:34pt;margin-top:26mm}
+.cover .lead{font-size:13pt;color:var(--body);margin-top:6mm;max-width:155mm}
+.toc{margin-top:12mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.toc div{background:var(--soft);border-radius:14px;padding:5mm}
+.toc b{font-family:'Unbounded',sans-serif;font-size:10pt;display:block;margin-bottom:1mm}
+.cover .note{margin-top:auto;font-size:9pt;color:var(--muted)}
+.how{margin-top:8mm;border:1.5px dashed #C4C4CC;border-radius:14px;padding:5mm;font-size:9.5pt}
+.how b{display:block;margin-bottom:1mm}
+.guide{break-before:page}
+.ghead{border-radius:18px;padding:7mm;margin-bottom:6mm}
+.ghead .num{font-family:'Unbounded',sans-serif;font-weight:700;font-size:10pt}
+.ghead h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20pt;letter-spacing:-.025em;line-height:1.1;margin:2mm 0 3mm}
+.meta{display:flex;flex-wrap:wrap;gap:2mm}
+.meta span{background:rgba(255,255,255,.7);border-radius:999px;padding:1.5mm 3.5mm;font-size:8.5pt;font-weight:600}
+.t-ink .meta span{background:rgba(255,255,255,.15)}
+h3{margin:7mm 0 2.5mm;font-size:12.5pt;break-after:avoid}
+h3 .tag{font-family:'Onest',sans-serif;font-size:8.5pt;font-weight:700;background:var(--soft);border-radius:999px;padding:1mm 3mm;margin-right:2mm;vertical-align:middle;letter-spacing:0}
+h4{margin-top:4mm;break-after:avoid}
+p+p{margin-top:2mm}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:2.5mm}
+ol.steps li{counter-increment:s;padding-left:11mm;position:relative;break-inside:avoid}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:7mm;height:7mm;border-radius:50%;background:var(--ink);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-weight:700;font-size:8.5pt;display:grid;place-items:center}
+ol.steps li b{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.key{background:var(--soft);border-radius:12px;padding:4.5mm;break-inside:avoid}
+.key h4{margin:0 0 1.5mm}
+.warn{background:#FFF1EA;border-radius:12px;padding:4.5mm;break-inside:avoid}
+.warn h4{margin:0 0 2mm}
+.tpl{border-left:3px solid var(--or);background:#FFFBF8;border-radius:0 10px 10px 0;padding:3.5mm 4.5mm;margin-top:2.5mm;break-inside:avoid;font-size:10pt}
+.tpl .lab{display:block;font-size:8.5pt;font-weight:700;color:var(--muted);margin-bottom:1mm}
+.qa{display:flex;flex-direction:column;gap:2.5mm}
+.qa div{break-inside:avoid}
+.qa b{display:block}
+.memo{border:2px solid var(--ink);border-radius:14px;padding:5mm;margin-top:6mm;break-inside:avoid}
+.memo h4{font-family:'Unbounded',sans-serif;font-size:10pt;margin:0 0 2mm}
+ul.check{list-style:none;padding:0;display:flex;flex-direction:column;gap:1.8mm}
+ul.check li{padding-left:7mm;position:relative}
+ul.check li::before{content:'';position:absolute;left:0;top:1.2mm;width:3.2mm;height:3.2mm;border:1.5px solid var(--ink);border-radius:3px}
+table{font-size:9.5pt}
+tr{break-inside:avoid}
+table{break-inside:avoid}
+.src{font-size:8pt;color:var(--muted);margin-top:6mm;border-top:1px solid var(--line);padding-top:2.5mm}
+.src a{color:var(--muted)}
+.fict{font-size:8.5pt;color:var(--muted);font-style:italic}
+.phase td:first-child{font-weight:700;white-space:nowrap}
+.lvl{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm}
+.lvl div{border-radius:10px;padding:3.5mm;font-size:9pt;background:var(--soft)}
+.lvl b{display:block;font-family:'Unbounded',sans-serif;font-size:9pt;margin-bottom:1mm}
+.sess{border:1.5px solid var(--line);border-radius:12px;padding:4.5mm;margin-top:3mm;break-inside:avoid}
+.sess .top{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;margin-bottom:2mm}
+.sess .top b{font-family:'Unbounded',sans-serif;font-size:10.5pt}
+.sess .top span{font-size:8.5pt;font-weight:700;background:var(--soft);border-radius:999px;padding:1mm 3mm;white-space:nowrap}
+.sess h5{font-size:9pt;font-weight:700;margin:2.5mm 0 1mm;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<section class="cover">
+<img src="img/logo-rb.png" alt="Logo RB">
+<h1 class="display">Mise en pratique et formation client</h1>
+<p class="lead">Pour chaque offre : l'approche concrète, étape par étape, et le programme qui rend le client autonome. Séances, exercices sur ses propres outils, gestes à maîtriser, supports remis et suivi.</p>
+<div class="toc">
+<div><b>Principes communs</b>Pédagogie, niveaux d'autonomie, tutoriel personnalisé</div>
+<div><b>0 · Visite et bilan</b>Du constat à la première action</div>
+<div><b>1 · Fiche Google et avis</b>2 séances, 8 gestes</div>
+<div><b>2 · Site vitrine</b>Atelier contenus, recette, prise en main</div>
+<div><b>3 · Assistant IA</b>Co-construction, 2 séances, mesure</div>
+<div><b>4 · Automatisation</b>6 temps, semaine de rodage, test de panne</div>
+<div><b>5 · Atelier IA</b>Avant, pendant, après : défi de 7 jours</div>
+</div>
+<div class="how"><b>Comment s'articulent les trois documents</b>Les <strong>guides d'intervention</strong> donnent le déroulé court de chaque intervention. Le <strong>manuel d'intervention</strong> contient la matière : notions, règles, modèles. Ce document-ci dit comment la faire passer au client, concrètement, jusqu'à ce qu'il soit autonome.</div>
+<p class="note">Document interne · Version 1 du 6 décembre 2026. Les durées sont indicatives et à ajuster après les premières interventions réelles.</p>
+</section>
+
+<!-- PRINCIPES -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Principes communs</span><h2>Former pour rendre autonome, pas pour impressionner</h2><div class="meta"><span>S'applique à tous les modules</span></div></div>
+
+<h3><span class="tag">Méthode</span>Les 6 règles de chaque séance</h3>
+<ol class="steps">
+<li><b>Sur ses outils, avec ses données</b>On ne forme jamais sur un compte de démonstration. Le client travaille sur sa fiche, son site, son tableau, avec ses vrais cas (anonymisés si besoin).</li>
+<li><b>Je montre, on fait ensemble, vous faites seul</b>Chaque geste passe par ces trois temps. Le dernier est le seul qui compte : tant que le client n'a pas fait le geste seul, il n'est pas appris.</li>
+<li><b>Trois gestes maximum par séance</b>Au-delà, on retient moins. Mieux vaut deux séances de 45 minutes espacées d'une semaine qu'une séance de 2 heures.</li>
+<li><b>Le client tient la souris</b>Je guide à la voix. Si je prends la main, c'est pour montrer, puis je la rends.</li>
+<li><b>On écrit ce qui a été appris</b>À la fin, le tutoriel personnalisé est complété avec ses captures d'écran. S'il est d'accord, j'enregistre l'écran pendant les gestes clés (vidéos courtes de 2 à 3 minutes).</li>
+<li><b>On vérifie à froid</b>À la séance suivante ou au point à 30 jours, le client refait les gestes sans aide. C'est là qu'on mesure l'autonomie réelle.</li>
+</ol>
+
+<h3><span class="tag">Méthode</span>Les quatre niveaux d'autonomie</h3>
+<p>Pour chaque geste, je note le niveau atteint. L'objectif de livraison est le niveau 3 pour les gestes courants ; le niveau 2 suffit pour les gestes rares.</p>
+<div class="lvl">
+<div><b>1 · Je regarde</b>Le client comprend à quoi sert le geste quand je le fais.</div>
+<div><b>2 · Je fais avec aide</b>Il réussit en étant guidé pas à pas.</div>
+<div><b>3 · Je fais avec la fiche</b>Il réussit seul, en suivant son tutoriel.</div>
+<div><b>4 · Je fais seul</b>Il réussit sans support, même une semaine après.</div>
+</div>
+
+<h3><span class="tag">Modèle</span>Le tutoriel personnalisé (une page par geste)</h3>
+<div class="tpl"><span class="lab">Structure d'une fiche geste</span><strong>Titre</strong> en verbe d'action (« Répondre à un avis Google ») · <strong>Quand le faire</strong> (déclencheur : « dès que je reçois la notification ») · <strong>Durée</strong> · <strong>Étapes numérotées</strong>, une capture de son écran par étape · <strong>Ce qu'on doit voir à la fin</strong> (le résultat attendu) · <strong>Si ça ne marche pas</strong> (2 ou 3 cas) · <strong>Lien vers la vidéo</strong> si elle existe.</div>
+
+<h3><span class="tag">Méthode</span>Le suivi standard après chaque livraison</h3>
+<table class="phase">
+<tr><th>Quand</th><th>Format</th><th>Contenu</th></tr>
+<tr><td>J+7</td><td>Appel de 15 min, ou message</td><td>Questions de la première semaine, petit ajustement, vérification d'un geste</td></tr>
+<tr><td>J+30</td><td>Visio de 30 min</td><td>Le client refait les gestes clés sans aide ; mesure de l'indicateur ; décision : on ajuste, on arrête, ou on passe à l'étape suivante</td></tr>
+<tr><td>J+90</td><td>Message, ou point d'abonnement</td><td>Bilan chiffré, rappel des bonnes habitudes, proposition éventuelle de suite</td></tr>
+</table>
+
+<h3><span class="tag">Méthode</span>Quand le client bloque</h3>
+<div class="two">
+<div class="warn"><h4>Il ne fait pas les gestes</h4><ul class="tick small"><li>Le geste est-il trop fréquent ou trop long ? On simplifie ou on espace.</li><li>Est-il déclenché par quelque chose de visible ? Sinon, on ajoute un rappel (alarme, alerte).</li><li>Est-ce la bonne personne ? Parfois c'est l'associé ou la salariée qu'il faut former.</li></ul></div>
+<div class="warn"><h4>Il a peur de « casser »</h4><ul class="tick small"><li>Lui montrer comment annuler ou revenir en arrière avant tout le reste.</li><li>Faire une erreur volontaire ensemble et la corriger.</li><li>Rappeler que tout est sauvegardé et que je reste joignable.</li></ul></div>
+</div>
+</section>
+
+<!-- MODULE 0 -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Module 0</span><h2>Visite et bilan : du constat à la première action</h2><div class="meta"><span>Visite 45 min · Bilan 4 h</span></div></div>
+<p><strong>Ce qu'il faut réussir</strong> : que le client reparte en ayant déjà fait une amélioration lui-même. Un client qui a corrigé ses horaires Google pendant la visite croit davantage à la suite qu'un client qui a seulement écouté.</p>
+
+<h3><span class="tag">Approche</span>Les étapes</h3>
+<table class="phase">
+<tr><th>Temps</th><th>Ce que je fais</th><th>Ce que fait le client</th><th>Livrable</th></tr>
+<tr><td>Avant</td><td>Préparation de 15 min, 3 constats avec captures</td><td>Remplit le questionnaire en ligne</td><td>—</td></tr>
+<tr><td>Visite</td><td>Entretien guidé, présentation des constats</td><td>Raconte son parcours client ; <strong>réalise un gain rapide avec moi</strong></td><td>Une correction faite</td></tr>
+<tr><td>48 h</td><td>Compte rendu et proposition</td><td>Lit, choisit</td><td>Mail récapitulatif</td></tr>
+<tr><td>Bilan</td><td>Analyse, plan d'action écrit, restitution</td><td>Valide les priorités, s'engage sur une action datée</td><td>Plan de 2 à 3 pages</td></tr>
+</table>
+
+<h3><span class="tag">Formation</span>Le « gain rapide » fait pendant la visite</h3>
+<p>Choisir un geste de 5 à 10 minutes, visible immédiatement, que le client fait lui-même sur son téléphone :</p>
+<ul class="tick">
+<li>corriger un horaire ou ajouter les horaires exceptionnels des fêtes ;</li>
+<li>répondre à un avis resté sans réponse, avec un modèle ;</li>
+<li>ajouter 3 photos récentes à sa fiche ;</li>
+<li>rendre son numéro cliquable dans sa signature de mail.</li>
+</ul>
+
+<h3><span class="tag">Formation</span>La restitution du bilan (45 min)</h3>
+<div class="sess"><div class="top"><b>Lire et s'approprier son plan d'action</b><span>45 min</span></div>
+<h5>Objectif</h5><p class="small">Le client sait expliquer ses 3 priorités avec ses mots, et sait ce qu'il fait seul et ce qu'il délègue.</p>
+<h5>Déroulé</h5><ol class="steps small"><li><b>Situation (10 min)</b>Je résume, il corrige ce qui est faux.</li><li><b>Priorités (15 min)</b>Pour chacune : pourquoi, combien, quel gain estimé, comment on le mesure.</li><li><b>Ce que je déconseille (5 min)</b>Et pourquoi : c'est ce qui crée la confiance.</li><li><b>Engagement (15 min)</b>Il choisit une action, une date, un responsable. On l'écrit ensemble.</li></ol>
+<h5>Test</h5><p class="small">« Si votre associé vous demande ce qu'on a décidé, que lui dites-vous ? » Il doit pouvoir répondre en 3 phrases.</p></div>
+</section>
+
+<!-- MODULE 1 -->
+<section class="guide">
+<div class="ghead t-or"><span class="num">Module 1</span><h2>Fiche Google et avis : 2 séances, 8 gestes</h2><div class="meta"><span>Pack 390 €</span><span>Formation : 45 min + 30 min</span><span>Suivi J+30</span></div></div>
+<p><strong>Ce qu'il faut réussir</strong> : qu'au bout d'un mois, le client demande des avis et y répond sans y penser, et que sa fiche reste juste sans moi.</p>
+
+<h3><span class="tag">Approche</span>Les étapes</h3>
+<table class="phase">
+<tr><th>Temps</th><th>Durée</th><th>Ce que je fais</th><th>Ce que fait le client</th></tr>
+<tr><td>1. Accès</td><td>J0, 20 min</td><td>Vérifie qui est propriétaire, prépare la revendication si besoin</td><td>M'ajoute comme gestionnaire ; filme la validation vidéo si Google la demande</td></tr>
+<tr><td>2. Collecte</td><td>J0 à J5</td><td>Envoie la liste : services, zone, horaires de saison, 10 à 20 photos</td><td>Rassemble et envoie (souvent le plus long : le relancer)</td></tr>
+<tr><td>3. Optimisation</td><td>J5 à J10, 3 h</td><td>Fiche complète, annuaires, kit avis, réponses modèles</td><td>Valide la description et les services</td></tr>
+<tr><td>4. Formation</td><td>J10 et J17</td><td>Deux séances courtes (ci-dessous)</td><td>Fait les gestes sur son téléphone</td></tr>
+<tr><td>5. Suivi</td><td>J+30</td><td>Lecture des performances ensemble</td><td>Refait les gestes sans aide</td></tr>
+</table>
+
+<h3><span class="tag">Formation</span>Programme</h3>
+<div class="sess"><div class="top"><b>Séance 1 · Ma fiche dans ma poche</b><span>45 min · sur son téléphone</span></div>
+<h5>Objectif</h5><p class="small">Le client sait retrouver sa fiche, la modifier et la faire vivre depuis son téléphone.</p>
+<h5>Contenu</h5><ol class="steps small"><li><b>Retrouver sa fiche (5 min)</b>Chercher son entreprise dans Google ou Maps une fois connecté, ou ouvrir l'application. Mettre un raccourci sur l'écran d'accueil.</li><li><b>Modifier les horaires (10 min)</b>Horaires normaux, puis horaires exceptionnels (exercice : saisir les fêtes de fin d'année).</li><li><b>Ajouter des photos (10 min)</b>Prendre 2 photos sur place et les publier. Ce qui fait une bonne photo : lumière, cadrage, pas de texte.</li><li><b>Publier un post (10 min)</b>Une actualité réelle : un chantier terminé, la carte de saison, une fermeture.</li><li><b>Récapituler (10 min)</b>Il refait seul le geste le plus fréquent pour lui. Je complète son tutoriel.</li></ol>
+<h5>Exercice sur ses données</h5><p class="small">Saisir les horaires exceptionnels des 3 prochains jours fériés ; publier une vraie photo du jour.</p></div>
+
+<div class="sess"><div class="top"><b>Séance 2 · La routine des avis</b><span>30 min · une semaine plus tard</span></div>
+<h5>Objectif</h5><p class="small">Le client sait demander un avis au bon moment et répondre à tous les types d'avis.</p>
+<h5>Contenu</h5><ol class="steps small"><li><b>Retour sur la semaine (5 min)</b>Il montre ce qu'il a fait depuis la séance 1.</li><li><b>Demander un avis (10 min)</b>Le message type est enregistré dans ses notes ou en réponse rapide WhatsApp ; on l'envoie ensemble à un vrai client récent. Le QR code est imprimé et placé.</li><li><b>Répondre (15 min)</b>Il répond lui-même à 2 vrais avis : un positif, puis un mitigé ou négatif (ou un exemple fictif si aucun), avec les modèles.</li></ol>
+<h5>Exercice sur ses données</h5><p class="small">Lister les 5 derniers clients et leur envoyer la demande d'avis dans la semaine.</p></div>
+
+<h3><span class="tag">Autonomie</span>Les 8 gestes à maîtriser</h3>
+<table>
+<tr><th>Geste</th><th>Fréquence</th><th>Niveau visé</th></tr>
+<tr><td>Ouvrir sa fiche depuis son téléphone</td><td>Hebdomadaire</td><td>4</td></tr>
+<tr><td>Modifier les horaires normaux et exceptionnels</td><td>Mensuelle</td><td>3</td></tr>
+<tr><td>Ajouter des photos</td><td>Mensuelle</td><td>3</td></tr>
+<tr><td>Publier un post</td><td>Mensuelle</td><td>3</td></tr>
+<tr><td>Envoyer la demande d'avis</td><td>Après chaque prestation</td><td>4</td></tr>
+<tr><td>Répondre à un avis positif</td><td>Hebdomadaire</td><td>4</td></tr>
+<tr><td>Répondre à un avis négatif (avec modèle)</td><td>Rare</td><td>2</td></tr>
+<tr><td>Vérifier et refuser une modification suggérée par Google</td><td>Rare</td><td>2</td></tr>
+</table>
+
+<h3><span class="tag">Supports</span>Ce que le client garde</h3>
+<ul class="tick"><li>Le tutoriel personnalisé : 5 fiches gestes avec ses captures d'écran</li><li>Les 5 modèles de réponse et le message de demande d'avis, dans les notes de son téléphone</li><li>Le QR code imprimé (comptoir, véhicule, facture)</li><li>La fiche mémo mensuelle</li></ul>
+
+<h3><span class="tag">Suivi</span>Indicateurs</h3>
+<p>À J+30 et J+90, comparer : nombre d'avis et part des avis ayant une réponse, appels et demandes d'itinéraire depuis la fiche (même période de l'année précédente si possible), date de la dernière photo publiée.</p>
+</section>
+
+<!-- MODULE 2 -->
+<section class="guide">
+<div class="ghead t-li"><span class="num">Module 2</span><h2>Site vitrine : faire participer le client du début à la fin</h2><div class="meta"><span>dès 1 290 €</span><span>3 à 6 semaines</span><span>Formation : 1 h, puis 30 min</span></div></div>
+<p><strong>Ce qu'il faut réussir</strong> : un site dont le client connaît le contenu parce qu'il l'a fourni, qu'il a testé lui-même avant la mise en ligne, et qu'il sait faire évoluer ou faire modifier efficacement.</p>
+
+<h3><span class="tag">Approche</span>Les étapes</h3>
+<table class="phase">
+<tr><th>Temps</th><th>Durée</th><th>Ce que je fais</th><th>Ce que fait le client</th></tr>
+<tr><td>1. Atelier contenus</td><td>1 h, semaine 1</td><td>Anime : services, clients types, preuves, questions fréquentes</td><td>Répond, puis fournit textes bruts et photos (devoirs avec date)</td></tr>
+<tr><td>2. Structure</td><td>Semaine 1</td><td>Arborescence et page d'accueil maquettée</td><td>Valide par écrit</td></tr>
+<tr><td>3. Réalisation</td><td>Semaines 2 à 4</td><td>Intégration, réécriture des textes, référencement de base, pages légales</td><td>Relit les textes (un seul aller-retour groupé)</td></tr>
+<tr><td>4. Recette</td><td>30 min</td><td>Prépare la liste de tests</td><td><strong>Teste lui-même</strong> : formulaire, appel, affichage sur son téléphone</td></tr>
+<tr><td>5. Mise en ligne</td><td>J0</td><td>Bascule, vérifications, lien avec la fiche Google</td><td>Annonce le site à ses clients</td></tr>
+<tr><td>6. Formation</td><td>J0 et J+7</td><td>Deux séances (ci-dessous)</td><td>Fait les gestes</td></tr>
+</table>
+
+<h3><span class="tag">Formation</span>L'atelier contenus : les questions à poser</h3>
+<div class="two">
+<ul class="check small"><li>Quels sont vos 3 services qui rapportent le plus ?</li><li>Qui est votre client idéal ? Où habite-t-il ?</li><li>Pourquoi vous choisit-on plutôt qu'un concurrent ?</li><li>Quelles sont les 10 questions qu'on vous pose tout le temps ?</li></ul>
+<ul class="check small"><li>Quelles réalisations ou quels plats êtes-vous fier de montrer ?</li><li>Qu'attendez-vous d'un visiteur : un appel, un devis, une réservation ?</li><li>Qu'est-ce qui ne doit surtout pas figurer sur le site ?</li><li>Qui répondra aux demandes, et en combien de temps ?</li></ul>
+</div>
+
+<h3><span class="tag">Formation</span>Programme</h3>
+<div class="sess"><div class="top"><b>Séance 1 · Mon site, ce qu'il contient et où il vit</b><span>1 h · jour de mise en ligne</span></div>
+<h5>Contenu</h5><ol class="steps small"><li><b>Le document de passation (15 min)</b>Domaine, hébergement, comptes, dates de renouvellement : il range le document et vérifie qu'il ouvre ses accès.</li><li><b>Recevoir les demandes (15 min)</b>Il envoie une demande test depuis son téléphone, la retrouve dans sa boîte mail, y répond. On crée un dossier ou un libellé « Demandes site ».</li><li><b>Modifier un contenu (20 min)</b><em>Site avec éditeur</em> : il change un texte, une photo, un horaire, puis annule une modification. <em>Site sans éditeur</em> : il apprend à demander une modification efficace (page, texte exact, photo jointe) par le canal convenu.</li><li><b>Récapituler (10 min)</b>Il refait seul le geste le plus fréquent.</li></ol></div>
+<div class="sess"><div class="top"><b>Séance 2 · Mesurer et faire vivre</b><span>30 min · J+7</span></div>
+<h5>Contenu</h5><ol class="steps small"><li><b>Lire ses chiffres (15 min)</b>Où voir les visites et les demandes ; un seul chiffre à suivre chaque mois. Si la Search Console est installée : sur quelles recherches le site apparaît.</li><li><b>Plan de contenu (15 min)</b>Ce qu'on ajoute au fil de l'année : nouvelles réalisations, carte de saison, questions fréquentes. Qui le fait, quand.</li></ol></div>
+
+<h3><span class="tag">Autonomie</span>Gestes à maîtriser</h3>
+<table>
+<tr><th>Geste</th><th>Niveau visé</th></tr>
+<tr><td>Retrouver ses accès et le document de passation</td><td>3</td></tr>
+<tr><td>Traiter une demande reçue par le site sous 48 h</td><td>4</td></tr>
+<tr><td>Modifier un texte ou une photo (site avec éditeur), ou demander une modification précise (site sans éditeur)</td><td>3</td></tr>
+<tr><td>Lire le nombre de demandes du mois</td><td>3</td></tr>
+<tr><td>Savoir quoi faire si le site ne s'affiche plus (qui appeler, quoi vérifier)</td><td>2</td></tr>
+</table>
+
+<h3><span class="tag">Suivi</span>Indicateurs</h3>
+<p>Demandes reçues par mois, délai de réponse du client, recherches qui affichent le site (Search Console). À J+90 : quelles pages sont vues, quelles questions reviennent, ce qu'il faut ajouter.</p>
+</section>
+
+<!-- MODULE 3 -->
+<section class="guide">
+<div class="ghead t-ink"><span class="num">Module 3</span><h2>Assistant IA : co-construire, entraîner, mesurer</h2><div class="meta"><span>Pack « Gagner du temps » · 590 €</span><span>Formation : 1 h + 30 min</span><span>Mesure J+30</span></div></div>
+<p><strong>Ce qu'il faut réussir</strong> : que le client utilise l'assistant chaque semaine sur la tâche choisie, avec les quatre réflexes (donner le contexte, anonymiser, relire, corriger par allers-retours), et qu'on puisse chiffrer le temps gagné.</p>
+
+<h3><span class="tag">Approche</span>Les étapes</h3>
+<table class="phase">
+<tr><th>Temps</th><th>Durée</th><th>Ce que je fais</th><th>Ce que fait le client</th></tr>
+<tr><td>1. Choix et mesure</td><td>30 min, ensemble</td><td>Aide à choisir une tâche ; chronomètre 3 cas réels</td><td>Apporte 3 exemples récents de la tâche</td></tr>
+<tr><td>2. Sécurité</td><td>30 min, ensemble</td><td>Choix de l'offre, réglage des données, règle écrite</td><td>Crée son compte, coche les réglages lui-même</td></tr>
+<tr><td>3. Consignes</td><td>1 h, ensemble</td><td>Pose les questions et rédige</td><td>Décrit son ton, ses « toujours » et ses « jamais » ; fournit 5 exemples réussis</td></tr>
+<tr><td>4. Tests</td><td>1 h, seul</td><td>10 cas anonymisés, corrections, jeu de test conservé</td><td>—</td></tr>
+<tr><td>5. Formation</td><td>J0 et J+7</td><td>Deux séances (ci-dessous)</td><td>Traite ses vrais cas</td></tr>
+<tr><td>6. Mesure</td><td>J+30</td><td>Chronomètre 3 nouveaux cas ; ajuste les consignes</td><td>Refait les gestes sans aide</td></tr>
+</table>
+
+<h3><span class="tag">Formation</span>Les questions pour écrire les consignes avec le client</h3>
+<div class="two">
+<ul class="check small"><li>Comment parlez-vous à vos clients : « vous » ou « tu », chaleureux ou sobre ?</li><li>Montrez-moi un mail dont vous êtes fier. Et un que vous regrettez.</li><li>Qu'est-ce que vous écrivez à chaque fois ?</li><li>Qu'est-ce qu'il ne faut jamais promettre par écrit ?</li></ul>
+<ul class="check small"><li>Quelle longueur maximale ?</li><li>Quelles informations faut-il toujours vérifier vous-même ?</li><li>Dans quelles langues écrivez-vous ?</li><li>Comment signez-vous ?</li></ul>
+</div>
+
+<h3><span class="tag">Formation</span>Programme</h3>
+<div class="sess"><div class="top"><b>Séance 1 · Travailler avec mon assistant</b><span>1 h · sur son ordinateur</span></div>
+<h5>Objectif</h5><p class="small">Le client traite seul 3 cas réels de la semaine avec l'assistant, en appliquant les quatre réflexes.</p>
+<h5>Contenu</h5><ol class="steps small"><li><b>Ce que fait l'outil, ce qu'il ne fait pas (10 min)</b>Démonstration d'une erreur : je demande un calcul ou une date, l'outil se trompe ou invente. Message : « vous relisez toujours ».</li><li><b>Ouvrir le bon espace (5 min)</b>L'espace dédié, pas une conversation vide. Raccourci dans la barre de favoris.</li><li><b>Anonymiser (10 min)</b>Exercice : il remplace dans un vrai mail les noms, adresses et numéros par [client], [adresse], [téléphone].</li><li><b>Traiter 3 cas réels (25 min)</b>Je montre le premier, on fait le deuxième ensemble, il fait le troisième seul. Il corrige par allers-retours : « plus court », « plus chaleureux ».</li><li><b>Le cas piège (10 min)</b>Je glisse un cas où l'assistant invente un prix ou un délai : il doit le repérer.</li></ol></div>
+<div class="sess"><div class="top"><b>Séance 2 · Améliorer mon assistant</b><span>30 min · J+7</span></div>
+<h5>Contenu</h5><ol class="steps small"><li><b>Revue de la semaine (10 min)</b>Qu'est-ce qui a bien marché ? Quelles réponses a-t-il dû beaucoup corriger ?</li><li><b>Corriger une consigne (10 min)</b>Il ajoute lui-même une règle (« ne jamais commencer par "J'espère que vous allez bien" ») et constate l'effet.</li><li><b>Enrichir les documents (5 min)</b>Il ajoute un nouveau modèle réussi aux documents de référence.</li><li><b>Hors périmètre (5 min)</b>Ce qu'on fait quand la demande sort de la tâche prévue : une conversation séparée, avec les mêmes réflexes.</li></ol></div>
+
+<h3><span class="tag">Autonomie</span>Gestes à maîtriser</h3>
+<table>
+<tr><th>Geste</th><th>Niveau visé</th></tr>
+<tr><td>Ouvrir l'espace dédié et y traiter un cas</td><td>4</td></tr>
+<tr><td>Anonymiser un texte avant de le coller</td><td>4</td></tr>
+<tr><td>Repérer une information inventée (prix, date, promesse)</td><td>3</td></tr>
+<tr><td>Corriger le résultat par allers-retours</td><td>4</td></tr>
+<tr><td>Ajouter une règle aux consignes</td><td>3</td></tr>
+<tr><td>Vérifier le réglage de confidentialité de son compte</td><td>2</td></tr>
+</table>
+
+<h3><span class="tag">Suivi</span>Mesure du gain (base de l'étude de cas)</h3>
+<table>
+<tr><th></th><th>Avant</th><th>J+30</th></tr>
+<tr><td>Temps moyen par cas (3 cas chronométrés)</td><td>… min</td><td>… min</td></tr>
+<tr><td>Nombre de cas par semaine</td><td>…</td><td>…</td></tr>
+<tr><td>Temps gagné estimé par mois</td><td colspan="2">(temps avant − temps après) × cas par semaine × 4</td></tr>
+<tr><td>Satisfaction du client (1 à 5)</td><td>—</td><td>…</td></tr>
+</table>
+</section>
+
+<!-- MODULE 4 -->
+<section class="guide">
+<div class="ghead t-mi"><span class="num">Module 4</span><h2>Automatiser une tâche : l'approche en 6 temps et la formation du client</h2><div class="meta"><span>Pack « Gagner du temps »</span><span>Formation : 45 min + 30 min</span><span>Rodage : 1 semaine</span></div></div>
+<p><strong>Ce qu'il faut réussir</strong> : une automatisation qui tourne sans surprise, et un client qui comprend ce qu'elle fait, sait la piloter au quotidien, sait réagir à une panne et sait la mettre en pause. Un client qui ne comprend pas son automatisation finit par la débrancher au premier incident.</p>
+
+<h3><span class="tag">Approche</span>Les 6 temps</h3>
+<table class="phase">
+<tr><th>Temps</th><th>Durée</th><th>Ce que je fais</th><th>Ce que fait le client</th><th>Livrable</th></tr>
+<tr><td>1. Cartographier</td><td>45 min, ensemble</td><td>Anime, dessine le processus actuel sur une feuille</td><td>Décrit chaque étape réelle, avec ses ressaisies et ses oublis</td><td>Schéma « avant », temps estimé</td></tr>
+<tr><td>2. Concevoir</td><td>30 min, seul</td><td>Schéma cible, champs, textes des messages, alertes</td><td>Valide par écrit</td><td>Fiche de conception d'une page</td></tr>
+<tr><td>3. Construire et tester</td><td>1 h 30, seul</td><td>Construction étape par étape ; tests des cas limites</td><td>—</td><td>Automatisation testée</td></tr>
+<tr><td>4. Roder</td><td>1 semaine</td><td>Surveille chaque jour</td><td>Utilise réellement ; vérifie chaque soir que chaque demande a sa ligne</td><td>Liste d'ajustements</td></tr>
+<tr><td>5. Former</td><td>J+7 et J+14</td><td>Deux séances (ci-dessous)</td><td>Pilote, simule une panne</td><td>Tutoriel, procédure de secours</td></tr>
+<tr><td>6. Mesurer</td><td>J+30, J+90</td><td>Bilan chiffré ; à J+90, purge des données anciennes</td><td>Refait les gestes sans aide</td><td>Bilan d'une page</td></tr>
+</table>
+
+<h3><span class="tag">Approche</span>Temps 1 : l'atelier de cartographie, concrètement</h3>
+<ol class="steps">
+<li><b>Choisir le moment de départ</b>« Racontez-moi la dernière demande de devis, depuis le moment où le client vous a contacté. »</li>
+<li><b>Lister chaque étape sur un post-it ou une ligne</b>Qui fait quoi, avec quel outil, combien de temps. Repérer en couleur les ressaisies et les oublis.</li>
+<li><b>Chiffrer</b>Fréquence × durée, et le coût d'un oubli : « combien de devis non relancés le mois dernier ? »</li>
+<li><b>Choisir un seul enchaînement</b>Celui qui combine fréquence élevée, règles simples et coût d'oubli réel.</li>
+<li><b>Définir « réussi »</b>Une phrase vérifiable : « chaque demande est dans le tableau, a reçu un accusé de réception, et est relancée à J+7 si rien n'a bougé ».</li>
+</ol>
+
+<h3><span class="tag">Approche</span>Temps 3 : les tests à faire avant de livrer</h3>
+<div class="two">
+<ul class="check small"><li>Une demande normale, de bout en bout</li><li>Une demande avec un champ vide ou mal rempli</li><li>Une demande avec une photo lourde</li><li>Deux demandes de la même personne (doublon)</li></ul>
+<ul class="check small"><li>Un mail invalide (l'accusé de réception échoue)</li><li>Une panne simulée : connexion coupée → l'alerte arrive-t-elle ?</li><li>Le statut changé à la main → la relance ne part pas</li><li>Les données de test supprimées à la fin</li></ul>
+</div>
+
+<h3><span class="tag">Formation</span>Ce que le client doit comprendre de son automatisation</h3>
+<table>
+<tr><th style="width:30%">Notion</th><th>Comment l'expliquer</th></tr>
+<tr><td><strong>Le schéma</strong></td><td>Une feuille A4 : déclencheur → étapes → résultat. Imprimée et affichée près du bureau.</td></tr>
+<tr><td><strong>Le tableau fait foi</strong></td><td>Tout ce qui compte est dans le tableau. S'il n'y est pas, l'automatisation ne l'a pas vu.</td></tr>
+<tr><td><strong>Le statut pilote tout</strong></td><td>Les relances partent selon le statut. Statut pas à jour = relance au mauvais client.</td></tr>
+<tr><td><strong>Une alerte appelle une action</strong></td><td>Une alerte n'est pas du bruit : elle dit qu'une étape a échoué et renvoie à la procédure de secours.</td></tr>
+<tr><td><strong>Pause et secours</strong></td><td>On peut tout mettre en pause en un clic (vacances, changement d'outil) et travailler à la main pendant ce temps.</td></tr>
+</table>
+
+<h3><span class="tag">Formation</span>Programme</h3>
+<div class="sess"><div class="top"><b>Séance 1 · Comprendre et piloter mon automatisation</b><span>45 min · fin de la semaine de rodage</span></div>
+<h5>Objectif</h5><p class="small">Le client suit une demande de bout en bout, met à jour les statuts et sait où regarder chaque jour.</p>
+<h5>Contenu</h5><ol class="steps small"><li><b>Le schéma (10 min)</b>On le lit ensemble ; il le réexplique avec ses mots.</li><li><b>Suivre une vraie demande (15 min)</b>Il remplit lui-même le formulaire depuis son téléphone, puis retrouve la ligne dans le tableau, l'accusé de réception dans la boîte du « prospect », l'alerte dans sa propre boîte.</li><li><b>Mettre à jour les statuts (10 min)</b>Il passe 3 demandes réelles en « Devis envoyé » ou « Signé ». On vérifie qu'aucune relance ne part pour une demande « Signé ».</li><li><b>Modifier un texte (10 min)</b>Il change une phrase du mail de relance, à l'endroit prévu pour ça, et s'envoie un test.</li></ol>
+<h5>Exercice pour la semaine</h5><p class="small">Chaque soir pendant 5 jours : 2 minutes de revue du tableau, mise à jour des statuts.</p></div>
+
+<div class="sess"><div class="top"><b>Séance 2 · Quand quelque chose se passe mal</b><span>30 min · J+14</span></div>
+<h5>Objectif</h5><p class="small">Le client réagit seul à une alerte, applique la procédure de secours et sait mettre en pause puis relancer.</p>
+<h5>Contenu</h5><ol class="steps small"><li><b>Revue de la semaine (5 min)</b>Les statuts étaient-ils à jour ? Une relance est-elle partie au mauvais moment ?</li><li><b>Panne simulée (15 min)</b>Je coupe volontairement une connexion. Il reçoit l'alerte, ouvre la procédure de secours, traite la demande à la main, puis me prévient par le canal convenu. Je rétablis et on vérifie ensemble.</li><li><b>Pause et relance (5 min)</b>Il met l'automatisation en pause (« je pars en congés »), vérifie que rien ne part, puis la relance.</li><li><b>Données (5 min)</b>Où sont les données, combien de temps on les garde, comment supprimer une demande si un prospect le demande.</li></ol></div>
+
+<h3><span class="tag">Autonomie</span>Les 6 gestes à maîtriser</h3>
+<table>
+<tr><th>Geste</th><th>Fréquence</th><th>Niveau visé</th></tr>
+<tr><td>Revoir le tableau et mettre à jour les statuts</td><td>Quotidienne ou hebdomadaire</td><td>4</td></tr>
+<tr><td>Retrouver une demande et son historique</td><td>Hebdomadaire</td><td>3</td></tr>
+<tr><td>Modifier le texte d'un message automatique</td><td>Rare</td><td>3</td></tr>
+<tr><td>Réagir à une alerte avec la procédure de secours</td><td>Rare</td><td>3</td></tr>
+<tr><td>Mettre en pause et relancer l'automatisation</td><td>Rare</td><td>3</td></tr>
+<tr><td>Supprimer les données d'un prospect sur demande</td><td>Rare</td><td>2</td></tr>
+</table>
+
+<h3><span class="tag">Supports</span>Ce que le client garde</h3>
+<ul class="tick"><li>Le schéma A4 de l'automatisation</li><li>La fiche de documentation (outils, comptes à son nom, données, durée de conservation)</li><li>La procédure de secours en 5 lignes : « si je reçois une alerte, je… »</li><li>Le tutoriel personnalisé : statuts, modification d'un texte, pause</li><li>Deux vidéos courtes : « suivre une demande » et « réagir à une alerte »</li></ul>
+
+<h3><span class="tag">Suivi</span>Indicateurs et ajustements</h3>
+<div class="two">
+<div class="key"><h4>Ce qu'on mesure à J+30</h4><ul class="tick small"><li>Demandes reçues et toutes présentes dans le tableau</li><li>Relances envoyées et réponses obtenues</li><li>Temps hebdomadaire passé sur la tâche, avant et après</li><li>Alertes reçues et comment elles ont été traitées</li></ul></div>
+<div class="warn"><h4>Si les statuts ne sont pas tenus</h4><ul class="tick small"><li>Simplifier : 3 statuts au lieu de 5</li><li>Mettre le changement de statut au plus près du geste (un lien dans l'alerte, un bouton)</li><li>À défaut : remplacer la relance automatique par un rappel au client, qui décide lui-même d'envoyer</li></ul></div>
+</div>
+</section>
+
+<!-- MODULE 5 -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Module 5</span><h2>Atelier IA : avant, pendant, après</h2><div class="meta"><span>2 h en groupe</span><span>Défi de 7 jours</span><span>Version intra-entreprise : charte IA</span></div></div>
+<p><strong>Ce qu'il faut réussir</strong> : que les participants utilisent réellement l'IA dans la semaine qui suit, avec les bons réflexes. Un atelier sans suite s'oublie vite ; le défi de 7 jours transforme les 2 heures en habitude.</p>
+
+<h3><span class="tag">Approche</span>Les étapes</h3>
+<table class="phase">
+<tr><th>Temps</th><th>Ce que je fais</th><th>Livrable</th></tr>
+<tr><td>J-15</td><td>Questionnaire envoyé via l'organisateur (5 questions) ; adaptation des exemples au public (artisans, commerçants, tourisme)</td><td>Exemples adaptés</td></tr>
+<tr><td>J-1</td><td>Mail aux inscrits : créer son compte gratuit, apporter téléphone ou ordinateur, penser à une tâche pénible</td><td>Participants prêts</td></tr>
+<tr><td>Jour J</td><td>Atelier de 2 h (déroulé dans le manuel, module 5)</td><td>Fiche pratique, attestation</td></tr>
+<tr><td>J+1</td><td>Envoi du défi de 7 jours et de la bibliothèque des 10 demandes</td><td>Défi</td></tr>
+<tr><td>J+15</td><td>Mini-quiz de 5 questions et question ouverte : « qu'avez-vous gardé ? »</td><td>Mesure de l'acquis</td></tr>
+<tr><td>J+30</td><td>Bilan à l'organisateur : présence, satisfaction, résultats du quiz, suites souhaitées</td><td>Bilan d'une page</td></tr>
+</table>
+
+<h3><span class="tag">Formation</span>Le questionnaire préalable (via l'organisateur)</h3>
+<ol class="steps small">
+<li><b>Votre métier et la taille de votre structure ?</b></li>
+<li><b>Utilisez-vous déjà un outil d'IA ? Lequel, pour quoi ?</b></li>
+<li><b>Quelle tâche aimeriez-vous faire plus vite ?</b></li>
+<li><b>Qu'est-ce qui vous inquiète dans l'IA ?</b></li>
+<li><b>Avec quel appareil viendrez-vous ?</b></li>
+</ol>
+
+<h3><span class="tag">Formation</span>Le défi de 7 jours (envoyé à J+1)</h3>
+<table>
+<tr><th style="width:16mm">Jour</th><th>Défi</th><th style="width:34%">Réflexe travaillé</th></tr>
+<tr><td>1</td><td>Vérifier que l'entraînement est désactivé sur son compte</td><td>Protéger ses données</td></tr>
+<tr><td>2</td><td>Écrire avec l'IA un mail qu'on repousse depuis longtemps</td><td>Contexte, rôle, tâche, format</td></tr>
+<tr><td>3</td><td>Faire résumer un document public (article, règlement de sa profession)</td><td>Vérifier ce qui est affirmé</td></tr>
+<tr><td>4</td><td>Reformuler un texte de son site ou de sa plaquette, plus clair et plus court</td><td>Corriger par allers-retours</td></tr>
+<tr><td>5</td><td>Lister les 10 questions de ses clients et rédiger les réponses</td><td>Partir de son expérience</td></tr>
+<tr><td>6</td><td>Rédiger la description de sa fiche Google</td><td>Ton et précision</td></tr>
+<tr><td>7</td><td>Choisir la tâche qu'on gardera chaque semaine, et l'écrire</td><td>Transformer en habitude</td></tr>
+</table>
+
+<h3><span class="tag">Évaluation</span>Mini-quiz à J+15 (avec les réponses)</h3>
+<div class="qa">
+<div><b>1. Un outil d'IA peut-il inventer un prix ou une date ?</b>Oui. Il faut toujours vérifier chiffres, dates et noms.</div>
+<div><b>2. Que fait-on avant de coller le mail d'un client ?</b>On remplace noms, adresses et numéros par [client], [adresse], [téléphone].</div>
+<div><b>3. Quelles sont les 4 parties d'une bonne demande ?</b>Contexte, rôle, tâche, format (et si possible un exemple).</div>
+<div><b>4. Une donnée de santé ou une pièce d'identité peut-elle aller dans un outil grand public ?</b>Non : c'est rouge, jamais.</div>
+<div><b>5. Le résultat ne convient pas : que faire ?</b>Le corriger par allers-retours (« plus court », « plus formel ») plutôt que recommencer de zéro.</div>
+</div>
+
+<h3><span class="tag">Modèle</span>Attestation de participation</h3>
+<div class="tpl"><span class="lab">Texte type</span>Je soussigné Robin Borreil atteste que [Nom Prénom], [entreprise], a participé le [date] à l'atelier « L'IA au quotidien, sans risque pour vos données » (durée : 2 heures), organisé par [organisateur] à [lieu]. Contenus abordés : fonctionnement et limites des outils d'IA générative, réglages de confidentialité, méthode de rédaction des demandes, règles d'usage des données. Fait à [lieu], le [date].</div>
+<p class="small muted" style="margin-top:2mm">Une attestation de participation n'est pas une certification. Si l'atelier est facturé comme action de formation, la déclaration d'activité est nécessaire.</p>
+
+<h3><span class="tag">Variante</span>En entreprise : construire la charte IA pendant l'atelier</h3>
+<p>Pour une équipe (demi-journée, 690 €), la dernière heure sert à écrire ensemble la charte d'usage de l'entreprise. Les salariés la rédigent, donc ils l'appliquent.</p>
+<table>
+<tr><th style="width:30%">Rubrique de la charte</th><th>Question posée au groupe</th></tr>
+<tr><td><strong>Outils autorisés</strong></td><td>Quels outils, avec quel compte (personnel ou de l'entreprise) ?</td></tr>
+<tr><td><strong>Usages encouragés</strong></td><td>Sur quelles tâches l'IA nous aide-t-elle vraiment ?</td></tr>
+<tr><td><strong>Données</strong></td><td>Notre feu tricolore : qu'est-ce qui est vert, orange, rouge chez nous ?</td></tr>
+<tr><td><strong>Relecture</strong></td><td>Qu'est-ce qui doit être relu, et par qui, avant d'être envoyé ?</td></tr>
+<tr><td><strong>Transparence</strong></td><td>Dit-on à nos clients quand un texte a été préparé avec l'IA ?</td></tr>
+<tr><td><strong>Référent</strong></td><td>Qui répond aux questions et fait évoluer la charte ?</td></tr>
+</table>
+
+<h3><span class="tag">Suivi</span>Indicateurs pour l'organisateur</h3>
+<p>Taux de présence, satisfaction moyenne (1 à 5), part des participants ayant fait au moins 4 défis sur 7 (déclaratif), résultats du quiz, thèmes demandés pour un prochain atelier. Ce bilan sert aussi à décrocher la session suivante.</p>
+</section>
+
+</body>
+</html>
