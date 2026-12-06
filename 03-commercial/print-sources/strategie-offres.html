@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Robin Borreil — Recettes techniques</title>
+<link rel="stylesheet" href="print-base.css">
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+body{background:#FFFFFF;font-size:10.5pt}
+.cover{height:263mm;display:flex;flex-direction:column;break-after:page}
+.cover img{width:40px;height:40px;border-radius:11px}
+.cover h1{font-size:34pt;margin-top:26mm}
+.cover .lead{font-size:13pt;color:var(--body);margin-top:6mm;max-width:155mm}
+.toc{margin-top:12mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.toc div{background:var(--soft);border-radius:14px;padding:5mm}
+.toc b{font-family:'Unbounded',sans-serif;font-size:10pt;display:block;margin-bottom:1mm}
+.cover .note{margin-top:auto;font-size:9pt;color:var(--muted)}
+.how{margin-top:8mm;border:1.5px dashed #C4C4CC;border-radius:14px;padding:5mm;font-size:9.5pt}
+.how b{display:block;margin-bottom:1mm}
+.guide{break-before:page}
+.ghead{border-radius:18px;padding:7mm;margin-bottom:6mm}
+.ghead .num{font-family:'Unbounded',sans-serif;font-weight:700;font-size:10pt}
+.ghead h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20pt;letter-spacing:-.025em;line-height:1.1;margin:2mm 0 3mm}
+.meta{display:flex;flex-wrap:wrap;gap:2mm}
+.meta span{background:rgba(255,255,255,.7);border-radius:999px;padding:1.5mm 3.5mm;font-size:8.5pt;font-weight:600}
+.t-ink .meta span{background:rgba(255,255,255,.15)}
+h3{margin:7mm 0 2.5mm;font-size:12.5pt;break-after:avoid}
+h3 .tag{font-family:'Onest',sans-serif;font-size:8.5pt;font-weight:700;background:var(--soft);border-radius:999px;padding:1mm 3mm;margin-right:2mm;vertical-align:middle;letter-spacing:0}
+h4{margin-top:4mm;break-after:avoid}
+p+p{margin-top:2mm}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:2.5mm}
+ol.steps li{counter-increment:s;padding-left:11mm;position:relative;break-inside:avoid}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:7mm;height:7mm;border-radius:50%;background:var(--ink);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-weight:700;font-size:8.5pt;display:grid;place-items:center}
+ol.steps li b{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.key{background:var(--soft);border-radius:12px;padding:4.5mm;break-inside:avoid}
+.key h4{margin:0 0 1.5mm}
+.warn{background:#FFF1EA;border-radius:12px;padding:4.5mm;break-inside:avoid}
+.warn h4{margin:0 0 2mm}
+.tpl{border-left:3px solid var(--or);background:#FFFBF8;border-radius:0 10px 10px 0;padding:3.5mm 4.5mm;margin-top:2.5mm;break-inside:avoid;font-size:10pt}
+.tpl .lab{display:block;font-size:8.5pt;font-weight:700;color:var(--muted);margin-bottom:1mm}
+.qa{display:flex;flex-direction:column;gap:2.5mm}
+.qa div{break-inside:avoid}
+.qa b{display:block}
+.memo{border:2px solid var(--ink);border-radius:14px;padding:5mm;margin-top:6mm;break-inside:avoid}
+.memo h4{font-family:'Unbounded',sans-serif;font-size:10pt;margin:0 0 2mm}
+ul.check{list-style:none;padding:0;display:flex;flex-direction:column;gap:1.8mm}
+ul.check li{padding-left:7mm;position:relative}
+ul.check li::before{content:'';position:absolute;left:0;top:1.2mm;width:3.2mm;height:3.2mm;border:1.5px solid var(--ink);border-radius:3px}
+table{font-size:9.5pt}
+tr{break-inside:avoid}
+.src{font-size:8pt;color:var(--muted);margin-top:6mm;border-top:1px solid var(--line);padding-top:2.5mm}
+.src a{color:var(--muted)}
+.fict{font-size:8.5pt;color:var(--muted);font-style:italic}
+.phase td:first-child{font-weight:700;white-space:nowrap}
+.lvl{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm}
+.lvl div{border-radius:10px;padding:3.5mm;font-size:9pt;background:var(--soft)}
+.lvl b{display:block;font-family:'Unbounded',sans-serif;font-size:9pt;margin-bottom:1mm}
+.sess{border:1.5px solid var(--line);border-radius:12px;padding:4.5mm;margin-top:3mm;break-inside:avoid}
+.sess .top{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;margin-bottom:2mm}
+.sess .top b{font-family:'Unbounded',sans-serif;font-size:10.5pt}
+.sess .top span{font-size:8.5pt;font-weight:700;background:var(--soft);border-radius:999px;padding:1mm 3mm;white-space:nowrap}
+.sess h5{font-size:9pt;font-weight:700;margin:2.5mm 0 1mm;color:var(--muted)}
+pre{font-family:'DejaVu Sans Mono',Menlo,Consolas,monospace;font-size:7.4pt;line-height:1.38;background:#F6F6F8;border:1px solid var(--line);border-radius:10px;padding:4mm;white-space:pre-wrap;word-break:break-word;margin:2.5mm 0}
+code{font-family:'DejaVu Sans Mono',Menlo,Consolas,monospace;font-size:8.6pt;background:#F1F1F4;border-radius:4px;padding:0 1.2mm}
+.path{font-weight:600}
+.schema{display:flex;flex-wrap:wrap;align-items:center;gap:2mm;margin:3mm 0}
+.schema span{background:var(--soft);border-radius:10px;padding:2.5mm 3.5mm;font-size:9pt;font-weight:600}
+.schema i{font-style:normal;color:var(--muted)}
+</style>
+</head>
+<body><section class="cover"><img src="img/logo-rb.png" style="width:40px;border-radius:10px" alt="">
+<h1 style="margin-top:30mm">Stratégie et offres</h1>
+<p class="lead">Le dossier de référence : positionnement, offres et prix, abonnements, plan d'acquisition, secteurs, revue critique et structure du site.</p>
+<div class="toc"><div><b>1 · Positionnement</b>Positionnement</div><div><b>2 · Offres et prix</b>Catalogue des prestations</div><div><b>3 · Abonnements</b>Abonnements — périmètre et conditions</div><div><b>4 · Acquisition</b>Acquisition — trouver les premiers clients</div><div><b>5 · Secteurs cibles</b>Analyse des secteurs cibles</div><div><b>6 · Revue critique</b>Revue critique — 25/11/2026</div><div><b>7 · Site internet</b>Architecture éditoriale du site</div></div>
+<p class="note">Document interne · Rassemblé le 7 décembre 2026 depuis le dépôt robinborreil_test_claude. Les fichiers Markdown du dépôt restent la source à mettre à jour.</p></section><section class="guide"><div class="ghead t-or"><span class="num">1 · Positionnement</span><h2>Positionnement</h2></div><p>Version 2 du 25/11/2026, révisée après la revue critique (<code>revue-critique.md</code>). Ce document fait référence pour tous les supports.</p>
+<h3>En une phrase</h3>
+<p>J'aide les artisans, les restaurants et les petites entreprises du Pays basque à trouver plus de clients et à perdre moins de temps, grâce à un site efficace, une bonne présence sur Google et quelques outils bien choisis, IA comprise.</p>
+<h3>Formulations de référence</h3>
+<table>
+<thead>
+<tr>
+<th>Usage</th>
+<th>Texte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accroche (titre du site)</td>
+<td>Plus de clients, moins de temps perdu.</td>
+</tr>
+<tr>
+<td>Sous-titre</td>
+<td>Site internet, fiche Google et outils simples pour les artisans, restaurants et petites entreprises. Je viens chez vous, je regarde comment vous travaillez, et je ne vous propose que ce qui sert.</td>
+</tr>
+<tr>
+<td>Promesse</td>
+<td>Un seul interlocuteur, des prix fixes, et quelqu'un qui décroche après la livraison.</td>
+</tr>
+<tr>
+<td>Signature courte</td>
+<td>Partenaire numérique des petites entreprises · Pays basque</td>
+</tr>
+<tr>
+<td>Zone (affichée dans l'accroche du site)</td>
+<td>Basé au Pays basque. Je me déplace aussi en Île-de-France, à Bordeaux, Toulouse et Montpellier, et j'interviens à distance partout en France.</td>
+</tr>
+<tr>
+<td>Parcours</td>
+<td>« Je suis Robin Borreil, basé au Pays basque. Diplômé de l'ESSEC (BBA), j'ai d'abord travaillé en gestion de projet, puis je me suis formé en continu au développement web et à ses écosystèmes. » On ne dit jamais « reconversion ».</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pourquoi ce changement</strong> : l'ancienne accroche (« Le web, l'IA et les bons outils, au service de votre activité. Pas l'inverse. ») décrivait des moyens. La nouvelle annonce deux résultats que tout dirigeant de petite entreprise reconnaît, et le sous-titre dit pour qui, où et comment.</p>
+<h3>Trois différenciateurs vérifiables</h3>
+<ol>
+<li><strong>Je viens chez vous.</strong> Une première visite de 45 min, gratuite, sur place au Pays basque. Preuve : c'est la porte d'entrée affichée partout.</li>
+<li><strong>Prix fixes et limites écrites.</strong> Quatre produits à prix public, des abonnements à temps inclus, la réversibilité garantie. Preuve : la page Tarifs.</li>
+<li><strong>Le business avant l'outil.</strong> Formation ESSEC (BBA), gestion de projet, puis développement web par la formation continue : on parle de chantiers, de couverts, de clients, avant de parler de technique. Et parfois la réponse est de ne rien acheter. Preuve : le bilan comporte une rubrique « Ce que je vous déconseille ».</li>
+</ol>
+<h3>Ce qui passe au second plan</h3>
+<ul>
+<li><strong>L'IA</strong> : présentée comme un moyen de gagner du temps, dans le pack « Gagner du temps », jamais comme une expertise. Elle devient un argument de premier plan quand les clients pilotes auront fourni des résultats mesurés.</li>
+<li><strong>Le « diagnostic »</strong> : le mot inquiète les artisans et concurrence les diagnostics gratuits des chambres consulaires. On parle de « visite » (gratuite) et de « bilan » (facultatif).</li>
+</ul>
+<h3>Ce que Robin n'est pas</h3>
+<ul>
+<li>Une agence digitale généraliste.</li>
+<li>Un « expert IA » ou un vendeur de solutions miracles.</li>
+<li>Un prestataire qui exécute sans discuter.</li>
+</ul>
+<h3>Ton et vocabulaire</h3>
+<p><strong>Le ton</strong> : direct, concret, chaleureux, à la première personne. On parle comme à un commerçant qu'on connaît.</p>
+<table>
+<thead>
+<tr>
+<th>On écrit</th>
+<th>On évite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« Vous passez vos soirées sur les devis »</td>
+<td>« Optimisez vos processus »</td>
+</tr>
+<tr>
+<td>« Un site qui vous amène des demandes »</td>
+<td>« Boostez votre présence digitale »</td>
+</tr>
+<tr>
+<td>« Je mets en place des automatisations simples »</td>
+<td>« Expert en automatisation », « IA de pointe »</td>
+</tr>
+<tr>
+<td>« Gagner du temps sur vos devis »</td>
+<td>« Transformation digitale », « 360° », « solutions innovantes »</td>
+</tr>
+<tr>
+<td>« Client pilote », « exemple illustratif »</td>
+<td>Témoignages ou chiffres non vérifiables</td>
+</tr>
+</tbody>
+</table>
+<h3>Ce qu'on peut affirmer</h3>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Formulation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sites</td>
+<td>« Je conçois et développe des sites depuis environ cinq ans » (année exacte à confirmer)</td>
+</tr>
+<tr>
+<td>Visibilité Google</td>
+<td>« J'optimise votre présence sur Google et les annuaires »</td>
+</tr>
+<tr>
+<td>IA et automatisation</td>
+<td>« Je configure des outils simples pour vous faire gagner du temps » ; résultats chiffrés seulement après les clients pilotes</td>
+</tr>
+<tr>
+<td>Conseil</td>
+<td>« Je vous aide à prioriser et à choisir »</td>
+</tr>
+<tr>
+<td>Ateliers</td>
+<td>« J'anime des ateliers pratiques » ; mentionner les 6 mois d'enseignement en économie-gestion</td>
+</tr>
+</tbody>
+</table>
+<h3>Présentations orales</h3>
+<p><strong>30 secondes</strong> : « Je suis Robin, basé au Pays basque. J'aide les artisans, les restaurants et les petites entreprises à trouver plus de clients et à perdre moins de temps : un site qui fonctionne, une fiche Google bien tenue, et quelques outils bien choisis. Je commence toujours par venir voir comment vous travaillez, gratuitement, et je ne propose que ce qui sert. Parfois, c'est juste corriger votre fiche Google. »</p>
+<p><strong>2 minutes</strong> : à rédiger dans le kit de prospection (phase 7a), sur la même trame : un problème, une visite, un exemple de réalisation, un prix fixe, une prochaine étape.</p></section><section class="guide"><div class="ghead t-ink"><span class="num">2 · Offres et prix</span><h2>Catalogue des prestations</h2></div><p>Version 2 du 25/11/2026, simplifiée après la revue critique (<code>00-strategy/revue-critique.md</code>). Prix HT, TVA non applicable (art. 293 B du CGI). Ce sont des hypothèses à confirmer sur les premiers devis.</p>
+<p><strong>Principe</strong> : on vend <strong>4 produits vitrines</strong>, simples à expliquer en une phrase et à prix fixe ou presque. Le reste se fait à la demande, en interne, sans être mis en avant.</p>
+<p><strong>Repère de rentabilité</strong> : 70 à 90 € de l'heure réellement passée. Acompte de 30 % à la commande (50 % pour les entreprises en création). Les comptes et noms de domaine restent au nom du client. Les coûts tiers sont souscrits par le client ou refacturés au réel.</p>
+<h3>La porte d'entrée</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Visite découverte</th>
+<th>Bilan et plan d'action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prix</td>
+<td>Gratuit</td>
+<td>290 € (déduit de toute prestation signée sous 60 jours)</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>45 min sur place au Pays basque, ou en visio</td>
+<td>Entretien de 1 h 30, analyse, restitution de 45 min, plan d'action de 2 à 3 pages</td>
+</tr>
+<tr>
+<td>Charge</td>
+<td>1 h avec la préparation</td>
+<td>Environ 4 h (environ 72 €/h)</td>
+</tr>
+<tr>
+<td>Quand la proposer</td>
+<td>Toujours, c'est le premier rendez-vous</td>
+<td>Seulement si plusieurs chantiers se dessinent, ou pour une structure de plus de 5 personnes</td>
+</tr>
+<tr>
+<td>Phrase clé</td>
+<td>« Je viens voir comment vous travaillez, et je vous dis honnêtement ce qui vaut le coup. »</td>
+<td>« Vous avez déjà eu un diagnostic CCI ou CMA ? Apportez-le, je pars de là. »</td>
+</tr>
+</tbody>
+</table>
+<p>Préparation de la visite : 15 min sur la fiche Google, le site et deux concurrents, avec trois constats concrets à montrer.</p>
+<h3>Les 4 produits vitrines</h3>
+<table>
+<thead>
+<tr>
+<th>Produit</th>
+<th>Prix HT</th>
+<th>Contenu</th>
+<th>Charge</th>
+<th>Pour qui</th>
+<th>Suite naturelle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Être trouvé sur Google</strong></td>
+<td>390 €</td>
+<td>Fiche Google complète (catégories, services, photos, horaires de saison) ; cohérence des principaux annuaires ; kit avis : QR code, message type, 5 modèles de réponse ; 30 min de prise en main</td>
+<td>5 h</td>
+<td>Artisans, restaurants, commerçants, hébergeurs</td>
+<td>Entretien 49 € ; site</td>
+</tr>
+<tr>
+<td><strong>Site vitrine</strong></td>
+<td>à partir de 1 290 € (une page), 2 190 € (jusqu'à 5 pages)</td>
+<td>Site rapide et responsive, demande de contact qualifiée, référencement local de base, mise en ligne de la fiche Google incluse</td>
+<td>16 à 30 h</td>
+<td>Ceux dont le site est absent ou ne rapporte rien</td>
+<td>Entretien 49 €</td>
+</tr>
+<tr>
+<td><strong>Gagner du temps</strong></td>
+<td>590 €</td>
+<td>Un assistant IA configuré pour un usage précis, une automatisation simple, une règle écrite sur les données, 1 h de prise en main, et un point à 30 jours</td>
+<td>7 h</td>
+<td>Artisans (devis, relances), restaurants et conciergeries (réponses clients), indépendants (administratif)</td>
+<td>Accompagnement 149 €</td>
+</tr>
+<tr>
+<td><strong>Atelier</strong></td>
+<td>Collectif : 350 à 600 € le forfait de 2 h. Intra-entreprise : 690 € la demi-journée</td>
+<td>Ateliers pratiques, voir <code>04-training/</code></td>
+<td>4 à 8 h avec la préparation</td>
+<td>Réseaux, associations, TPE</td>
+<td>Visites découverte</td>
+</tr>
+</tbody>
+</table>
+<h3>Programme pilote « Gagner du temps »</h3>
+<p>Il vise les 3 premiers clients, à 350 € au lieu de 590 €. En échange : mesure du temps passé avant et 30 jours après, sur une tâche précise, et témoignage écrit autorisé, même si le résultat est modeste. C'est la seule façon honnête de construire une preuve sur l'IA. On le présente comme tel : « client pilote ».</p>
+<p><strong>Programme pilote élargi (décision du 06/12/2026)</strong> : comme il n'y a que deux clients réels à ce jour, les 3 premiers clients du pack « Être trouvé sur Google » ou d'un site vitrine dans les secteurs prioritaires peuvent aussi bénéficier d'un tarif pilote (−30 %), en échange d'un témoignage et d'une étude de cas autorisée.</p>
+<p>Déclinaisons du pack, mêmes outils et même prix :</p>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Ce qui est livré</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Devis et relances (artisans)</td>
+<td>Demande de devis structurée (travaux, commune, photos) ; modèles de devis et de mails préparés avec l'IA ; relance automatique à J+7</td>
+</tr>
+<tr>
+<td>Réponses clients (restaurants, conciergeries)</td>
+<td>Base de réponses aux questions fréquentes, en plusieurs langues ; réponses aux avis préparées avec l'IA et relues ; messages voyageurs programmés</td>
+</tr>
+<tr>
+<td>Administratif (indépendants, cabinets)</td>
+<td>Assistant configuré sur les modèles internes, sans données clients ; classement des documents ; une automatisation (accueil d'un client, factures)</td>
+</tr>
+</tbody>
+</table>
+<h3>À la demande (non mis en avant)</h3>
+<table>
+<thead>
+<tr>
+<th>Prestation</th>
+<th>Prix HT</th>
+<th>Charge</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site sur mesure</td>
+<td>à partir de 3 490 €</td>
+<td>40 à 45 h</td>
+</tr>
+<tr>
+<td>Version bilingue d'un site</td>
+<td>à partir de 390 €</td>
+<td>5 h</td>
+</tr>
+<tr>
+<td>Refonte technique à contenu constant</td>
+<td>à partir de 790 €</td>
+<td>10 h</td>
+</tr>
+<tr>
+<td>Migration d'hébergement ou de domaine</td>
+<td>190 €</td>
+<td>2 h</td>
+</tr>
+<tr>
+<td>Organisation documentaire, tableau de suivi des prospects</td>
+<td>à partir de 290 €</td>
+<td>3,5 h</td>
+</tr>
+<tr>
+<td>Charte d'usage de l'IA (TPE de 5 personnes et plus)</td>
+<td>390 €</td>
+<td>5 h</td>
+</tr>
+</tbody>
+</table>
+<h3>Interventions ponctuelles (grille unique)</h3>
+<p>Ajoutée le 02/12/2026. Cette grille sert aussi pour les dépassements d'abonnement.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Prix HT</th>
+<th>Équivalent horaire</th>
+<th>Conditions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Petite intervention</td>
+<td>50 €</td>
+<td>100 €/h</td>
+<td>Jusqu'à 30 min, à distance, <strong>dossier connu</strong> : un site ou des outils que j'ai réalisés ou que j'entretiens, ou un client déjà vu en visite ou en bilan</td>
+</tr>
+<tr>
+<td>Intervention</td>
+<td>150 €</td>
+<td>75 €/h</td>
+<td>Jusqu'à 2 h. C'est le minimum pour un dossier que je ne connais pas : la prise de connaissance est incluse</td>
+</tr>
+<tr>
+<td>Demi-journée</td>
+<td>300 €</td>
+<td>75 €/h</td>
+<td>Environ 4 h, sur place ou à distance : chantier, prise en main, atelier individuel</td>
+</tr>
+<tr>
+<td>Journée (TJM)</td>
+<td>550 €</td>
+<td>~79 €/h</td>
+<td>Environ 7 h : conseil, mise en place, accompagnement d'équipe</td>
+</tr>
+<tr>
+<td>Hors jours ouvrés</td>
+<td>+50 %</td>
+<td>—</td>
+<td>Seulement sur accord préalable</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pourquoi 550 € par jour.</strong>
+- <strong>Marché</strong> : un développeur web indépendant facture couramment entre 350 et 500 € par jour, et un consultant entre 500 et 800 € (ordres de grandeur à vérifier sur Malt et auprès de confrères locaux). Le double profil business et web justifie le haut de la première fourchette.
+- <strong>Image</strong> : en dessous de 450 €, le prix envoie un signal « petit prix » aux dirigeants de TPE.
+- <strong>TVA</strong> : en franchise en base, 550 € HT = 550 € payés. Un concurrent assujetti au même prix HT coûte 660 € TTC à un client qui ne récupère pas la TVA.
+- <strong>Méthode</strong> : on ajustera après 5 à 10 journées vendues. Si personne ne discute le prix, c'est qu'il est trop bas.</p>
+<p><strong>Pourquoi 50 € et pas 40 €.</strong>
+- 50 € pour 30 min, c'est 100 €/h. Le petit format paie la mise en route et l'interruption : il doit coûter plus cher à l'heure que le reste.
+- 50 €, c'est aussi environ le prix d'un mois d'Entretien (49 €). Une seule petite intervention coûte autant qu'un mois d'abonnement, qui en inclut une chaque mois : l'argument de vente de l'abonnement est tout trouvé.</p>
+<p>Les ateliers intra-entreprise restent à 690 € la demi-journée et 1 190 € la journée : leur prix inclut la préparation, les supports et l'évaluation.</p>
+<h3>Déplacements</h3>
+<ul>
+<li>Pays basque, dans un rayon d'environ 40 km : inclus.</li>
+<li>Île-de-France, Bordeaux, Toulouse, Montpellier : transport et hébergement au réel, ou forfait annoncé sur le devis. On regroupe les rendez-vous.</li>
+</ul>
+<h3>Ce qu'on ne vend pas</h3>
+<ul>
+<li>Boutique en ligne complexe, application, intégration avec un ERP : on oriente vers un partenaire.</li>
+<li>Animation quotidienne des réseaux sociaux.</li>
+<li>Toute garantie de position sur Google ou de visibilité dans les assistants IA.</li>
+</ul></section><section class="guide"><div class="ghead t-soft"><span class="num">3 · Abonnements</span><h2>Abonnements — périmètre et conditions</h2></div><p>Version 2 du 25/11/2026. Elle passe de 4 formules à 2 formules publiques plus le sur mesure (voir <code>00-strategy/revue-critique.md</code>). <strong>À faire relire par un juriste avant la première signature.</strong> Prix HT, TVA non applicable (art. 293 B du CGI).</p>
+<h3>Les formules</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Entretien</th>
+<th>Accompagnement</th>
+<th>Sur mesure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prix mensuel HT</td>
+<td>49 €</td>
+<td>149 €</td>
+<td>Sur devis, à partir de 390 €</td>
+</tr>
+<tr>
+<td>En une phrase</td>
+<td>« Votre site entretenu, comme une révision de voiture. »</td>
+<td>« Quelqu'un qui connaît vos outils et que vous pouvez appeler. »</td>
+<td>« Votre service numérique externalisé. »</td>
+</tr>
+<tr>
+<td>Pour qui</td>
+<td>Tout client qui a un site</td>
+<td>Petite structure qui fait évoluer ses outils</td>
+<td>Structures de 5 personnes et plus</td>
+</tr>
+<tr>
+<td>Hébergement, HTTPS, sauvegardes hebdomadaires, mises à jour, surveillance</td>
+<td>Oui</td>
+<td>Oui</td>
+<td>Oui</td>
+</tr>
+<tr>
+<td>Temps inclus par mois</td>
+<td>30 min, sur le site</td>
+<td>2 h, sur le site, la fiche Google et les outils installés, points de suivi compris</td>
+<td>Défini au devis</td>
+</tr>
+<tr>
+<td>Point de suivi</td>
+<td>—</td>
+<td>45 min par trimestre</td>
+<td>Mensuel</td>
+</tr>
+<tr>
+<td>Délai de première réponse</td>
+<td>48 h ouvrées</td>
+<td>24 h ouvrées</td>
+<td>24 h ouvrées</td>
+</tr>
+<tr>
+<td>Engagement</td>
+<td>12 mois</td>
+<td>6 mois, puis sans engagement</td>
+<td>6 mois</td>
+</tr>
+</tbody>
+</table>
+<h3>Le temps inclus, simplement</h3>
+<ul>
+<li>Décompte par demi-heure, noté dans un tableau partagé avec le client.</li>
+<li>Le temps non utilisé n'est pas reporté. En contrepartie, l'Accompagnement prévoit un point trimestriel qui sert à l'utiliser utilement.</li>
+<li>Au-delà du temps inclus : grille des interventions ponctuelles (50 € jusqu'à 30 min, 150 € jusqu'à 2 h), après accord écrit (un email suffit).</li>
+<li>Une demande de plus de 2 h fait l'objet d'un devis.</li>
+</ul>
+<h3>Exclus de toutes les formules</h3>
+<ul>
+<li>Abonnements logiciels tiers.</li>
+<li>Rédaction de contenus longs, photos, traductions.</li>
+<li>Nouveaux sites, nouvelles automatisations ou nouveaux produits (packs, ateliers).</li>
+<li>Interventions le soir, le week-end ou les jours fériés, sauf accord préalable.</li>
+<li>Outils que Robin n'a ni installés ni pris en charge par écrit.</li>
+</ul>
+<h3>Engagements réciproques</h3>
+<ul>
+<li><strong>Le client</strong> donne les accès nécessaires, prévient en cas de changement, valide dans un délai raisonnable, et reste propriétaire et responsable de son site, de ses contenus et de ses données.</li>
+<li><strong>Robin</strong> tient le tableau des interventions et remet à la résiliation, sans frais, sous 15 jours, tous les accès, fichiers et documentations.</li>
+</ul>
+<h3>Résiliation</h3>
+<p>Après l'engagement minimal, préavis d'un mois, par email.</p>
+<h3>Clients existants</h3>
+<ul>
+<li><strong>Ancien Essentiel à 49 €</strong> : bascule vers l'Entretien, au même prix, avec 30 min incluses au lieu d'« une petite modification ». À vérifier contrat par contrat.</li>
+<li><strong>Ancien Confort à 119 €</strong> : conditions maintenues jusqu'à l'échéance. Ensuite, deux choix : l'Accompagnement à 149 € (2 h, tous les outils, point trimestriel ; l'email professionnel reste inclus pour eux) ou l'Entretien à 49 €. On n'augmente jamais un client en cours d'engagement.</li>
+</ul>
+<h3>Pourquoi pas plus de formules</h3>
+<p>Quatre formules obligeaient l'artisan à comparer au lieu de décider. Le cas « petite structure qui veut plus que l'entretien » est couvert par l'Accompagnement. Celui de « l'entreprise qui externalise son numérique » est trop rare et trop spécifique pour un prix public : il passe en sur mesure.</p></section><section class="guide"><div class="ghead t-or"><span class="num">4 · Acquisition</span><h2>Acquisition — trouver les premiers clients</h2></div><p>Version 1 du 25/11/2026. Le site ne fera pas venir de clients avant plusieurs mois. Les 12 premiers mois reposent sur le réseau, le terrain et la recommandation. Ce plan tient en <strong>6 heures par semaine</strong>.</p>
+<h3>Canaux, par ordre de rendement attendu</h3>
+<table>
+<thead>
+<tr>
+<th>Canal</th>
+<th>Pourquoi</th>
+<th>Effort</th>
+<th>Délai avant le premier client</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Clients existants (Jeu Formation, La Canaillerie) et réseau personnel</td>
+<td>Ils te connaissent déjà : entretien ou accompagnement, recommandation, témoignage. Le réseau personnel (famille, anciens collègues, ESSEC) apporte les premières introductions</td>
+<td>Faible</td>
+<td>Immédiat</td>
+</tr>
+<tr>
+<td>2. Terrain : le « constat Google »</td>
+<td>Montrer à un artisan ou un restaurateur trois choses concrètes à corriger sur sa fiche Google, préparées en 15 min. C'est tangible, gratuit, et ça ouvre la visite</td>
+<td>Moyen</td>
+<td>2 à 6 semaines</td>
+</tr>
+<tr>
+<td>3. Prescripteurs</td>
+<td>Experts-comptables, coworkings, graphistes, photographes, imprimeurs : ils voient passer les besoins</td>
+<td>Moyen</td>
+<td>1 à 3 mois</td>
+</tr>
+<tr>
+<td>4. Réseaux d'entreprises locaux</td>
+<td>Clubs d'entreprises, rencontres CCI et CMA, associations de commerçants</td>
+<td>Moyen</td>
+<td>1 à 3 mois</td>
+</tr>
+<tr>
+<td>5. Ateliers (CCI, CMA, coworkings)</td>
+<td>Crédibilité et contacts qualifiés, rarement des ventes directes</td>
+<td>Élevé au début</td>
+<td>3 à 6 mois</td>
+</tr>
+<tr>
+<td>6. Ta propre fiche Google et le site</td>
+<td>Indispensables, mais lents</td>
+<td>Faible une fois en place</td>
+<td>6 mois et plus</td>
+</tr>
+</tbody>
+</table>
+<p><strong>On écarte pour l'instant</strong> la publicité payante, la prospection par email à froid en masse et LinkedIn comme canal principal. Ces canaux sont peu adaptés aux artisans et aux restaurateurs.</p>
+<h3>Le « constat Google », outil principal de prospection</h3>
+<ol>
+<li>Choisir 10 entreprises par semaine dans les secteurs prioritaires (artisans ; restaurants et hébergements hors saison).</li>
+<li>Pour chacune, 15 min de préparation : fiche Google (catégories, photos, horaires, avis sans réponse), comparaison avec deux concurrents proches, état du site.</li>
+<li>Une page imprimée ou envoyée par WhatsApp : « 3 choses que je corrigerais sur votre fiche Google ». C'est gratuit, sans engagement, et réellement utile même si la personne ne donne pas suite.</li>
+<li>Passer en personne (restaurants : entre 15 h et 17 h, hors saison) ou appeler (artisans : de 7 h 30 à 8 h, ou en fin de journée).</li>
+<li>Proposer la visite découverte de 45 min.</li>
+</ol>
+<p>Les modèles (fiche constat, scripts) sont produits dans le kit de prospection, phase 7a.</p>
+<h3>Routine hebdomadaire (6 h)</h3>
+<table>
+<thead>
+<tr>
+<th>Créneau</th>
+<th>Action</th>
+<th>Objectif</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lundi, 1 h 30</td>
+<td>Préparer 10 constats Google</td>
+<td>10 constats</td>
+</tr>
+<tr>
+<td>Mardi et jeudi, 2 h</td>
+<td>Passages et appels</td>
+<td>3 visites obtenues</td>
+</tr>
+<tr>
+<td>Mercredi, 1 h</td>
+<td>Relances (J+3, J+10), mise à jour du suivi</td>
+<td>Aucun prospect oublié</td>
+</tr>
+<tr>
+<td>Vendredi, 1 h 30</td>
+<td>Un prescripteur ou un événement réseau, une demande de recommandation à un client</td>
+<td>1 nouveau contact relais</td>
+</tr>
+</tbody>
+</table>
+<h3>Indicateurs (à suivre chaque semaine)</h3>
+<table>
+<thead>
+<tr>
+<th>Indicateur</th>
+<th>Cible indicative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Constats envoyés</td>
+<td>10 par semaine</td>
+</tr>
+<tr>
+<td>Visites découverte</td>
+<td>3 par semaine</td>
+</tr>
+<tr>
+<td>Taux visite → devis signé</td>
+<td>1 sur 3 (hypothèse à mesurer)</td>
+</tr>
+<tr>
+<td>Nouveaux contrats récurrents</td>
+<td>2 par mois</td>
+</tr>
+<tr>
+<td>Recommandations demandées</td>
+<td>1 par semaine</td>
+</tr>
+</tbody>
+</table>
+<h3>Les 90 premiers jours</h3>
+<table>
+<thead>
+<tr>
+<th>Période</th>
+<th>Priorités</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semaines 1 à 2</td>
+<td>Appeler les 2 clients (Jeu Formation, La Canaillerie) : proposition d'Entretien, demande de témoignage et de recommandation. Lister 30 contacts du réseau personnel et leur annoncer l'activité. Créer et compléter ta propre fiche Google.</td>
+</tr>
+<tr>
+<td>Semaines 3 à 6</td>
+<td>Démarrer la routine. Recruter les 3 clients pilotes « Gagner du temps ». Rencontrer 3 experts-comptables.</td>
+</tr>
+<tr>
+<td>Semaines 7 à 10</td>
+<td>Proposer l'atelier pilote « L'IA au quotidien pour les artisans » à la CMA ou à la CCI, ou à un coworking (atelier gratuit possible pour le premier). Mettre le site en ligne.</td>
+</tr>
+<tr>
+<td>Semaines 11 à 13</td>
+<td>Premiers résultats des clients pilotes ; publier les premières études de cas ; ajuster les prix si les taux de signature sont trop hauts (prix trop bas) ou trop faibles.</td>
+</tr>
+</tbody>
+</table>
+<h3>Saisonnalité au Pays basque</h3>
+<ul>
+<li><strong>Restaurants, hébergements, conciergeries</strong> : on vend de novembre à mars, pour être prêt à Pâques. Rien d'autre qu'une maintenance de juin à septembre.</li>
+<li><strong>Artisans</strong> : creux relatif en hiver et en août ; ils sont joignables tôt le matin.</li>
+<li><strong>Ateliers</strong> : les programmations des CCI et CMA se construisent souvent plusieurs mois à l'avance. On les contacte dès maintenant pour le printemps.</li>
+</ul></section><section class="guide"><div class="ghead t-ink"><span class="num">5 · Secteurs cibles</span><h2>Analyse des secteurs cibles</h2></div><p>Version 1, du 24/11/2026, révisée le 25/11/2026. Cette analyse repose sur des observations générales du marché des TPE. Elle est à enrichir après chaque diagnostic réel. Les gains ne sont jamais promis : chaque fiche indique <strong>comment les mesurer</strong> chez le client.</p>
+<h3>Vue d'ensemble</h3>
+<p>Révisée le 25/11/2026 après la revue critique : <strong>deux secteurs prioritaires</strong> au lieu de six. Un indépendant qui démarre gagne en répétant la même offre auprès du même type de client : le vocabulaire, les exemples et le bouche-à-oreille s'accumulent.</p>
+<p><strong>Mise à jour du 06/12/2026</strong> : seuls deux clients sont réels, Jeu Formation (site) et La Canaillerie (transfert d'hébergement et reprise du dossier web). Les autres sites sont des projets de démonstration et doivent toujours être présentés comme tels.</p>
+<p>Les notes vont de 1 (faible) à 3 (fort). « Accès » mesure la facilité à rencontrer ces clients au Pays basque.</p>
+<table>
+<thead>
+<tr>
+<th>Secteur</th>
+<th>Solvabilité</th>
+<th>Récurrence</th>
+<th>Accès</th>
+<th>Preuve existante</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artisans du bâtiment</td>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>Projet de démonstration (Couverture Puel)</td>
+<td><strong>Prioritaire</strong> : page dédiée, prospection active</td>
+</tr>
+<tr>
+<td>Restauration, hébergement, conciergeries</td>
+<td>2 à 3</td>
+<td>2 à 3</td>
+<td>3</td>
+<td>Client La Canaillerie : transfert d'hébergement et reprise du dossier web, sans création de site</td>
+<td><strong>Prioritaire</strong> : page dédiée, prospection hors saison (novembre à mars)</td>
+</tr>
+<tr>
+<td>Commerçants</td>
+<td>2</td>
+<td>1</td>
+<td>3</td>
+<td>—</td>
+<td>Pack Google et ateliers collectifs via les associations de commerçants</td>
+</tr>
+<tr>
+<td>TPE et PME de services</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>—</td>
+<td>Sur mesure via le réseau et les ateliers intra-entreprise ; pas de prospection à froid</td>
+</tr>
+<tr>
+<td>Professions libérales</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>Projet de démonstration (B.M.C &amp; Associés)</td>
+<td>Au cas par cas : contraintes déontologiques fortes</td>
+</tr>
+<tr>
+<td>Coachs, consultants, indépendants</td>
+<td>1 à 2</td>
+<td>1</td>
+<td>3</td>
+<td>Projet de démonstration (Baba Yoga)</td>
+<td>Ateliers ; souvent prescripteurs</td>
+</tr>
+<tr>
+<td>Organismes de formation</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>Client Jeu Formation : site internet</td>
+<td>D'abord partenaires (porter des ateliers), ensuite clients</td>
+</tr>
+<tr>
+<td>Entrepreneurs en création, associations</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>—</td>
+<td>Ateliers via BGE, pépinières, réseaux ; tarif adapté</td>
+</tr>
+</tbody>
+</table>
+<p>Les analyses détaillées ci-dessous restent valables comme référence. Elles servent à préparer une visite, pas à définir des offres par secteur.</p>
+<h3>Règles communes à tous les secteurs</h3>
+<ul>
+<li><strong>RGPD</strong> : tout fichier client, formulaire ou automatisation qui manipule des données personnelles doit avoir une finalité, une durée de conservation et un sous-traitant identifié. Avec chaque outil tiers, vérifier où sont stockées les données et s'il existe un accord de traitement (DPA).</li>
+<li><strong>IA</strong> : ne jamais mettre de données clients identifiantes dans une offre d'IA grand public sans avoir vérifié ses conditions (réutilisation pour l'entraînement, conservation). On privilégie les offres professionnelles ou l'anonymisation.</li>
+<li><strong>Site</strong> : mentions légales, politique de confidentialité, gestion des cookies, accessibilité raisonnable.</li>
+<li><strong>Pas de site par défaut</strong> : si la fiche Google et un bon outil de prise de contact suffisent, on le dit.</li>
+</ul>
+<hr />
+<h3>1. Artisans du bâtiment</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : les devis se font le soir et prennent du temps ; les relances sont oubliées ; les demandes arrivent par téléphone, SMS et Facebook sans suivi ; le chantier passe avant la visibilité ; les photos de chantier ne sont pas exploitées.</li>
+<li><strong>Besoins réellement solvables</strong> : être trouvé localement sur Google ; recevoir des demandes qualifiées (type de travaux, commune, budget, photos) ; aller plus vite sur les devis et les relances.</li>
+<li><strong>Outils déjà utilisés</strong> : téléphone et WhatsApp, Excel ou Word, un logiciel de devis du bâtiment (Obat, Tolteck, Batappli ou équivalent), Google Agenda, parfois une page Facebook.</li>
+<li><strong>Solutions pertinentes</strong> : fiche Google complète avec photos de chantiers ; formulaire de demande qualifiée, avec photos ; modèles de devis et réponses types ; relance automatique des devis non signés ; méthode de collecte d'avis après chantier ; site vitrine centré sur les réalisations.</li>
+<li><strong>Gains à mesurer</strong> : temps moyen passé par devis (avant / après, sur 10 devis) ; taux de devis relancés ; nombre de demandes reçues via Google par mois.</li>
+<li><strong>Objections</strong> : « J'ai déjà trop de travail. » (Réponse : alors l'enjeu est de mieux choisir ses chantiers et de gagner du temps, pas d'en avoir plus.) « Internet, c'est pas pour mes clients. » « J'ai déjà payé un site qui ne sert à rien. »</li>
+<li><strong>Contraintes</strong> : mentions d'assurance décennale sur devis et factures, et cohérence avec le site ; labels (RGE, Qualibat) à n'afficher que s'ils sont valides ; données de chantier et adresses de clients.</li>
+<li><strong>Récurrence possible</strong> : abonnement Essentiel (site, fiche Google, avis) ; mise à jour saisonnière des réalisations.</li>
+</ul>
+<h3>2. Restaurateurs</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : informations fausses ou datées sur Google (horaires, menu) ; avis non gérés ; appels répétitifs pour les réservations ; clientèle étrangère en saison ; aucun temps pour le numérique en service.</li>
+<li><strong>Besoins réellement solvables</strong> : des informations justes partout ; une réservation simple ; une carte lisible sur mobile et bilingue ; des réponses aux avis.</li>
+<li><strong>Outils déjà utilisés</strong> : Google Business Profile, Instagram, un module de réservation (TheFork, Zenchef ou équivalent), une caisse enregistreuse, WhatsApp.</li>
+<li><strong>Solutions pertinentes</strong> : fiche Google tenue à jour ; site court (carte, horaires, réservation, accès) en français et en anglais, voire en espagnol ; carte facile à modifier ; modèles de réponses aux avis préparés avec l'IA et relus par le restaurateur ; mise à jour saisonnière.</li>
+<li><strong>Gains à mesurer</strong> : appels pour des questions pratiques (relevé sur 2 semaines) ; actions sur la fiche Google (appels, itinéraires) ; réservations en ligne par mois.</li>
+<li><strong>Objections</strong> : « Instagram me suffit. » « Pas le temps. » « TheFork fait déjà tout. »</li>
+<li><strong>Contraintes</strong> : information sur les 14 allergènes réglementaires ; prix affichés ; droit à l'image des clients et du personnel ; saisonnalité de la trésorerie.</li>
+<li><strong>Récurrence possible</strong> : forfait de saison (ouverture et fermeture), Essentiel. Exemple de dossier : La Canaillerie (Anglet), proposition en cours.</li>
+</ul>
+<h3>3. Conciergeries</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : beaucoup de messages répétitifs aux voyageurs ; coordination des ménages et des interventions ; reporting aux propriétaires fait à la main ; acquisition de nouveaux propriétaires.</li>
+<li><strong>Besoins réellement solvables</strong> : automatiser les messages et les plannings ; présenter un reporting propre aux propriétaires ; avoir un site qui convainc les propriétaires, pas les voyageurs.</li>
+<li><strong>Outils déjà utilisés</strong> : Airbnb et Booking, un channel manager (Smoobu, Beds24, Lodgify ou équivalent), WhatsApp, Google Sheets, parfois un outil de gestion des ménages.</li>
+<li><strong>Solutions pertinentes</strong> : bibliothèque de messages et de livrets d'accueil numériques ; tableau de planning partagé ; rapport mensuel propriétaire semi-automatique ; site d'acquisition de propriétaires avec simulateur de revenus clairement présenté comme une estimation.</li>
+<li><strong>Gains à mesurer</strong> : temps hebdomadaire passé sur les messages ; délai de production du reporting mensuel ; demandes de propriétaires via le site.</li>
+<li><strong>Objections</strong> : « Mon channel manager fait déjà ça. » (Souvent vrai en partie : le diagnostic doit vérifier ce qui est réellement utilisé.)</li>
+<li><strong>Contraintes</strong> : réglementation locale des meublés de tourisme, stricte et évolutive au Pays basque, sur laquelle aucun conseil juridique ne doit être donné ; taxe de séjour ; données des voyageurs (pièces d'identité : ne jamais les stocker dans des outils non prévus pour).</li>
+<li><strong>Récurrence possible</strong> : forte. Évolution ou Partenaire pour les structures de 3 personnes ou plus.</li>
+</ul>
+<h3>4. Professions libérales (avocats, experts-comptables, architectes, santé, paramédical)</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : charge administrative ; prise de rendez-vous ; documents et modèles dispersés ; site daté ; peur de l'IA à cause de la confidentialité.</li>
+<li><strong>Besoins réellement solvables</strong> : un site sobre et conforme ; prise de rendez-vous en ligne ; organisation documentaire ; usage de l'IA sécurisé sur des tâches sans données sensibles (rédaction générique, veille, modèles).</li>
+<li><strong>Outils déjà utilisés</strong> : logiciel métier (gestion de cabinet ou dossier patient), Outlook ou Gmail, Doctolib ou équivalent pour la santé, Word.</li>
+<li><strong>Solutions pertinentes</strong> : site conforme aux règles de la profession ; charte d'usage de l'IA pour le cabinet ; assistant IA configuré sur les modèles internes, sans données clients ; arborescence documentaire et conventions de nommage.</li>
+<li><strong>Gains à mesurer</strong> : temps passé sur des tâches rédactionnelles récurrentes ; appels pour prendre rendez-vous.</li>
+<li><strong>Objections</strong> : « Secret professionnel. » (Légitime : on y répond par la charte et par le choix des cas d'usage.) « Mon Ordre interdit la publicité. »</li>
+<li><strong>Contraintes</strong> : secret professionnel ; règles déontologiques de communication propres à chaque Ordre (à vérifier profession par profession) ; données de santé soumises à des hébergeurs certifiés HDS. <strong>On n'automatise aucun traitement de données de santé ou de dossiers clients sans validation du professionnel et vérification réglementaire.</strong></li>
+<li><strong>Récurrence possible</strong> : Essentiel ou Évolution. Projet de démonstration : B.M.C &amp; Associés.</li>
+</ul>
+<h3>5. Coachs et consultants</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : prospection irrégulière ; difficulté à expliquer leur offre ; production de contenus chronophage ; suivi des prospects dans la tête ou dans un carnet.</li>
+<li><strong>Besoins réellement solvables</strong> : une offre claire sur un site simple ; prise de rendez-vous et relances ; un assistant IA pour préparer contenus et propositions ; un suivi simple des prospects.</li>
+<li><strong>Outils déjà utilisés</strong> : LinkedIn, Calendly, Canva, Notion ou Google Drive, ChatGPT en usage libre.</li>
+<li><strong>Solutions pertinentes</strong> : page d'offre et prise de rendez-vous ; assistant IA configuré sur leur méthode et leur ton ; tableau de suivi des prospects avec relances ; automatisation de l'accueil d'un nouveau client (contrat, questionnaire, facture).</li>
+<li><strong>Gains à mesurer</strong> : temps de rédaction par contenu ou par proposition ; taux de relance des prospects.</li>
+<li><strong>Objections</strong> : « Je peux le faire moi-même avec ChatGPT. » (Réponse : oui, l'atelier sert à ça ; l'accompagnement fait gagner le temps de la mise au point.)</li>
+<li><strong>Contraintes</strong> : confidentialité des séances (aucun compte rendu de séance dans une IA grand public) ; titres et allégations encadrés pour certains accompagnements liés à la santé.</li>
+<li><strong>Récurrence possible</strong> : moyenne. Formations et ateliers comme porte d'entrée naturelle.</li>
+</ul>
+<h3>6. Organismes de formation</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : la conformité Qualiopi impose beaucoup de traçabilité (questionnaires, émargements, évaluations) ; inscriptions et conventions gérées à la main ; site qui doit présenter des programmes conformes ; bilan pédagogique et financier annuel.</li>
+<li><strong>Besoins réellement solvables</strong> : automatiser le parcours administratif du stagiaire ; des fiches programme propres en ligne ; une collecte de satisfaction fiable.</li>
+<li><strong>Outils déjà utilisés</strong> : logiciel de gestion de formation (Digiforma, Dendreo ou équivalent) ou tableurs, Google Forms, outils de signature électronique.</li>
+<li><strong>Solutions pertinentes</strong> : automatisation inscription → convention → convocation → questionnaires ; modèle de fiche programme ; tableau de suivi des indicateurs ; assistant IA pour concevoir des supports pédagogiques.</li>
+<li><strong>Gains à mesurer</strong> : temps administratif par session ; taux de retour des questionnaires.</li>
+<li><strong>Objections</strong> : « Notre logiciel fait déjà tout. » « L'audit Qualiopi nous fait peur, on ne touche à rien. »</li>
+<li><strong>Contraintes</strong> : exigences Qualiopi (ne jamais prétendre garantir la réussite d'un audit) ; données des stagiaires ; accessibilité aux personnes handicapées. Double intérêt : client potentiel et partenaire pour porter tes propres formations.</li>
+<li><strong>Récurrence possible</strong> : forte. Client : Jeu Formation (site internet).</li>
+</ul>
+<h3>7. TPE et PME de services (agences, cabinets, entreprises de 5 à 50 personnes)</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : outils accumulés sans cohérence ; informations dispersées ; dépendance à une personne qui « sait » ; usage sauvage de l'IA par les salariés.</li>
+<li><strong>Besoins réellement solvables</strong> : rationaliser les outils ; documenter les processus ; cadrer l'usage de l'IA ; former les équipes.</li>
+<li><strong>Outils déjà utilisés</strong> : Microsoft 365 ou Google Workspace, un CRM, un outil de gestion de projet, une messagerie interne.</li>
+<li><strong>Solutions pertinentes</strong> : diagnostic approfondi ; charte IA et formation intra-entreprise ; base de connaissances interne ; automatisations entre outils existants.</li>
+<li><strong>Gains à mesurer</strong> : nombre d'outils et coût des abonnements avant / après ; temps de recherche d'information (estimation des équipes).</li>
+<li><strong>Objections</strong> : « On a déjà un prestataire informatique. » (Positionnement complémentaire : usages et organisation, pas infrastructure.)</li>
+<li><strong>Contraintes</strong> : sécurité des comptes, gestion des accès, droit du travail sur les outils de contrôle des salariés.</li>
+<li><strong>Récurrence possible</strong> : forte (Évolution, Partenaire), mais un cycle de vente plus long.</li>
+</ul>
+<h3>8. Commerçants</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : concurrence des grandes plateformes ; fiche Google incomplète ; réseaux sociaux irréguliers ; peu de fidélisation.</li>
+<li><strong>Besoins réellement solvables</strong> : fiche Google et horaires justes ; vitrine en ligne simple ; fidélisation (fichier client, messages) ; publications facilitées.</li>
+<li><strong>Outils déjà utilisés</strong> : caisse (SumUp, Zettle ou équivalent), Instagram, Facebook, WhatsApp.</li>
+<li><strong>Solutions pertinentes</strong> : pack visibilité locale ; assistant IA pour les publications ; fichier client conforme au RGPD.</li>
+<li><strong>Gains à mesurer</strong> : actions sur la fiche Google ; régularité des publications.</li>
+<li><strong>Objections</strong> : budget ; « le e-commerce, ça ne marche pas pour moi ».</li>
+<li><strong>Contraintes</strong> : consentement pour l'envoi de SMS et d'emails marketing ; affichage des prix.</li>
+<li><strong>Récurrence possible</strong> : faible. On passe plutôt par les ateliers collectifs des associations de commerçants.</li>
+</ul>
+<h3>9. Indépendants (autres métiers)</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : tout faire seul ; administratif ; visibilité.</li>
+<li><strong>Besoins réellement solvables</strong> : faibles budgets ; forte valeur des ateliers pratiques.</li>
+<li><strong>Solutions pertinentes</strong> : ateliers « IA assistant » et « visibilité locale » ; diagnostic ; assistant IA configuré.</li>
+<li><strong>Récurrence possible</strong> : faible. Ils sont surtout des prescripteurs et des participants aux ateliers.</li>
+</ul>
+<h3>10. Entrepreneurs en création ou en développement</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : tout est à construire ; budget serré ; risque de surinvestir dans les outils.</li>
+<li><strong>Besoins réellement solvables</strong> : choisir les bons outils dès le départ ; une présence minimale crédible.</li>
+<li><strong>Solutions pertinentes</strong> : diagnostic « démarrage » ; pack fiche Google, page simple et outils de base ; ateliers via les structures d'accompagnement.</li>
+<li><strong>Contraintes</strong> : risque d'impayé (acompte systématique) ; projet qui peut s'arrêter.</li>
+<li><strong>Récurrence possible</strong> : faible au départ, forte si l'entreprise se développe. Partenaires : BGE, pépinières, incubateurs, CCI.</li>
+</ul>
+<h3>11. Associations</h3>
+<ul>
+<li><strong>Problèmes fréquents</strong> : bénévoles qui tournent ; outils gratuits empilés ; adhésions et communication à la main.</li>
+<li><strong>Besoins réellement solvables</strong> : faibles, sauf pour les associations employeuses.</li>
+<li><strong>Outils déjà utilisés</strong> : HelloAsso, Google Drive, WhatsApp, Facebook.</li>
+<li><strong>Solutions pertinentes</strong> : organisation des outils partagés ; passation documentée entre bénévoles ; atelier collectif.</li>
+<li><strong>Contraintes</strong> : données des adhérents ; décisions collégiales qui allongent les délais.</li>
+<li><strong>Récurrence possible</strong> : faible. Tarif adapté possible, en logique de réseau et de visibilité.</li>
+</ul></section><section class="guide"><div class="ghead t-soft"><span class="num">6 · Revue critique</span><h2>Revue critique — 25/11/2026</h2></div><p>Regard d'un consultant indépendant sur la version 1 (positionnement, offres, tarifs, cibles, site). Le verdict : la base est honnête et cohérente, mais elle est <strong>trop large, trop abstraite et trop complexe pour un indépendant qui démarre</strong>. Elle met aussi en avant l'IA, où les preuves manquent encore, plutôt que le web et la visibilité, où elles existent.</p>
+<h3>1. Ce qui ne tient pas</h3>
+<table>
+<thead>
+<tr>
+<th>Problème</th>
+<th>Pourquoi c'est un problème</th>
+<th>Correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>« Le web, l'IA et les bons outils, au service de votre activité. Pas l'inverse. »</td>
+<td>Formule élégante, mais elle décrit des moyens, pas un résultat. Un artisan ne se reconnaît pas dedans. Elle pourrait être signée par n'importe quel freelance.</td>
+<td>Promesse de résultat, plus le local : « Plus de clients, moins de temps perdu. »</td>
+</tr>
+<tr>
+<td>L'IA en tête d'affiche</td>
+<td>Aucune réalisation IA à montrer ; compétence en consolidation. Le premier client exigeant le verra.</td>
+<td>Le web et la visibilité Google mènent (2 clients réels et 7 projets de démonstration, à présenter comme tels). L'IA devient un pack « Gagner du temps », lancé avec un programme pilote honnête.</td>
+</tr>
+<tr>
+<td>Diagnostic payant (290 €) comme porte d'entrée</td>
+<td>(1) Les CCI et CMA proposent régulièrement des diagnostics numériques gratuits ou subventionnés (<a href="https://artisanat.fr/media/1399/download">exemple France Num, CCI et CMA</a>, <a href="https://les-aides.nouvelle-aquitaine.fr/gda-fiche-pdf/5480">dispositifs en Nouvelle-Aquitaine</a>). Vendre un diagnostic, c'est se mettre en concurrence avec du gratuit. (2) Payer pour « qu'on me dise quoi acheter » freine les artisans. (3) 6 à 7 h pour 290 €, soit environ 45 €/h.</td>
+<td>Entrée gratuite : une visite de 45 min. Le bilan à 290 € devient facultatif, réduit à environ 4 h, et se présente en complément des diagnostics consulaires : « Vous avez déjà un diagnostic CCI ? Je pars de là et je le mets en œuvre. »</td>
+</tr>
+<tr>
+<td>4 abonnements (49 / 99 / 249 / 490 €)</td>
+<td>Trop de choix pour un artisan. À 99 €, on paie surtout la différence avec 49 € pour 1 h. La formule à 490 € ne se vendra pas la première année. Le décompte au quart d'heure avec journal est lourd à tenir seul.</td>
+<td>2 formules publiques : Entretien 49 € et Accompagnement 149 € (2 h). « Sur mesure » sur devis pour les structures de 5 personnes et plus.</td>
+</tr>
+<tr>
+<td>22 prestations, 3 catégories, 6 secteurs prioritaires, 10 formations</td>
+<td>Impossible à mémoriser, à expliquer en 2 minutes, à industrialiser. Un indépendant gagne en répétant la même chose bien faite.</td>
+<td>4 produits vitrines + l'à-la-demande en interne ; 2 secteurs prioritaires ; 1 atelier pilote.</td>
+</tr>
+<tr>
+<td>Prestations IA vendues par la technique (« assistant IA configuré », « automatisation par flux »)</td>
+<td>Le client n'achète pas un assistant, il achète des devis plus rapides ou moins d'appels.</td>
+<td>Un seul pack « Gagner du temps », décliné par problème : devis et relances ; réponses clients ; administratif.</td>
+</tr>
+<tr>
+<td>Accueil en 12 sections</td>
+<td>Environ 11 000 px sur mobile : personne ne va au bout. Méthode, offres et tarifs se répètent.</td>
+<td>8 sections. Les formations ont leur page.</td>
+</tr>
+<tr>
+<td>Pas de plan d'acquisition</td>
+<td>Le site ne fera pas venir de clients avant plusieurs mois. Sans routine de prospection, le calendrier dépend du hasard.</td>
+<td>Nouveau document : <code>00-strategy/acquisition.md</code>.</td>
+</tr>
+<tr>
+<td>« Partenaire numérique des petites entreprises »</td>
+<td>Générique, mais compréhensible.</td>
+<td>Gardé comme signature, plus comme promesse.</td>
+</tr>
+</tbody>
+</table>
+<h3>2. Quatre regards clients</h3>
+<h3>L'artisan (couvreur, 50 ans, sur les chantiers toute la journée)</h3>
+<ul>
+<li>« Le web, l'IA… » : <em>« C'est pour les start-up. »</em> Il veut entendre : chantiers, devis, avis Google, quelqu'un qui décroche.</li>
+<li>Diagnostic à 290 € : <em>« Je paie pour qu'on me dise d'acheter un site ? »</em> Il accepte qu'on vienne 45 min gratuitement, sur son terrain.</li>
+<li>Abonnements à 4 niveaux : <em>« Encore un abonnement. »</em> Il comprend un prix fixe et un entretien à 49 €.</li>
+<li><strong>Ce qui le convainc</strong> : voir sa fiche Google à côté de celle d'un concurrent, avec trois corrections concrètes. Un prix fixe, un délai, et un voisin artisan satisfait.</li>
+</ul>
+<h3>Le dirigeant de TPE (agence de 8 personnes)</h3>
+<ul>
+<li>Il comprend la valeur du diagnostic et du conseil, et accepte de payer un cadrage.</li>
+<li>Sa question : <em>« Qui fait quoi, en combien de temps, et qu'est-ce que je mesure ? »</em> Il veut une proposition écrite, des livrables et un interlocuteur sérieux sur les données (usage de l'IA par les salariés).</li>
+<li><strong>Ce qui le convainc</strong> : un atelier intra-entreprise sur l'IA avec une charte, puis un accompagnement sur mesure. C'est le seul profil pour la formule à 390 € et plus par mois.</li>
+</ul>
+<h3>Le commerçant (boutique de déco à Biarritz)</h3>
+<ul>
+<li>Budget serré, peu de temps. Un site n'est souvent pas sa priorité ; Google, Instagram et les avis le sont.</li>
+<li><strong>Ce qui le convainc</strong> : le pack Google à 390 €, un atelier collectif organisé par son association de commerçants, et l'entretien à 49 € s'il a un site.</li>
+<li>Il n'achètera pas d'automatisation.</li>
+</ul>
+<h3>La responsable de programmation de la CCI</h3>
+<ul>
+<li>Elle cherche des intervenants concrets, neutres, sans discours commercial, sur des sujets qui remplissent la salle. L'IA en fait partie, mais l'offre d'intervenants y est abondante.</li>
+<li>Elle vérifie : les références, une fiche programme propre, la capacité à adapter le contenu à un public (artisans, tourisme), la disponibilité sur plusieurs dates.</li>
+<li>Elle ne recommandera jamais un prestataire unique. Le bénéfice pour toi, c'est la visibilité et la crédibilité, pas des ventes directes.</li>
+<li><strong>Ce qui la convainc</strong> : un atelier pilote de 2 h, sur un titre précis et sectorisé (« L'IA au quotidien pour les artisans : 10 usages sans risque pour vos données »), une fiche programme d'une page et un premier retour de participants. Dix formations au catalogue la feraient douter.</li>
+<li>Attention : facturer une action de formation impose la déclaration d'activité (NDA), y compris en sous-traitance d'un organisme déclaré.</li>
+</ul>
+<h3>3. Rentabilité : un mois type crédible (hypothèse de travail)</h3>
+<table>
+<thead>
+<tr>
+<th>Ligne</th>
+<th>Volume</th>
+<th>CA HT</th>
+<th>Heures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Site vitrine</td>
+<td>1</td>
+<td>1 800 €</td>
+<td>28 h</td>
+</tr>
+<tr>
+<td>Pack « Être trouvé sur Google »</td>
+<td>2</td>
+<td>780 €</td>
+<td>10 h</td>
+</tr>
+<tr>
+<td>Pack « Gagner du temps »</td>
+<td>1</td>
+<td>590 €</td>
+<td>7 h</td>
+</tr>
+<tr>
+<td>Bilan et plan d'action</td>
+<td>1</td>
+<td>290 €</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>Atelier collectif</td>
+<td>1</td>
+<td>450 €</td>
+<td>4 h</td>
+</tr>
+<tr>
+<td>Entretien à 49 €</td>
+<td>15 contrats</td>
+<td>735 €</td>
+<td>8 h</td>
+</tr>
+<tr>
+<td>Accompagnement à 149 €</td>
+<td>5 contrats</td>
+<td>745 €</td>
+<td>10 h</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>5 390 €</strong></td>
+<td><strong>71 h facturables</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Il faut compter en plus environ 40 h d'acquisition et de gestion par mois. Le récurrent (environ 1 480 €) couvre une part des charges fixes au bout de 12 à 18 mois, s'il y a environ 20 contrats. C'est l'indicateur à suivre. Ces chiffres sont des hypothèses, pas des prévisions.</p>
+<h3>4. Ce qui a été modifié dans les livrables</h3>
+<table>
+<thead>
+<tr>
+<th>Fichier</th>
+<th>Modification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00-strategy/positionnement.md</code></td>
+<td>Nouvelle promesse, 3 différenciateurs vérifiables, l'IA au second plan</td>
+</tr>
+<tr>
+<td><code>03-commercial/offers/catalogue-interne.md</code></td>
+<td>Réécrit autour de 4 produits vitrines, plus l'à-la-demande</td>
+</tr>
+<tr>
+<td><code>03-commercial/offers/abonnements.md</code></td>
+<td>2 formules publiques plus le sur mesure ; décompte simplifié</td>
+</tr>
+<tr>
+<td><code>00-strategy/secteurs.md</code></td>
+<td>2 secteurs prioritaires ; les autres servis via des ateliers ou du sur mesure</td>
+</tr>
+<tr>
+<td><code>00-strategy/architecture-editoriale.md</code></td>
+<td>Accueil en 8 sections, page « Bilan », 2 pages « Pour qui »</td>
+</tr>
+<tr>
+<td><code>00-strategy/acquisition.md</code></td>
+<td>Nouveau : canaux, routine hebdomadaire, 90 premiers jours</td>
+</tr>
+<tr>
+<td>Aperçu du site</td>
+<td>Accroche, offres, prix et questionnaire alignés</td>
+</tr>
+</tbody>
+</table>
+<h3>5. Décisions à confirmer</h3>
+<ol>
+<li>Entrée gratuite (visite de 45 min) et bilan à 290 € facultatif.</li>
+<li>Deux formules d'abonnement publiques, 49 € et 149 €, plus le sur mesure.</li>
+<li>Le programme pilote « Gagner du temps » : 3 clients à 350 € au lieu de 590 €, en échange d'une mesure avant/après et d'un témoignage autorisé.</li>
+<li>Deux secteurs prioritaires : artisans du bâtiment ; restauration, hébergement et conciergeries.</li>
+</ol></section><section class="guide"><div class="ghead t-or"><span class="num">7 · Site internet</span><h2>Architecture éditoriale du site</h2></div><p>Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert de cahier des charges pour la rédaction (phase 3). Titles d'environ 60 caractères, meta descriptions d'environ 155. Aucune promesse de position dans Google.</p>
+<h3>Ce qui change par rapport à la version 1</h3>
+<ul>
+<li>L'appel à l'action principal devient la <strong>visite découverte gratuite</strong>. Le diagnostic payant passe au second plan.</li>
+<li>Les pages Solutions sont organisées autour des <strong>4 produits</strong>, et non plus de catégories abstraites.</li>
+<li><strong>2 pages « Pour qui »</strong> au lieu de 3. Les indépendants sont servis par les ateliers et la page IA.</li>
+<li>L'accueil passe de <strong>12 à 8 sections</strong>.</li>
+</ul>
+<h3>Règles globales</h3>
+<ul>
+<li><strong>Menu</strong> : Offres · Réalisations · Ateliers · À propos, plus le bouton « Demander une visite ». Ressources et Contact sont dans le pied de page.</li>
+<li><strong>Un seul appel à l'action principal</strong> : « Demander une visite gratuite », qui ouvre le questionnaire de 2 minutes puis la prise de rendez-vous. Le téléphone est toujours visible sur mobile.</li>
+<li><strong>Pied de page</strong> : coordonnées, zone, pages « Pour qui », pages légales, mention TVA.</li>
+<li><strong>Données structurées</strong> : <code>ProfessionalService</code> (accueil, contact), <code>Course</code> (ateliers), <code>FAQPage</code> seulement si la FAQ est visible. Aucun avis en données structurées.</li>
+<li><strong>Preuves</strong> : réalisations et témoignages autorisés uniquement ; « Exemple illustratif » ou « Client pilote » quand c'est le cas.</li>
+</ul>
+<h3>Arborescence</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>URL</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accueil</td>
+<td>/</td>
+<td>Comprendre en 10 secondes, demander une visite</td>
+</tr>
+<tr>
+<td>Visite et bilan</td>
+<td>/visite-et-bilan/</td>
+<td>Déroulé de la visite gratuite et du bilan à 290 € ; complément aux diagnostics CCI et CMA</td>
+</tr>
+<tr>
+<td>Offres</td>
+<td>/offres/</td>
+<td>Les 4 produits, les abonnements, tous les prix, les exclusions</td>
+</tr>
+<tr>
+<td>Être trouvé sur Google</td>
+<td>/offres/visibilite-google/</td>
+<td>Produit à 390 €</td>
+</tr>
+<tr>
+<td>Site vitrine</td>
+<td>/offres/site-internet/</td>
+<td>Produit à partir de 1 290 €</td>
+</tr>
+<tr>
+<td>Gagner du temps</td>
+<td>/offres/gagner-du-temps/</td>
+<td>Produit à 590 €, ses 3 déclinaisons, programme pilote</td>
+</tr>
+<tr>
+<td>Entretien et accompagnement</td>
+<td>/offres/abonnements/</td>
+<td>49 € et 149 € par mois, sur mesure</td>
+</tr>
+<tr>
+<td>Pour les artisans</td>
+<td>/artisans/</td>
+<td>Devis, chantiers, Google ; projet de démonstration Couverture Puel, signalé comme tel</td>
+</tr>
+<tr>
+<td>Pour les restaurants et hébergements</td>
+<td>/restaurants-hebergements/</td>
+<td>Saison, avis, bilingue, conciergeries</td>
+</tr>
+<tr>
+<td>Réalisations</td>
+<td>/realisations/ + études de cas</td>
+<td>Preuves réelles</td>
+</tr>
+<tr>
+<td>Ateliers</td>
+<td>/ateliers/ + une page par atelier</td>
+<td>Pour les réseaux et les entreprises</td>
+</tr>
+<tr>
+<td>Ressources</td>
+<td>/ressources/</td>
+<td>3 guides au lancement</td>
+</tr>
+<tr>
+<td>À propos</td>
+<td>/a-propos/</td>
+<td>Parcours, méthode, zone</td>
+</tr>
+<tr>
+<td>Contact</td>
+<td>/contact/</td>
+<td>Formulaire, rendez-vous, téléphone</td>
+</tr>
+<tr>
+<td>Pages légales</td>
+<td>/mentions-legales/, /confidentialite/, /cgv/</td>
+<td>Après réception du statut juridique et du SIRET</td>
+</tr>
+</tbody>
+</table>
+<h3>Accueil en 8 sections</h3>
+<ol>
+<li><strong>Accroche</strong> : « Plus de clients, moins de temps perdu. », sous-titre, bouton « Demander une visite gratuite », téléphone, zone (Pays basque, déplacements en Île-de-France, à Bordeaux, Toulouse et Montpellier, à distance partout en France), photo réelle.</li>
+<li><strong>Vous vous reconnaissez ?</strong> : 4 situations dans les mots du client.</li>
+<li><strong>Les offres</strong> : les 4 produits avec leur prix, plus une ligne sur les abonnements. Elle remplace les anciennes sections « Trois façons de travailler », « Méthode » et « Tarifs ».</li>
+<li><strong>Comment ça se passe</strong> : 3 étapes (visite gratuite → proposition à prix fixe → mise en place et suivi).</li>
+<li><strong>Réalisations</strong> : 3 projets réels.</li>
+<li><strong>Qui je suis</strong> : court, avec photo, parcours et zone.</li>
+<li><strong>Questions fréquentes</strong> : 5 questions, dont « J'ai déjà eu un diagnostic CCI ».</li>
+<li><strong>Appel final</strong> : visite gratuite.</li>
+</ol>
+<p>Les ateliers et les exemples illustratifs ont leurs propres pages. L'accueil y renvoie par un lien, sans section dédiée.</p>
+<h3>Pages clés : titres et messages</h3>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Title</th>
+<th>H1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accueil</td>
+<td>Robin Borreil · Site, Google et outils pour TPE · Pays basque</td>
+<td>Plus de clients, moins de temps perdu.</td>
+</tr>
+<tr>
+<td>Visite et bilan</td>
+<td>Visite découverte gratuite · Pays basque · Robin Borreil</td>
+<td>45 minutes chez vous, et un avis honnête.</td>
+</tr>
+<tr>
+<td>Offres</td>
+<td>Offres et tarifs · Site, Google, IA · Robin Borreil</td>
+<td>Quatre offres, des prix fixes, des limites écrites.</td>
+</tr>
+<tr>
+<td>Être trouvé sur Google</td>
+<td>Optimisation fiche Google · Pays basque · 390 €</td>
+<td>Que l'on vous trouve, et qu'on vous choisisse.</td>
+</tr>
+<tr>
+<td>Site vitrine</td>
+<td>Création de site internet · Pays basque · dès 1 290 €</td>
+<td>Un site qui vous amène des demandes.</td>
+</tr>
+<tr>
+<td>Gagner du temps</td>
+<td>IA et automatisation simples pour TPE · Robin Borreil</td>
+<td>Moins de devis le soir, moins de réponses en double.</td>
+</tr>
+<tr>
+<td>Artisans</td>
+<td>Site internet et fiche Google pour artisans · Pays basque</td>
+<td>Plus de chantiers choisis, moins de paperasse.</td>
+</tr>
+<tr>
+<td>Restaurants et hébergements</td>
+<td>Restaurants et hébergements : Google, site, avis</td>
+<td>Des infos justes partout, avant la saison.</td>
+</tr>
+<tr>
+<td>Ateliers</td>
+<td>Ateliers IA et visibilité pour pros · Robin Borreil</td>
+<td>Des ateliers pratiques, utiles même sans suite.</td>
+</tr>
+<tr>
+<td>À propos</td>
+<td>Robin Borreil · Parcours et méthode</td>
+<td>Un parcours business, un métier technique.</td>
+</tr>
+</tbody>
+</table></section></body></html>

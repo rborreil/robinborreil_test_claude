@@ -204,6 +204,39 @@ body.lock{overflow:hidden}
   .toast{bottom:92px}
   .dlg{padding:24px 18px;border-radius:22px}.dlg h2{font-size:21px}.nav2 .btn{flex:1}
 }
+/* animations */
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-3deg) translateY(-10px)}}
+@keyframes notif{0%,6%{opacity:0;transform:rotate(3deg) translateY(-16px) scale(.96)}12%,82%{opacity:1;transform:rotate(3deg) translateY(0) scale(1)}90%,100%{opacity:0;transform:rotate(3deg) translateY(-10px) scale(.98)}}
+@keyframes bob{0%,100%{transform:rotate(10deg) scale(1)}50%{transform:rotate(4deg) scale(1.05)}}
+@keyframes blob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,-12px) scale(1.06)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,90,31,.45)}70%,100%{box-shadow:0 0 0 12px rgba(255,90,31,0)}}
+@keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.anim .hero>div:first-child>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.anim .hero>div:first-child>*:nth-child(2){animation-delay:.08s}
+.anim .hero>div:first-child>*:nth-child(3){animation-delay:.16s}
+.anim .hero>div:first-child>*:nth-child(4){animation-delay:.24s}
+.anim .stage{animation:up .8s .2s cubic-bezier(.2,.7,.2,1) both}
+.anim .phone{animation:floaty 6s ease-in-out 1s infinite}
+.anim .notif{animation:notif 7s ease-in-out .9s infinite both}
+.anim .sticker{animation:bob 5s ease-in-out infinite}
+.anim .stage .blob{animation:blob 9s ease-in-out infinite}
+.anim .pill i{animation:ring 2.2s ease-out infinite}
+.anim .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.anim .rv:not(.in){transition:none}
+.anim .rv.in{opacity:1;transform:none}
+.anim .b.rv{transform:translateY(14px) scale(.96);transform-origin:left bottom}
+.anim .b.rv:nth-child(even),.anim .b.me.rv{transform-origin:right bottom}
+.anim .b.rv.in{transform:none}
+.anim .steps::before{transform-origin:left;transform:scaleX(0)}
+.anim .steps.in::before{animation:line 1.2s .2s ease-out forwards}
+.tile{transition:transform .25s ease,box-shadow .25s ease}
+.tile:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(17,17,20,.12)}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(4px)}
+.typing{display:inline-flex;gap:5px;align-self:flex-end;padding:14px 18px;border-radius:24px 24px 6px 24px;background:var(--ink)}
+.typing i{width:7px;height:7px;border-radius:50%;background:#FFFFFF;opacity:.4;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3;transform:none}50%{opacity:1;transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track{scroll-behavior:auto}.case .shot{transition:none}.marquee .tr{animation:none}.btn{transition:none}.bar i{transition:none}}
 </style>
 </head>
@@ -499,6 +532,38 @@ n.addEventListener('click',()=>t.scrollBy({left:step()}));
 t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();t.scrollBy({left:step()});}if(e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:-step()});}});
 t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 }
+</script>
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root=document.querySelector('.rb'); root.classList.add('anim');
+  var groups=['.section .h2','.chat .b','.bento .tile','.list .r','.steps','.steps li','.track','#a-propos .avatar','#faq details','#visite .cta'];
+  var els=[];
+  groups.forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el,i){
+      if(el.closest('.hero')||el.classList.contains('rv')) return;
+      el.classList.add('rv');
+      var delay=Math.min(i,6)*90;
+      if(el.classList.contains('b')) delay=i*420+(el.classList.contains('me')?700:0);
+      el.style.transitionDelay=delay+'ms'; els.push(el);
+    });
+  });
+  // bulle « Robin écrit… » avant la réponse
+  var me=document.querySelector('.chat .b.me'), typing;
+  if(me){typing=document.createElement('span');typing.className='typing';typing.setAttribute('aria-hidden','true');typing.innerHTML='<i></i><i></i><i></i>';typing.style.display='none';me.parentNode.insertBefore(typing,me);}
+  function show(el){
+    el.classList.add('in');
+    if(el===me){return;}
+    if(typing&&el.classList.contains('b')&&el.nextElementSibling===typing){
+      setTimeout(function(){typing.style.display='inline-flex';},parseInt(el.style.transitionDelay)+500);
+      setTimeout(function(){typing.style.display='none';},parseInt(me.style.transitionDelay));
+    }
+  }
+  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){io.observe(el);});
+  setTimeout(function(){els.forEach(function(el){if(el.getBoundingClientRect().top<innerHeight)show(el);});},2500);
+})();
 </script>
 </body>
 </html>
