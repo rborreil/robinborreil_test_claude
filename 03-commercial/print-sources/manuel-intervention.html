@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Robin Borreil — Manuel d'intervention</title>
+<link rel="stylesheet" href="print-base.css">
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+body{background:#FFFFFF;font-size:10.5pt}
+.cover{height:263mm;display:flex;flex-direction:column;break-after:page}
+.cover img{width:40px;height:40px;border-radius:11px}
+.cover h1{font-size:34pt;margin-top:26mm}
+.cover .lead{font-size:13pt;color:var(--body);margin-top:6mm;max-width:155mm}
+.toc{margin-top:12mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.toc div{background:var(--soft);border-radius:14px;padding:5mm}
+.toc b{font-family:'Unbounded',sans-serif;font-size:10pt;display:block;margin-bottom:1mm}
+.cover .note{margin-top:auto;font-size:9pt;color:var(--muted)}
+.how{margin-top:8mm;border:1.5px dashed #C4C4CC;border-radius:14px;padding:5mm;font-size:9.5pt}
+.how b{display:block;margin-bottom:1mm}
+.guide{break-before:page}
+.ghead{border-radius:18px;padding:7mm;margin-bottom:6mm}
+.ghead .num{font-family:'Unbounded',sans-serif;font-weight:700;font-size:10pt}
+.ghead h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20pt;letter-spacing:-.025em;line-height:1.1;margin:2mm 0 3mm}
+.meta{display:flex;flex-wrap:wrap;gap:2mm}
+.meta span{background:rgba(255,255,255,.7);border-radius:999px;padding:1.5mm 3.5mm;font-size:8.5pt;font-weight:600}
+.t-ink .meta span{background:rgba(255,255,255,.15)}
+h3{margin:7mm 0 2.5mm;font-size:12.5pt;break-after:avoid}
+h3 .tag{font-family:'Onest',sans-serif;font-size:8.5pt;font-weight:700;background:var(--soft);border-radius:999px;padding:1mm 3mm;margin-right:2mm;vertical-align:middle;letter-spacing:0}
+h4{margin-top:4mm;break-after:avoid}
+p+p{margin-top:2mm}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:2.5mm}
+ol.steps li{counter-increment:s;padding-left:11mm;position:relative;break-inside:avoid}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:7mm;height:7mm;border-radius:50%;background:var(--ink);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-weight:700;font-size:8.5pt;display:grid;place-items:center}
+ol.steps li b{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.key{background:var(--soft);border-radius:12px;padding:4.5mm;break-inside:avoid}
+.key h4{margin:0 0 1.5mm}
+.warn{background:#FFF1EA;border-radius:12px;padding:4.5mm;break-inside:avoid}
+.warn h4{margin:0 0 2mm}
+.tpl{border-left:3px solid var(--or);background:#FFFBF8;border-radius:0 10px 10px 0;padding:3.5mm 4.5mm;margin-top:2.5mm;break-inside:avoid;font-size:10pt}
+.tpl .lab{display:block;font-size:8.5pt;font-weight:700;color:var(--muted);margin-bottom:1mm}
+.qa{display:flex;flex-direction:column;gap:2.5mm}
+.qa div{break-inside:avoid}
+.qa b{display:block}
+.memo{border:2px solid var(--ink);border-radius:14px;padding:5mm;margin-top:6mm;break-inside:avoid}
+.memo h4{font-family:'Unbounded',sans-serif;font-size:10pt;margin:0 0 2mm}
+ul.check{list-style:none;padding:0;display:flex;flex-direction:column;gap:1.8mm}
+ul.check li{padding-left:7mm;position:relative}
+ul.check li::before{content:'';position:absolute;left:0;top:1.2mm;width:3.2mm;height:3.2mm;border:1.5px solid var(--ink);border-radius:3px}
+table{font-size:9.5pt}
+tr{break-inside:avoid}
+.src{font-size:8pt;color:var(--muted);margin-top:6mm;border-top:1px solid var(--line);padding-top:2.5mm}
+.src a{color:var(--muted)}
+.fict{font-size:8.5pt;color:var(--muted);font-style:italic}
+</style>
+</head>
+<body>
+
+<section class="cover">
+<img src="img/logo-rb.png" alt="Logo RB">
+<h1 class="display">Manuel d'intervention</h1>
+<p class="lead">Ce qu'il faut savoir, expliquer et faire sur chaque sujet vendu : les notions à transmettre au client, les règles à respecter, la méthode pas à pas, des modèles prêts à l'emploi et les réponses aux questions fréquentes.</p>
+<div class="toc">
+<div><b>0 · Visite découverte et bilan</b>Diagnostiquer, chiffrer le temps perdu, prioriser</div>
+<div><b>1 · Fiche Google et avis</b>Visibilité locale, règles, modèles de réponses</div>
+<div><b>2 · Site vitrine</b>Ce qui fait vendre, obligations légales, entretien</div>
+<div><b>3 · Assistant IA métier</b>Comprendre l'outil, consignes, données</div>
+<div><b>4 · Automatisation simple</b>Concepts, scénarios types, fiabilité, RGPD</div>
+<div><b>5 · Atelier « L'IA au quotidien »</b>Contenu, exercices corrigés, fiche participant</div>
+</div>
+<div class="how"><b>Comment lire chaque module</b>Les essentiels à transmettre (ce que le client doit comprendre) · Les règles (plateformes, loi) · La méthode (pas à pas) · Les modèles (textes prêts à adapter) · Les erreurs fréquentes · Les questions du client et les réponses · La fiche mémo à lui remettre.</div>
+<p class="note">Document interne · Version 2 du 6 décembre 2026. Règles et chiffres vérifiés à cette date, sources en fin de module. Les interfaces changent souvent : vérifier les menus au moment de l'intervention. Ce manuel ne remplace pas un avis juridique.</p>
+</section>
+
+<!-- MODULE 0 -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Module 0</span><h2>Visite découverte et bilan</h2><div class="meta"><span>Visite : 45 min, gratuite</span><span>Bilan : 4 h, 290 €</span><span>Sur place ou visio</span></div></div>
+<p><strong>Objectif</strong> : comprendre comment l'entreprise trouve, traite et fidélise ses clients, chiffrer ce qui coûte du temps ou des ventes, et repartir avec 3 priorités. On ne vend rien pendant la visite.</p>
+
+<h3><span class="tag">Essentiels</span>Ce que le client doit comprendre</h3>
+<div class="two">
+<div class="key"><h4>Le numérique est un parcours, pas un outil</h4><p class="small">Un client vous <strong>trouve</strong> (Google, bouche-à-oreille), vous <strong>contacte</strong> (appel, formulaire, message), reçoit une <strong>réponse</strong> (devis, réservation), puis <strong>revient ou recommande</strong> (avis). Le maillon le plus faible fait perdre les autres.</p></div>
+<div class="key"><h4>Le temps perdu se chiffre</h4><p class="small">Une tâche de 10 minutes répétée 15 fois par semaine représente environ 117 heures par an (10 × 15 × 47 semaines ÷ 60). Chiffrer rend la décision simple : faut-il investir 590 € pour récupérer une partie de ce temps ?</p></div>
+</div>
+
+<h3><span class="tag">Méthode</span>Préparation (15 min)</h3>
+<ul class="check">
+<li><strong>Recherche Google</strong> sur « métier + commune » depuis une navigation privée : où apparaît l'entreprise ? Qui apparaît dans les 3 premiers résultats de la carte ?</li>
+<li><strong>Fiche Google</strong> : catégorie principale, nombre et date des photos, horaires, nombre d'avis, note, avis sans réponse, date de la dernière réponse.</li>
+<li><strong>Site</strong> : s'affiche-t-il bien sur téléphone ? Le numéro est-il cliquable ? Comment demande-t-on un devis ? Le site est-il en HTTPS ? Les mentions légales existent-elles ?</li>
+<li><strong>2 concurrents proches</strong> : qu'ont-ils de plus (photos, avis, réponses, site) ?</li>
+<li>Préparer <strong>3 constats</strong> avec captures d'écran, dont un qui se corrige en 10 minutes.</li>
+</ul>
+
+<h3><span class="tag">Méthode</span>Grille d'entretien</h3>
+<table>
+<tr><th style="width:32%">Thème</th><th>Questions à poser</th></tr>
+<tr><td><strong>Activité</strong></td><td>Qui sont vos meilleurs clients ? D'où viennent-ils ? Quelle part vient du bouche-à-oreille ? Y a-t-il une saison haute ?</td></tr>
+<tr><td><strong>Demandes</strong></td><td>Combien de demandes par semaine ? Par quel canal ? Combien deviennent des ventes ? Que se passe-t-il quand vous ne décrochez pas ?</td></tr>
+<tr><td><strong>Devis et suivi</strong></td><td>Combien de temps pour un devis ? Où notez-vous les prospects ? Relancez-vous ? Quand ?</td></tr>
+<tr><td><strong>Tâches répétitives</strong></td><td>Qu'est-ce que vous refaites chaque semaine ? Qu'est-ce que vous ressaisissez ? Quelles questions vous pose-t-on tout le temps ?</td></tr>
+<tr><td><strong>Outils</strong></td><td>Quels logiciels, quels abonnements, qui a les mots de passe ? Qu'est-ce qui ne sert plus ?</td></tr>
+<tr><td><strong>IA</strong></td><td>L'utilisez-vous ? Pour quoi ? Avez-vous des règles sur ce qu'on y met ?</td></tr>
+<tr><td><strong>Objectif</strong></td><td>Dans 6 mois, qu'est-ce qui aurait changé si tout s'était bien passé ?</td></tr>
+</table>
+
+<h3><span class="tag">Méthode</span>Prioriser : impact et effort</h3>
+<p>Classer chaque piste en 4 cases. On commence toujours par la case 1, et on dit clairement ce qui relève de la case 4.</p>
+<table>
+<tr><th></th><th>Effort faible</th><th>Effort important</th></tr>
+<tr><td><strong>Impact fort</strong></td><td><strong>1. Gains rapides</strong> : fiche Google, numéro cliquable, réponses aux avis, relance de devis</td><td><strong>2. Projets</strong> : nouveau site, assistant IA, automatisation</td></tr>
+<tr><td><strong>Impact faible</strong></td><td><strong>3. Si le temps le permet</strong> : réseaux sociaux secondaires, petites retouches</td><td><strong>4. À déconseiller</strong> : application, boutique en ligne sans demande, outils en double</td></tr>
+</table>
+
+<h3><span class="tag">Modèles</span>Textes prêts à adapter</h3>
+<div class="tpl"><span class="lab">Confirmation de visite (SMS ou mail)</span>Bonjour [Prénom], je confirme notre rendez-vous du [date] à [heure], [chez vous / en visio]. Comptez 45 minutes. Si possible, ayez sous la main l'accès à votre fiche Google et un ou deux devis récents. À bientôt, Robin – 07 77 89 01 03</div>
+<div class="tpl"><span class="lab">Compte rendu après visite (sous 48 h)</span>Bonjour [Prénom], merci pour votre accueil. Voici ce que je retiens : 1) [constat 1], 2) [constat 2], 3) [constat 3]. Ce que vous pouvez faire seul dès cette semaine : [action simple]. Ma proposition : [offre], [prix] €, livrée en [délai]. Elle est valable 30 jours. Si vous préférez attendre, aucun souci : mes 3 conseils restent valables.</div>
+<p class="fict" style="margin-top:2mm">Rubriques du bilan écrit à 290 € : situation · gains rapides · projets (prix, délai, gain estimé et méthode de mesure) · ce que je vous déconseille · prochaine étape datée.</p>
+
+<h3><span class="tag">Questions</span>Ce que le client demande</h3>
+<div class="qa">
+<div><b>« Pourquoi c'est gratuit ? »</b>Parce que je préfère vous proposer quelque chose d'utile que vendre au hasard. Vous repartez avec 3 conseils, que vous travailliez avec moi ou non.</div>
+<div><b>« J'ai déjà eu un diagnostic de la CCI. »</b>Parfait, on part de son plan d'action. Je ne refais pas le travail, je vous aide à le mettre en place.</div>
+<div><b>« Vous pouvez me garantir plus de clients ? »</b>Non, et personne ne le peut honnêtement. Je peux vous garantir une fiche et un site irréprochables, et mesurer avec vous ce qui change.</div>
+</div>
+<div class="memo"><h4>Fiche mémo client</h4><p class="small">Vos 3 priorités : … · Ce que vous pouvez faire seul cette semaine : … · Ma proposition : … · Me joindre : 07 77 89 01 03.</p></div>
+</section>
+
+<!-- MODULE 1 -->
+<section class="guide">
+<div class="ghead t-or"><span class="num">Module 1</span><h2>Fiche Google et avis clients</h2><div class="meta"><span>Pack « Être trouvé sur Google » · 390 €</span><span>5 h</span><span>Prise en main : 30 min</span></div></div>
+<p><strong>Objectif</strong> : une fiche complète, exacte et active, que le client sait tenir seul, et une habitude simple pour obtenir des avis et y répondre.</p>
+
+<h3><span class="tag">Essentiels</span>Comment Google choisit qui afficher</h3>
+<p>Google l'explique lui-même : les résultats locaux sont classés principalement selon trois critères, la pertinence, la distance et la notoriété. Et il n'est pas possible de payer pour être mieux classé dans ces résultats.</p>
+<table>
+<tr><th style="width:22%">Critère</th><th>Ce que ça veut dire</th><th>Ce qu'on peut faire</th></tr>
+<tr><td><strong>Pertinence</strong></td><td>La fiche correspond-elle à ce que la personne cherche ?</td><td>Bonne catégorie principale, services détaillés, description claire, horaires justes</td></tr>
+<tr><td><strong>Distance</strong></td><td>À quelle distance l'entreprise est-elle de la personne ou du lieu recherché ?</td><td>Adresse ou zone desservie exacte. On ne « triche » pas sur la distance.</td></tr>
+<tr><td><strong>Notoriété</strong></td><td>L'entreprise est-elle connue et recommandée ?</td><td>Avis réguliers et récents, réponses aux avis, présence cohérente sur le web, site de qualité</td></tr>
+</table>
+<div class="two" style="margin-top:4mm">
+<div class="key"><h4>Phrase à dire au client</h4><p class="small">« Google veut montrer l'entreprise la plus utile à la personne qui cherche. Notre travail, c'est de lui prouver que c'est vous : en étant complet, exact et recommandé. »</p></div>
+<div class="key"><h4>Ce qui a changé récemment</h4><p class="small">Depuis le 3 novembre 2025, l'entreprise ne peut plus rédiger elle-même de questions-réponses sur sa fiche. Les réponses aux questions des internautes sont produites par l'IA de Google à partir des avis, du site et d'autres sources. D'où l'importance d'un site qui répond clairement aux questions fréquentes.</p></div>
+</div>
+
+<h3><span class="tag">Règles</span>Ce qu'on ne fait jamais</h3>
+<div class="two">
+<div class="warn"><h4>Règles de Google</h4><ul class="tick small"><li><strong>Nom réel</strong> uniquement : pas de mots-clés ajoutés (« Dupont Couverture – Couvreur pas cher Bayonne »). C'est une cause fréquente de suspension.</li><li>Pas d'adresse fictive ni de domiciliation pour faire croire à un local.</li><li>Le client reste <strong>propriétaire</strong> de sa fiche : je suis seulement gestionnaire.</li><li>Ne pas solliciter les avis uniquement auprès des clients contents.</li></ul></div>
+<div class="warn"><h4>Loi française sur les avis</h4><ul class="tick small"><li>Le code de la consommation interdit au professionnel de se faire passer pour un consommateur.</li><li>Les faux avis, ou la modification de vrais avis, sont une pratique commerciale déloyale.</li><li>Sanction possible : jusqu'à 2 ans d'emprisonnement et 300 000 € d'amende.</li><li>Pas d'avis contre cadeau, remise ou tirage au sort.</li></ul></div>
+</div>
+
+<h3><span class="tag">Méthode</span>Optimiser la fiche, rubrique par rubrique</h3>
+<table>
+<tr><th style="width:24%">Rubrique</th><th>Bonne pratique</th></tr>
+<tr><td><strong>Catégorie principale</strong></td><td>La plus précise qui existe (« Couvreur » plutôt que « Entreprise de construction »). C'est la rubrique qui pèse le plus sur la pertinence. 2 à 4 catégories secondaires maximum, toutes réelles.</td></tr>
+<tr><td><strong>Adresse ou zone</strong></td><td>Accueil du public : adresse visible. Artisan qui se déplace sans recevoir : masquer l'adresse et déclarer une zone desservie (communes ou secteurs réellement couverts).</td></tr>
+<tr><td><strong>Horaires</strong></td><td>Horaires normaux, horaires exceptionnels (fériés, vacances, fermeture annuelle), et horaires de saison pour la restauration et le tourisme.</td></tr>
+<tr><td><strong>Services ou menu</strong></td><td>Un service par prestation réelle, avec une phrase de description. Restaurant : lien vers la carte, ou carte saisie.</td></tr>
+<tr><td><strong>Description</strong></td><td>Environ 3 phrases, écrites pour un client : ce que vous faites, pour qui, où, ce qui vous distingue. Ni liste de mots-clés, ni lien, ni promotion.</td></tr>
+<tr><td><strong>Attributs</strong></td><td>Tout ce qui est vrai et utile : accessibilité, paiements acceptés, terrasse, langues parlées, devis gratuit…</td></tr>
+<tr><td><strong>Photos</strong></td><td>Logo, couverture, puis par thème : extérieur (facile à reconnaître en arrivant), intérieur, réalisations ou plats, équipe (avec accord). Nettes, lumineuses, sans texte ajouté. En ajouter régulièrement.</td></tr>
+<tr><td><strong>Posts</strong></td><td>Actualité, offre, événement : utile pour montrer que la fiche vit (nouvelle réalisation, carte de saison, fermeture).</td></tr>
+<tr><td><strong>Liens</strong></td><td>Site, prise de rendez-vous ou de réservation, réseaux sociaux actifs seulement.</td></tr>
+</table>
+
+<h3><span class="tag">Méthode</span>Cohérence sur le web</h3>
+<p>Le nom, l'adresse et le téléphone doivent être identiques partout, à l'espace près. Des coordonnées contradictoires brouillent Google et les clients.</p>
+<table>
+<tr><th>Pour tous</th><th>Selon le métier</th></tr>
+<tr><td>Site · PagesJaunes · Apple Business Connect (Plans d'Apple) · Bing Places · Facebook · Instagram</td><td><strong>Restaurants, hébergements</strong> : TripAdvisor, plateformes de réservation, office de tourisme · <strong>Artisans</strong> : annuaires professionnels et labels réellement détenus · <strong>Libéraux</strong> : annuaires de l'ordre ou de la profession</td></tr>
+</table>
+
+<h3><span class="tag">Méthode</span>La routine des avis</h3>
+<ol class="steps">
+<li><b>Demander à tout le monde, au bon moment</b>Juste après la prestation : fin de chantier, fin du repas, départ du logement. À tous les clients, pas seulement aux plus contents.</li>
+<li><b>Rendre la démarche facile</b>Lien direct vers le formulaire d'avis (dans la fiche, rubrique « Demander des avis »), QR code imprimé au comptoir, sur la facture ou sur la carte de visite.</li>
+<li><b>Répondre à chaque avis, sous 48 h</b>Remercier, personnaliser avec un détail réel, signer d'un prénom. Les futurs clients lisent les réponses autant que les avis.</li>
+<li><b>Traiter les avis négatifs avec méthode</b>Répondre calmement, une seule fois, puis régler en privé. Signaler à Google seulement un avis qui enfreint ses règles (faux client, propos injurieux, conflit d'intérêts).</li>
+</ol>
+
+<h3><span class="tag">Modèles</span>Demander et répondre</h3>
+<div class="tpl"><span class="lab">Demande d'avis (SMS ou WhatsApp, après la prestation)</span>Bonjour [Prénom], merci encore pour votre confiance pour [la toiture / votre repas / votre séjour]. Si vous avez 1 minute, votre avis m'aide beaucoup à me faire connaître : [lien]. Bonne journée, [Prénom] – [Entreprise]</div>
+<div class="tpl"><span class="lab">Réponse à un avis positif</span>Merci [Prénom] pour ce retour ! Ravi que [détail réel : la rénovation de votre toiture / le menu du jour] vous ait plu. Au plaisir de vous revoir. [Prénom], [Entreprise]</div>
+<div class="tpl"><span class="lab">Réponse à un avis sans texte</span>Merci pour votre note, [Prénom], et pour votre confiance. À bientôt ! [Prénom]</div>
+<div class="tpl"><span class="lab">Réponse à un avis mitigé</span>Merci [Prénom] d'avoir pris le temps de nous écrire. Vous avez raison sur [point précis], nous avons [mesure prise]. Nous serions heureux de vous accueillir à nouveau pour vous montrer la différence. [Prénom]</div>
+<div class="tpl"><span class="lab">Réponse à un avis négatif</span>Bonjour [Prénom], je suis désolé que votre expérience n'ait pas été à la hauteur. Ce n'est pas ce que nous voulons offrir. Je souhaite comprendre ce qui s'est passé : pouvez-vous m'appeler au [numéro] ou m'écrire à [mail] ? [Prénom], gérant.</div>
+<div class="tpl"><span class="lab">Réponse à un avis qui ne correspond à aucun client</span>Bonjour, nous ne retrouvons aucune trace de votre visite ou de votre commande à ce nom. Si nous nous trompons, contactez-nous au [numéro] pour en parler directement. [Prénom]</div>
+
+<h3><span class="tag">Erreurs</span>Ce qu'on voit le plus souvent</h3>
+<ul class="tick">
+<li>Plusieurs fiches pour la même entreprise (doublons), ou une fiche créée par un ancien prestataire qui en garde la propriété.</li>
+<li>Horaires faux pendant les fêtes ou hors saison : c'est la cause numéro un des avis agacés en restauration.</li>
+<li>Des modifications « suggérées » par Google ou par des internautes acceptées sans vérification. Vérifier la fiche chaque mois.</li>
+<li>Des avis négatifs sans réponse depuis des mois, ou des réponses agressives.</li>
+<li>Changer brutalement le nom ou l'adresse : cela peut déclencher une nouvelle validation.</li>
+</ul>
+
+<h3><span class="tag">Mesure</span>Ce qu'on suit</h3>
+<p>Dans l'espace « Performances » de la fiche : recherches qui ont affiché la fiche, appels, demandes d'itinéraire, clics vers le site. On compare toujours à la même période de l'année précédente, surtout pour les activités saisonnières. Plus le nombre et la note des avis, chaque mois.</p>
+
+<h3><span class="tag">Questions</span>Ce que le client demande</h3>
+<div class="qa">
+<div><b>« Je peux supprimer un mauvais avis ? »</b>Non, sauf s'il enfreint les règles de Google : on peut alors le signaler. La meilleure réponse est une réponse publique calme, et des avis positifs récents qui le diluent.</div>
+<div><b>« Mon concurrent apparaît avant moi, pourquoi ? »</b>Souvent : il est plus proche de la personne qui cherche, il a plus d'avis récents, ou une catégorie plus précise. On travaille les deux derniers points.</div>
+<div><b>« Je peux offrir un café contre un avis ? »</b>Non. C'est contraire aux règles de Google et à la loi sur les avis. Demander simplement, à tout le monde, fonctionne très bien.</div>
+<div><b>« Ça prend combien de temps pour voir un effet ? »</b>Les informations corrigées s'affichent vite. L'effet sur la position dépend surtout des avis et se mesure sur plusieurs mois. Je ne promets aucune position.</div>
+</div>
+<div class="memo"><h4>Fiche mémo client</h4><ul class="check small"><li>Après chaque prestation : envoyer le message de demande d'avis</li><li>Chaque semaine : répondre aux nouveaux avis</li><li>Chaque mois : vérifier horaires et informations, ajouter 2 photos, publier un post</li><li>Avant une fermeture ou les fêtes : horaires exceptionnels</li><li>Ne jamais : acheter des avis, offrir une contrepartie, ajouter des mots-clés au nom</li></ul></div>
+<p class="src">Sources consultées le 6/12/2026 : <a href="https://support.google.com/business/answer/7091?hl=fr-CA">Aide Google, améliorer son classement local</a> · <a href="https://support.google.com/business/answer/7353941?hl=fr">Règles Google pour les tiers gérant une fiche</a> · <a href="https://support.google.com/business/answer/3474050?hl=fr-FR">Aide Google, répondre aux avis</a> · <a href="https://www.journaldunet.com/seo/1546901-google-supprime-les-faq-maps-bienvenue-dans-l-ere-du-seo-cross-canal-verifie-par-l-ia/">JDN, fin des questions-réponses manuelles</a> · <a href="https://www.economie.gouv.fr/dgccrf/Publications/Vie-pratique/Fiches-pratiques/Faux-avis-consommateurs-sur-internet">DGCCRF, faux avis</a> · <a href="https://www.economie.gouv.fr/particuliers/mes-droits-conso/bien-consommer/peut-faire-confiance-aux-avis-en-ligne">Economie.gouv.fr, règles des avis en ligne</a></p>
+</section>
+
+<!-- MODULE 2 -->
+<section class="guide">
+<div class="ghead t-li"><span class="num">Module 2</span><h2>Site vitrine : ce qui fait vendre, ce qui est obligatoire, ce qu'on entretient</h2><div class="meta"><span>Site dès 1 290 €</span><span>Prise en main : 1 h</span><span>Entretien : 49 €/mois</span></div></div>
+<p><strong>Objectif</strong> : un site qui transforme une visite en demande, conforme à la loi, que le client possède vraiment et comprend.</p>
+
+<h3><span class="tag">Essentiels</span>Les trois pièces d'un site, expliquées simplement</h3>
+<table>
+<tr><th style="width:24%">Élément</th><th>Image à utiliser</th><th>Ce que le client doit retenir</th></tr>
+<tr><td><strong>Nom de domaine</strong> (monentreprise.fr)</td><td>L'adresse postale</td><td>Il se loue à l'année, auprès d'un registraire. <strong>Il doit être à son nom.</strong> Le perdre, c'est perdre son adresse et ses mails.</td></tr>
+<tr><td><strong>Hébergement</strong></td><td>Le local où est installée la boutique</td><td>Un serveur qui rend le site accessible. On peut déménager, à condition d'avoir les fichiers et les accès.</td></tr>
+<tr><td><strong>Le site</strong></td><td>La boutique elle-même</td><td>Les pages, textes et images. Il s'entretient comme un local : mises à jour, sauvegardes, propreté.</td></tr>
+</table>
+<p class="small muted" style="margin-top:2mm">À ajouter selon le cas : les adresses mail professionnelles (contact@…), souvent liées au domaine, et le certificat HTTPS (le cadenas), aujourd'hui indispensable et généralement gratuit.</p>
+
+<h3><span class="tag">Essentiels</span>Ce qui fait qu'un site rapporte des demandes</h3>
+<div class="two">
+<div class="key"><h4>En 5 secondes sur un téléphone, le visiteur doit savoir…</h4><ul class="tick small"><li>ce que vous faites et où (« Couvreur à Anglet et alentours »)</li><li>pourquoi vous plutôt qu'un autre (une preuve : réalisations, avis, années d'expérience réelles)</li><li>comment vous contacter : un bouton d'appel et un bouton de demande, visibles sans chercher</li></ul></div>
+<div class="key"><h4>La demande de contact qui fait gagner du temps</h4><ul class="tick small"><li>Peu de champs, mais les bons : pour un artisan, type de travaux, commune, délai souhaité, photos</li><li>Un message de confirmation qui dit quand on répondra</li><li>Une protection antispam invisible pour le visiteur</li></ul></div>
+</div>
+<h4>Structure type d'un site vitrine</h4>
+<table>
+<tr><th style="width:28%">Page</th><th>Rôle et contenu</th></tr>
+<tr><td><strong>Accueil</strong></td><td>Promesse claire, zone, boutons d'action, 3 preuves, services en bref, avis, coordonnées</td></tr>
+<tr><td><strong>Une page par service</strong></td><td>Ce que comprend le service, pour qui, déroulé, photos, questions fréquentes, appel à l'action. C'est ce qui permet d'apparaître sur des recherches précises.</td></tr>
+<tr><td><strong>Réalisations ou carte</strong></td><td>Des photos réelles, légendées (lieu, type de travaux, plat de saison)</td></tr>
+<tr><td><strong>À propos</strong></td><td>La personne derrière l'entreprise : la confiance se joue souvent ici</td></tr>
+<tr><td><strong>Contact</strong></td><td>Formulaire, téléphone, adresse ou zone, horaires, plan</td></tr>
+<tr><td><strong>Pages légales</strong></td><td>Mentions légales, politique de confidentialité, gestion des cookies si nécessaire</td></tr>
+</table>
+
+<h3><span class="tag">Essentiels</span>Visibilité dans Google : les bases du site</h3>
+<ul class="tick">
+<li><strong>Un titre et une description par page</strong>, écrits pour donner envie de cliquer, avec le métier et la commune.</li>
+<li><strong>Un titre principal (H1) par page</strong> qui dit de quoi parle la page.</li>
+<li><strong>Les mêmes coordonnées que sur la fiche Google</strong>, et un lien entre les deux.</li>
+<li><strong>Les questions des clients, avec leurs réponses</strong>, dans leurs mots : utile aux visiteurs, et lu par les moteurs et assistants IA.</li>
+<li><strong>Des données structurées</strong> (type LocalBusiness) qui décrivent l'entreprise aux moteurs, sans avis inventés.</li>
+<li><strong>La Search Console de Google</strong> pour savoir sur quelles recherches le site apparaît.</li>
+</ul>
+
+<h3><span class="tag">Essentiels</span>Rapidité : les repères de Google</h3>
+<table>
+<tr><th>Indicateur</th><th>Ce qu'il mesure</th><th class="num">Seuil « bon »</th></tr>
+<tr><td><strong>LCP</strong></td><td>Temps d'affichage du plus grand élément visible (souvent l'image principale)</td><td class="num">≤ 2,5 s</td></tr>
+<tr><td><strong>INP</strong></td><td>Réactivité quand on clique ou tape</td><td class="num">≤ 200 ms</td></tr>
+<tr><td><strong>CLS</strong></td><td>Stabilité : la page ne « saute » pas pendant le chargement</td><td class="num">≤ 0,1</td></tr>
+</table>
+<p class="small" style="margin-top:2mm">Outil : PageSpeed Insights (gratuit). Les causes habituelles d'un site lent : images trop lourdes, trop d'extensions ou de scripts, hébergement bas de gamme.</p>
+
+<h3><span class="tag">Règles</span>Ce que la loi impose</h3>
+<table>
+<tr><th style="width:26%">Obligation</th><th>Contenu minimal</th></tr>
+<tr><td><strong>Mentions légales</strong></td><td>Identité de l'entreprise (nom ou raison sociale, forme, adresse, SIREN ou numéro RCS/RNE, capital pour une société), contact, directeur de la publication, coordonnées de l'hébergeur. Numéro de TVA ou mention de franchise selon le cas. Professions réglementées : ordre et règles applicables.</td></tr>
+<tr><td><strong>Politique de confidentialité</strong></td><td>Données collectées (formulaire, mails), finalité, durée de conservation, destinataires et sous-traitants, droits des personnes et comment les exercer.</td></tr>
+<tr><td><strong>Cookies</strong></td><td>Pas de bandeau si le site n'utilise que des cookies indispensables. Sinon, consentement préalable, et la CNIL rappelle que refuser doit être aussi facile qu'accepter. Elle recommande de conserver le choix de l'internaute pendant 6 mois.</td></tr>
+<tr><td><strong>Prospects</strong></td><td>Les demandes reçues ne se gardent pas indéfiniment : au-delà de 3 ans sans contact, on supprime ou on anonymise (recommandation de la CNIL).</td></tr>
+<tr><td><strong>Accessibilité</strong></td><td>Depuis le 28 juin 2025, la directive européenne accessibilité s'applique à certains services, dont le commerce électronique. Les prestataires de services de moins de 10 salariés et de moins de 2 millions d'euros de chiffre d'affaires en sont exemptés. Les bonnes pratiques restent recommandées : contrastes, tailles de texte, textes alternatifs, navigation au clavier.</td></tr>
+</table>
+
+<h3><span class="tag">Méthode</span>Livraison et prise en main</h3>
+<ol class="steps">
+<li><b>Recette avant mise en ligne</b>Téléphone, tablette, ordinateur ; formulaire testé de bout en bout ; liens vérifiés ; pages légales complètes ; vitesse mesurée ; sauvegarde initiale faite et restaurée une fois.</li>
+<li><b>Document de passation</b>Où est le domaine, où est l'hébergement, quels comptes, quelles dates de renouvellement, qui appeler. Une page, remise au client.</li>
+<li><b>Séance de prise en main (1 h)</b>Le client modifie lui-même un texte, une photo, un horaire. On décide ensemble de ce qu'il fait seul et de ce qu'il me confie.</li>
+<li><b>Mesure</b>Un seul chiffre suivi chaque mois : le nombre de demandes reçues (formulaire + appels depuis le site si possible).</li>
+</ol>
+
+<h3><span class="tag">Méthode</span>Entretien : le contenu de la formule à 49 €</h3>
+<table>
+<tr><th>Fréquence</th><th>Action</th></tr>
+<tr><td>En continu</td><td>Surveillance de disponibilité avec alerte ; sauvegarde automatique au moins hebdomadaire, stockée ailleurs que sur l'hébergement</td></tr>
+<tr><td>Chaque mois</td><td>Mises à jour de sécurité ; test du formulaire ; vérification des liens ; modification demandée (30 min) ; note dans le journal d'intervention</td></tr>
+<tr><td>Chaque trimestre</td><td>Restauration test d'une sauvegarde ; contrôle de vitesse ; relecture horaires, tarifs, photos</td></tr>
+<tr><td>Chaque année</td><td>Renouvellement du domaine et vérification de la carte bancaire associée ; relecture des mentions légales ; bilan d'une page</td></tr>
+</table>
+<div class="key" style="margin-top:3mm"><h4>La règle des sauvegardes à expliquer : 3-2-1</h4><p class="small">3 copies des données, sur 2 supports différents, dont 1 hors du lieu principal. Une sauvegarde qu'on n'a jamais essayé de restaurer n'est pas une sauvegarde.</p></div>
+
+<h3><span class="tag">Erreurs</span>Ce qu'on voit le plus souvent</h3>
+<ul class="tick">
+<li>Domaine enregistré au nom de l'ancien prestataire, ou expiré faute de carte bancaire à jour.</li>
+<li>Formulaire qui n'envoie plus rien depuis des mois, sans que personne ne s'en aperçoive.</li>
+<li>Site « joli » mais sans numéro cliquable ni demande de devis visible sur téléphone.</li>
+<li>Bandeau cookies posé par habitude alors que le site n'en a pas besoin, ou l'inverse.</li>
+<li>Photos de banque d'images à la place de vraies photos de l'entreprise.</li>
+</ul>
+
+<h3><span class="tag">Questions</span>Ce que le client demande</h3>
+<div class="qa">
+<div><b>« Pourquoi payer un entretien si le site marche ? »</b>Pour qu'il continue de marcher : mises à jour de sécurité, sauvegardes testées, formulaire vérifié, domaine renouvelé. Et 30 minutes de modifications chaque mois.</div>
+<div><b>« Le site m'appartient-il ? »</b>Oui : le domaine est à votre nom et vous récupérez fichiers et accès à tout moment, sans frais.</div>
+<div><b>« Wix ou un site sur mesure ? »</b>Ça dépend de qui le fera vivre. Si vous voulez tout modifier vous-même, un outil simple peut suffire. Sinon, un site léger et rapide, entretenu, coûte moins cher à long terme. Je vous le dis franchement pendant la visite.</div>
+<div><b>« Je serai premier sur Google ? »</b>Personne ne peut le promettre. On met toutes les chances de votre côté et on mesure ce qui change.</div>
+</div>
+<div class="memo"><h4>Fiche mémo client</h4><p class="small">Votre domaine : … (renouvellement le …) · Votre hébergeur : … · Ce que vous modifiez seul : … · Ce que vous me confiez : … · Votre chiffre du mois : demandes reçues · Me joindre : 07 77 89 01 03.</p></div>
+<p class="src">Sources consultées le 6/12/2026 : <a href="https://developers.google.com/search/docs/appearance/core-web-vitals?hl=fr-FR">Google Search Central, Core Web Vitals</a> · <a href="https://www.cnil.fr/fr/cookies-et-autres-traceurs/regles/cookies/quels-changements-pour-les-internautes">CNIL, règles des cookies</a> · <a href="https://cnil.fr/fr/cnil-direct/question/cookies-si-jai-refuse-ses-cookies-un-site-web-peut-il-me-redemander-de-les">CNIL, durée de conservation du choix</a> · <a href="https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/professionnels-vos-produits-et-services-doivent-etre-conformes-la-directive-accessibilite">DGCCRF, directive accessibilité</a></p>
+</section>
+
+<!-- MODULE 3 -->
+<section class="guide">
+<div class="ghead t-ink"><span class="num">Module 3</span><h2>Configurer un assistant IA pour un métier</h2><div class="meta"><span>Pack « Gagner du temps » · 590 €</span><span>Environ 4 h</span><span>Point à 30 jours</span></div></div>
+<p><strong>Objectif</strong> : le client utilise un assistant qui connaît son métier, son ton et ses modèles, sur une tâche précise, en sachant ce que l'outil fait bien, ce qu'il fait mal, et ce qu'on ne doit jamais lui confier.</p>
+
+<h3><span class="tag">Essentiels</span>Ce qu'est vraiment un outil d'IA conversationnelle</h3>
+<div class="two">
+<div class="key"><h4>Il prédit du texte</h4><p class="small">L'outil produit la suite la plus probable d'un texte, à partir de ce qu'il a appris et de ce qu'on lui donne. Il ne « sait » pas au sens humain : il peut inventer un chiffre, une référence ou une règle avec assurance. Le client relit toujours.</p></div>
+<div class="key"><h4>La qualité dépend du contexte fourni</h4><p class="small">Une demande vague donne une réponse générique. Une demande avec le contexte, le ton, des exemples et le format attendu donne une réponse utilisable. C'est tout l'intérêt de configurer un assistant une fois pour toutes.</p></div>
+</div>
+<table style="margin-top:4mm">
+<tr><th style="width:30%">Il fait bien</th><th style="width:30%">Il fait mal</th><th>On ne lui confie pas</th></tr>
+<tr><td>Rédiger, reformuler, résumer, traduire, structurer, proposer des variantes, adapter un ton</td><td>Calculs fiables, prix, dates, droit et fiscalité à jour, faits récents, sources exactes</td><td>Données personnelles de clients, données de santé, contrats confidentiels, mots de passe, décisions engageantes sans relecture</td></tr>
+</table>
+
+<h3><span class="tag">Règles</span>Données et obligations</h3>
+<div class="two">
+<div class="warn"><h4>Réglages à faire le premier jour</h4><ul class="tick small"><li><strong>ChatGPT</strong> : sur les offres Free, Plus et Pro, le partage pour l'entraînement est activé par défaut. On le coupe dans Paramètres → Contrôles des données → « Améliorer le modèle pour tous ».</li><li><strong>Claude</strong> : Paramètres → Confidentialité, désactiver l'aide à l'amélioration des modèles.</li><li><strong>Offres professionnelles</strong> (équipe, entreprise) : en général, pas d'entraînement sur les données du client. À vérifier dans les conditions au moment du choix.</li></ul></div>
+<div class="warn"><h4>Ce que dit la réglementation</h4><ul class="tick small"><li><strong>RGPD</strong> : coller des données personnelles de clients dans un outil, c'est un traitement de données. Par défaut : on anonymise.</li><li><strong>Règlement européen sur l'IA</strong> : depuis le 2 février 2025, les entreprises qui utilisent l'IA doivent favoriser la maîtrise de l'IA par leur personnel (article 4). C'est une obligation de moyens, proportionnée à l'usage : former et donner des règles écrites y répond.</li><li><strong>Professions réglementées</strong> : secret professionnel et déontologie restent sous la responsabilité du client.</li></ul></div>
+</div>
+
+<h3><span class="tag">Méthode</span>Écrire une bonne demande : la grille C.R.T.F.E.</h3>
+<table>
+<tr><th style="width:18%">Lettre</th><th style="width:30%">Question</th><th>Exemple (artisan)</th></tr>
+<tr><td><strong>Contexte</strong></td><td>Qui suis-je, quelle situation ?</td><td>« Je suis couvreur à Anglet, entreprise de 3 personnes. Un client m'a demandé un devis pour une réfection de toiture. »</td></tr>
+<tr><td><strong>Rôle</strong></td><td>Qui l'outil doit-il être ?</td><td>« Agis comme mon assistant commercial. »</td></tr>
+<tr><td><strong>Tâche</strong></td><td>Que faut-il produire ?</td><td>« Rédige le mail d'accompagnement du devis joint. »</td></tr>
+<tr><td><strong>Format et contraintes</strong></td><td>Longueur, ton, ce qu'il ne faut pas faire</td><td>« 8 lignes maximum, vouvoiement, ton chaleureux, ne mentionne aucun prix. »</td></tr>
+<tr><td><strong>Exemple</strong></td><td>Un modèle de ce qu'on attend</td><td>« Voici un mail que j'aime bien : […] »</td></tr>
+</table>
+<p class="small" style="margin-top:2mm">Ensuite on <strong>itère</strong> : « plus court », « plus formel », « propose 3 objets de mail ». C'est normal de corriger 2 ou 3 fois.</p>
+
+<h3><span class="tag">Méthode</span>Configurer l'assistant (projet, GPT ou équivalent)</h3>
+<ol class="steps">
+<li><b>Choisir une seule tâche</b>Répétitive, rédactionnelle, au moins plusieurs fois par semaine. Mesurer le temps actuel sur 3 cas réels.</li>
+<li><b>Créer un espace dédié</b>Nommé d'après la tâche : « Mails devis », « Réponses aux avis ». Une tâche = un espace : les consignes restent nettes.</li>
+<li><b>Rédiger les consignes permanentes</b>Avec le modèle ci-dessous. Les écrire avec le client, dans ses mots.</li>
+<li><b>Ajouter les documents de référence</b>Tarifs publics, conditions générales, modèles de mails, exemples réussis, charte de ton. Rien de personnel.</li>
+<li><b>Tester sur 10 cas réels anonymisés</b>Noter chaque défaut et corriger les consignes. Garder ces 10 cas : ils servent à vérifier l'assistant après chaque modification.</li>
+<li><b>Former et mesurer</b>1 h de prise en main : le client traite 3 cas seul. Nouvelle mesure du temps à 30 jours.</li>
+</ol>
+
+<h3><span class="tag">Modèles</span>Consignes permanentes</h3>
+<div class="tpl"><span class="lab">Modèle de consignes : assistant « Mails de devis » pour un artisan</span>
+Tu es l'assistant commercial de [Entreprise], [métier] à [commune], [nombre] personnes. Nos clients sont surtout des particuliers propriétaires de maisons.<br>
+<strong>Ta mission</strong> : rédiger les mails qui accompagnent nos devis, nos relances et nos réponses aux demandes.<br>
+<strong>Ton</strong> : vouvoiement, chaleureux et précis, phrases courtes, pas de jargon technique sans explication.<br>
+<strong>Toujours</strong> : reprendre le prénom du client et le type de travaux ; proposer une prochaine étape claire (appel, visite, signature) ; signer « [Prénom], [Entreprise], [téléphone] ».<br>
+<strong>Jamais</strong> : inventer un prix, un délai, une garantie ou une disponibilité ; promettre une date sans que je l'aie indiquée ; dépasser 10 lignes.<br>
+<strong>Si une information manque</strong>, laisse un crochet [à compléter] au lieu de l'inventer.<br>
+<strong>Documents de référence</strong> : nos conditions générales, nos 3 mails modèles, notre liste de prestations.</div>
+<div class="tpl"><span class="lab">Variante : assistant « Réponses aux avis » pour un restaurant</span>
+Tu rédiges les réponses aux avis Google de [Restaurant], [type de cuisine] à [commune]. Ton : chaleureux, simple, jamais défensif. Toujours : remercier, citer un détail réel de l'avis, signer « [Prénom], [Restaurant] ». Avis négatif : reconnaître, ne jamais contester publiquement un fait, proposer d'en parler par téléphone. Ne jamais : promettre un geste commercial, citer une information personnelle, dépasser 5 lignes. Propose 2 versions : une courte, une plus développée. Si l'avis est en anglais ou en espagnol, réponds dans la même langue.</div>
+
+<h3><span class="tag">Méthode</span>Idées d'usages par métier</h3>
+<table>
+<tr><th style="width:24%">Métier</th><th>Usages à fort gain</th></tr>
+<tr><td><strong>Artisans</strong></td><td>Mails de devis et de relance, descriptifs de travaux lisibles pour le client, comptes rendus de visite à partir de notes vocales, publications de réalisations</td></tr>
+<tr><td><strong>Restaurants, hébergements</strong></td><td>Réponses aux avis, traductions de la carte et des messages, descriptions de plats de saison, messages types aux voyageurs</td></tr>
+<tr><td><strong>Commerçants</strong></td><td>Fiches produits, publications, réponses aux questions fréquentes, affichettes</td></tr>
+<tr><td><strong>Indépendants, cabinets</strong></td><td>Propositions commerciales à partir d'un modèle, synthèse de documents publics, préparation de rendez-vous, premiers jets de contenus</td></tr>
+</table>
+
+<h3><span class="tag">Erreurs</span>Ce qu'on voit le plus souvent</h3>
+<ul class="tick">
+<li>Une conversation vide à chaque fois, sans contexte : résultats génériques, déception, abandon.</li>
+<li>Copier-coller un mail client entier avec nom, adresse et téléphone.</li>
+<li>Envoyer sans relire un texte qui contient un prix ou une promesse inventés.</li>
+<li>Vouloir tout automatiser d'un coup au lieu de réussir une tâche.</li>
+</ul>
+
+<h3><span class="tag">Questions</span>Ce que le client demande</h3>
+<div class="qa">
+<div><b>« Quelle IA choisir ? »</b>Celle qui s'intègre à vos outils actuels et dont l'offre professionnelle protège vos données. Les écarts de qualité comptent moins que la configuration.</div>
+<div><b>« L'IA va remplacer mon assistante ? »</b>Elle lui fait gagner du temps sur la rédaction. La relation client, le jugement et la décision restent humains.</div>
+<div><b>« Mes clients vont voir que c'est écrit par une IA ? »</b>Pas si l'assistant est configuré avec votre ton et que vous relisez. Le bon réflexe : partir du brouillon et y ajouter une phrase personnelle.</div>
+<div><b>« C'est légal ? »</b>Oui, à condition de ne pas y mettre de données personnelles sans précaution, de relire, et de former les personnes qui l'utilisent.</div>
+</div>
+<div class="memo"><h4>Fiche mémo client</h4><ul class="check small"><li>J'utilise l'espace « … » pour cette tâche, pas une conversation vide</li><li>Je remplace noms, adresses et numéros par [client], [adresse]</li><li>Je relis tout avant d'envoyer, surtout les chiffres et les dates</li><li>Si l'assistant se trompe régulièrement, je note l'exemple et je le transmets</li></ul></div>
+<p class="src">Sources consultées le 6/12/2026 : <a href="https://help.openai.com/fr-FR/articles/7730893">OpenAI, contrôles des données dans ChatGPT</a> · <a href="https://privacy.claude.com/en/articles/12109829">Anthropic, réglages de confidentialité de Claude</a> · <a href="https://artificialintelligenceact.eu/fr/article/4">Règlement européen sur l'IA, article 4</a></p>
+</section>
+
+<!-- MODULE 4 -->
+<section class="guide">
+<div class="ghead t-mi"><span class="num">Module 4</span><h2>Mettre en place une automatisation simple</h2><div class="meta"><span>Pack « Gagner du temps »</span><span>Environ 3 h</span><span>Point à 30 jours</span></div></div>
+<p><strong>Objectif</strong> : supprimer une ressaisie ou un oubli qui revient chaque semaine, avec un enchaînement court, fiable, documenté, que le client possède et sait mettre en pause.</p>
+
+<h3><span class="tag">Essentiels</span>Le vocabulaire à expliquer</h3>
+<table>
+<tr><th style="width:24%">Mot</th><th>Explication simple</th><th>Exemple</th></tr>
+<tr><td><strong>Déclencheur</strong></td><td>L'événement qui lance tout</td><td>« Un formulaire a été rempli »</td></tr>
+<tr><td><strong>Action</strong></td><td>Ce que l'outil fait ensuite</td><td>« Ajouter une ligne dans le tableau », « Envoyer un mail »</td></tr>
+<tr><td><strong>Condition</strong></td><td>Un « si… alors… »</td><td>« Si le statut est toujours "Envoyé" après 7 jours »</td></tr>
+<tr><td><strong>Scénario</strong></td><td>L'enchaînement complet</td><td>Déclencheur → actions → conditions</td></tr>
+<tr><td><strong>Connecteur, API</strong></td><td>La « prise » qui permet à deux logiciels de se parler</td><td>Un logiciel sans connecteur ne s'automatise pas facilement</td></tr>
+</table>
+<div class="key" style="margin-top:3mm"><h4>La question qui décide</h4><p class="small">« Combien de fois par semaine, combien de minutes, et qu'est-ce qui se passe quand on oublie ? » Si la tâche est rare, ou si un oubli ne coûte rien, on n'automatise pas.</p></div>
+
+<h3><span class="tag">Méthode</span>Cinq scénarios types pour une petite entreprise</h3>
+<table>
+<tr><th style="width:24%">Scénario</th><th>Déroulé</th><th style="width:22%">Pour qui</th></tr>
+<tr><td><strong>Demande de devis</strong></td><td>Formulaire → ligne dans le tableau de suivi → accusé de réception au prospect → alerte au client → relance à J+7 si le statut n'a pas bougé</td><td>Artisans, services</td></tr>
+<tr><td><strong>Rappel de rendez-vous</strong></td><td>Rendez-vous pris → rappel par mail ou SMS la veille → lien pour décaler</td><td>Libéraux, bien-être, garages</td></tr>
+<tr><td><strong>Demande d'avis</strong></td><td>Prestation marquée « terminée » → message de demande d'avis le lendemain</td><td>Tous</td></tr>
+<tr><td><strong>Accueil d'un nouveau client</strong></td><td>Devis signé → mail de bienvenue → questionnaire → dossier créé → rappel interne</td><td>Consultants, formation</td></tr>
+<tr><td><strong>Messages voyageurs</strong></td><td>Réservation confirmée → informations d'arrivée à J-2 → message de bienvenue → demande d'avis au départ</td><td>Hébergements, conciergeries</td></tr>
+</table>
+
+<h3><span class="tag">Méthode</span>Exemple détaillé : la demande de devis</h3>
+<h4>Le tableau de suivi (une ligne par demande)</h4>
+<table>
+<tr><th>Colonne</th><th>Contenu</th><th>Rempli par</th></tr>
+<tr><td>Date</td><td>Date et heure de la demande</td><td>Automatique</td></tr>
+<tr><td>Nom, téléphone, mail</td><td>Coordonnées du prospect</td><td>Automatique (formulaire)</td></tr>
+<tr><td>Commune, type de travaux, photos</td><td>Pour qualifier sans rappeler</td><td>Automatique (formulaire)</td></tr>
+<tr><td>Statut</td><td>Nouveau · Rappelé · Devis envoyé · Signé · Perdu</td><td>Le client, à la main</td></tr>
+<tr><td>Date d'envoi du devis</td><td>Sert à calculer la relance</td><td>Le client</td></tr>
+<tr><td>Relance faite</td><td>Oui / non, pour ne pas relancer deux fois</td><td>Automatique</td></tr>
+<tr><td>Note</td><td>Remarque libre</td><td>Le client</td></tr>
+</table>
+<h4>Les étapes de construction</h4>
+<ol class="steps">
+<li><b>Dessiner le processus actuel avec le client</b>Sur papier : chaque étape, chaque outil, chaque ressaisie. On choisit un seul enchaînement.</li>
+<li><b>Choisir les outils</b>D'abord ceux que le client a déjà (Google Workspace ou Microsoft 365, son formulaire). Pour relier : Make, Zapier, n8n ou un script. Critères : simplicité, volume inclus dans l'offre gratuite, hébergement des données, compte au nom du client.</li>
+<li><b>Construire étape par étape</b>Tester chaque étape avec une fausse demande avant d'ajouter la suivante.</li>
+<li><b>Éviter les doublons</b>Colonne « Relance faite » ou identifiant unique, pour qu'un même prospect ne reçoive jamais deux relances.</li>
+<li><b>Prévoir la panne</b>Alerte par mail en cas d'erreur. Procédure manuelle de secours écrite : « si l'automatisation est arrêtée, je fais… »</li>
+<li><b>Documenter et nettoyer</b>Fiche de documentation (modèle ci-dessous). Suppression des données de test.</li>
+</ol>
+
+<h3><span class="tag">Modèles</span>Textes et documentation</h3>
+<div class="tpl"><span class="lab">Accusé de réception automatique</span>Bonjour [Prénom], merci pour votre demande concernant [type de travaux] à [commune]. Je l'ai bien reçue et je vous recontacte sous 48 heures ouvrées. Pour toute urgence : [téléphone]. [Prénom], [Entreprise]</div>
+<div class="tpl"><span class="lab">Relance de devis à J+7</span>Bonjour [Prénom], je me permets de revenir vers vous au sujet du devis envoyé le [date] pour [travaux]. Avez-vous des questions, ou souhaitez-vous en parler de vive voix ? Je reste disponible au [téléphone]. Bonne journée, [Prénom]</div>
+<div class="tpl"><span class="lab">Fiche de documentation (une page par automatisation)</span>Nom · Ce qu'elle fait (en une phrase) · Déclencheur · Étapes · Outils et comptes utilisés (au nom de …) · Données concernées et durée de conservation · Qui reçoit les alertes · Comment la mettre en pause · Procédure de secours · Date de mise en service · Dernière vérification</div>
+
+<h3><span class="tag">Règles</span>Données personnelles</h3>
+<ul class="tick">
+<li><strong>Finalité</strong> : on ne collecte que ce qui sert à répondre à la demande.</li>
+<li><strong>Information</strong> : une mention sous le formulaire dit à quoi servent les données, combien de temps on les garde et comment exercer ses droits.</li>
+<li><strong>Durée</strong> : un prospect sans suite n'est pas conservé au-delà de 3 ans après le dernier contact (recommandation de la CNIL).</li>
+<li><strong>Sous-traitants</strong> : chaque outil qui stocke les données est un sous-traitant. Vérifier où sont hébergées les données et l'existence d'un accord de traitement (DPA).</li>
+<li><strong>Données sensibles</strong> (santé, pièces d'identité) : jamais dans des outils gratuits non vérifiés.</li>
+</ul>
+
+<h3><span class="tag">Erreurs</span>Ce qu'on voit le plus souvent</h3>
+<ul class="tick">
+<li>Une automatisation qui s'arrête en silence (mot de passe changé, quota gratuit dépassé) et que personne ne remarque pendant des semaines.</li>
+<li>Des comptes créés au nom du prestataire : le jour où il part, tout s'arrête.</li>
+<li>Des relances envoyées à des clients qui avaient déjà signé, faute de statut à jour.</li>
+<li>Vouloir enchaîner dix étapes dès le départ : plus c'est long, plus c'est fragile.</li>
+</ul>
+
+<h3><span class="tag">Questions</span>Ce que le client demande</h3>
+<div class="qa">
+<div><b>« Et si ça plante ? »</b>Vous recevez une alerte, et la procédure de secours dit quoi faire à la main. Rien n'est perdu : les demandes restent dans le formulaire.</div>
+<div><b>« Combien ça coûte par mois ? »</b>Souvent rien au début : les offres gratuites suffisent pour de petits volumes. Si le volume grandit, un abonnement de quelques dizaines d'euros, que vous payez directement.</div>
+<div><b>« Je pourrai la modifier seul ? »</b>Les textes des mails, oui, je vous montre où. La logique, mieux vaut me la confier pour ne rien casser.</div>
+</div>
+<div class="memo"><h4>Fiche mémo client</h4><ul class="check small"><li>Je mets à jour le statut de chaque demande dans le tableau</li><li>Si je reçois une alerte d'erreur, j'applique la procédure de secours et je préviens</li><li>Pour mettre en pause : …</li><li>Comptes utilisés : … (à mon nom)</li><li>Je supprime les demandes sans suite de plus de 3 ans</li></ul></div>
+</section>
+
+<!-- MODULE 5 -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Module 5</span><h2>Atelier « L'IA au quotidien, sans risque pour vos données »</h2><div class="meta"><span>2 h</span><span>8 à 15 participants</span><span>350 à 600 € le forfait</span></div></div>
+<p><strong>Objectif pédagogique</strong> : à la fin, chaque participant sait utiliser un outil d'IA sur 3 tâches de son métier, a réglé la confidentialité de son compte, et sait classer une information en « autorisée », « à anonymiser » ou « interdite ».</p>
+<p><strong>Public</strong> : dirigeants et salariés de TPE, artisans, commerçants, indépendants. Aucun prérequis. Chacun vient avec son téléphone ou son ordinateur et un compte gratuit créé à l'avance (lien envoyé la veille).</p>
+<div class="key" style="margin-top:3mm"><h4>Argument pour les entreprises et les réseaux</h4><p class="small">Depuis le 2 février 2025, le règlement européen sur l'IA demande aux entreprises qui utilisent l'IA de favoriser la maîtrise de ces outils par leur personnel. Un atelier pratique, avec une attestation de participation et des règles écrites, est une mesure concrète et proportionnée pour une petite structure.</p></div>
+
+<h3><span class="tag">Déroulé</span>Séquences et contenu</h3>
+<table>
+<tr><th style="width:14mm">Durée</th><th style="width:34%">Séquence</th><th>Ce qu'on transmet</th></tr>
+<tr><td>10 min</td><td><strong>Accueil</strong></td><td>Tour de table express : « une tâche qui vous agace chaque semaine ». Les tâches notées au tableau servent aux exercices.</td></tr>
+<tr><td>15 min</td><td><strong>Comprendre l'outil</strong></td><td>L'IA prédit du texte. Elle est excellente pour rédiger et reformuler, mauvaise pour les chiffres et les faits récents. Démonstration en direct d'une erreur (une date, un calcul), puis de sa correction.</td></tr>
+<tr><td>15 min</td><td><strong>Régler ses données</strong></td><td>Chacun désactive l'entraînement sur son compte, guidé écran par écran. Différence entre offres personnelles et professionnelles.</td></tr>
+<tr><td>30 min</td><td><strong>Exercice 1 : le mail difficile</strong></td><td>La grille C.R.T.F.E. (contexte, rôle, tâche, format, exemple). Comparaison en binôme d'une demande vague et d'une demande structurée.</td></tr>
+<tr><td>25 min</td><td><strong>Exercice 2 : sa propre tâche</strong></td><td>Chacun traite la tâche notée à l'accueil, avec aide individuelle. Partage de 2 ou 3 réussites.</td></tr>
+<tr><td>15 min</td><td><strong>Le feu tricolore des données</strong></td><td>Classement de cas concrets en groupe (tableau ci-dessous).</td></tr>
+<tr><td>10 min</td><td><strong>Clôture</strong></td><td>Un engagement écrit par personne, questionnaire de satisfaction, remise de la fiche pratique et de l'attestation.</td></tr>
+</table>
+
+<h3><span class="tag">Contenu</span>Le feu tricolore des données</h3>
+<table>
+<tr><th style="width:22%">Couleur</th><th>Exemples</th><th style="width:30%">Règle</th></tr>
+<tr><td><strong>Vert</strong></td><td>Textes génériques, descriptions de services, idées de publications, reformulation d'un texte sans nom, traduction d'une carte</td><td>Autorisé</td></tr>
+<tr><td><strong>Orange</strong></td><td>Mail d'un client, devis, compte rendu, réclamation</td><td>Remplacer noms, adresses, numéros, montants identifiants par [client], [adresse], [montant]</td></tr>
+<tr><td><strong>Rouge</strong></td><td>Données de santé, pièces d'identité, coordonnées bancaires, mots de passe, contrats confidentiels, dossiers RH</td><td>Jamais dans un outil grand public</td></tr>
+</table>
+
+<h3><span class="tag">Exercices</span>Énoncés et corrigés</h3>
+<div class="tpl"><span class="lab">Exercice 1 · Relance d'impayé (données fictives)</span>
+<strong>Demande faible</strong> : « Écris une relance pour une facture. »<br>
+<strong>Demande structurée</strong> : « Je gère une entreprise de plomberie de 2 personnes. Agis comme mon assistant administratif. Rédige un mail de relance pour une facture de 480 € échue depuis 15 jours. Vouvoiement, courtois mais ferme, 6 lignes maximum. Propose un paiement en deux fois et rappelle mon numéro : [numéro]. »<br>
+<strong>Ce qu'on fait remarquer</strong> : le métier et la relation changent le ton ; la contrainte de longueur évite le texte de remplissage ; la proposition concrète (paiement en deux fois) rend le mail utile.</div>
+<div class="tpl"><span class="lab">Exercice 2 · Répondre à un avis négatif (données fictives)</span>
+<strong>Avis</strong> : « Attente de 45 minutes pour un plat froid. Décevant. »<br>
+<strong>Demande</strong> : « Tu réponds aux avis Google d'une brasserie de bord de mer. Rédige une réponse de 4 lignes : reconnaître le problème sans se justifier longuement, présenter des excuses, proposer d'appeler le gérant au [numéro]. Ton humain, pas de formule toute faite. Signe "Marc, gérant". »<br>
+<strong>Ce qu'on vérifie</strong> : pas de contestation publique, pas de geste commercial promis sans accord du gérant, un détail repris de l'avis (attente, plat froid).</div>
+<div class="tpl"><span class="lab">Exercice 3 · Transformer des notes en compte rendu (données fictives)</span>
+<strong>Notes brutes</strong> : « visite mme X lundi – fuite sous évier – joint HS + siphon à changer – dispo jeudi – env 1h30 ».<br>
+<strong>Demande</strong> : « Transforme ces notes en compte rendu clair pour la cliente, avec : constat, intervention proposée, durée estimée, prochaine étape. Remplace le nom par [cliente]. N'invente aucun prix. »<br>
+<strong>Ce qu'on fait remarquer</strong> : l'IA structure très bien des notes ; on anonymise ; on interdit explicitement d'inventer.</div>
+
+<h3><span class="tag">Contenu</span>Bibliothèque de 10 demandes prêtes à adapter</h3>
+<table style="break-inside:avoid">
+<tr><th style="width:8mm">N°</th><th>Demande</th></tr>
+<tr><td>1</td><td>« Reformule ce texte pour qu'il soit plus clair et plus court, sans changer le sens : [texte]. »</td></tr>
+<tr><td>2</td><td>« Propose 5 objets de mail pour [situation], ton [ton]. »</td></tr>
+<tr><td>3</td><td>« Traduis cette carte en anglais et en espagnol, en gardant les noms de plats locaux en français avec une courte explication. »</td></tr>
+<tr><td>4</td><td>« Écris 3 publications courtes pour présenter [réalisation / nouveauté], pour Facebook et Instagram, sans hashtag excessif. »</td></tr>
+<tr><td>5</td><td>« Transforme ces notes en compte rendu structuré : constat, actions, prochaine étape. [notes anonymisées] »</td></tr>
+<tr><td>6</td><td>« Liste les 10 questions que mes clients me posent sur [service], puis rédige une réponse de 3 lignes à chacune. »</td></tr>
+<tr><td>7</td><td>« Rédige la description de mon entreprise pour ma fiche Google : [métier], [commune], [points forts], 3 phrases, sans superlatif. »</td></tr>
+<tr><td>8</td><td>« Explique simplement à un client ce qu'est [notion technique], en 5 lignes, sans jargon. »</td></tr>
+<tr><td>9</td><td>« Relis ce mail et signale les fautes, les phrases ambiguës et le ton qui pourrait vexer : [mail]. »</td></tr>
+<tr><td>10</td><td>« Propose un plan en 5 étapes pour [projet], avec pour chaque étape ce qu'il faut préparer. »</td></tr>
+</table>
+
+<h3><span class="tag">Questions</span>Ce que les participants demandent</h3>
+<div class="qa">
+<div><b>« La version gratuite suffit ? »</b>Pour découvrir, oui, après avoir désactivé l'entraînement. Pour un usage régulier en entreprise, une offre professionnelle protège mieux les données et donne accès aux espaces de travail configurables.</div>
+<div><b>« Est-ce que l'IA retient ce que je lui dis ? »</b>L'historique est conservé dans votre compte, et vos conversations peuvent servir à entraîner les modèles si le réglage est activé. D'où le réglage fait ensemble, et la règle du feu tricolore.</div>
+<div><b>« Comment savoir si une réponse est fausse ? »</b>On vérifie tout ce qui est chiffre, date, nom, règle juridique. Si c'est important et non vérifiable, on ne l'utilise pas.</div>
+<div><b>« Je peux l'utiliser pour mes devis ? »</b>Pour la mise en forme et le mail d'accompagnement, oui. Les prix et quantités viennent de vous, jamais de l'outil.</div>
+</div>
+
+<div class="memo"><h4>Fiche pratique participant (à remettre)</h4><ul class="check small"><li>J'ai désactivé l'entraînement sur mon compte</li><li>J'écris mes demandes avec : contexte, rôle, tâche, format, exemple</li><li>Je corrige en 2 ou 3 allers-retours : « plus court », « plus formel »</li><li>Je relis tout, et je vérifie chiffres, dates et noms</li><li>Vert : textes génériques · Orange : j'anonymise · Rouge : jamais (santé, identité, banque, mots de passe, contrats)</li><li>Mon engagement : …</li></ul></div>
+<h3><span class="tag">Évaluation</span>Questionnaire de satisfaction</h3>
+<p class="small">1. L'atelier a-t-il répondu à vos attentes ? (1 à 5) · 2. Pourrez-vous appliquer ce que vous avez appris cette semaine ? (oui / non / en partie) · 3. Le rythme était-il adapté ? · 4. Ce qui vous a été le plus utile · 5. Ce qu'il faudrait améliorer · 6. Souhaitez-vous un atelier sur un autre thème ?</p>
+<div class="warn" style="margin-top:4mm"><h4>Rappels pour l'animateur</h4><ul class="tick small"><li>Aucun discours commercial pendant l'atelier ; les coordonnées figurent seulement sur la fiche remise</li><li>Exemples toujours fictifs : aucune donnée réelle d'un participant affichée à l'écran</li><li>Plan B hors connexion : exemples imprimés et captures d'écran</li><li>Facturer une action de formation impose une déclaration d'activité (NDA) dans les 3 mois suivant la première convention</li></ul></div>
+<p class="src">Sources consultées le 6/12/2026 : <a href="https://artificialintelligenceact.eu/fr/article/4">Règlement européen sur l'IA, article 4</a> · <a href="https://help.openai.com/fr-FR/articles/7730893">OpenAI, contrôles des données</a> · <a href="https://privacy.claude.com/en/articles/12109829">Anthropic, réglages de confidentialité</a></p>
+</section>
+
+</body>
+</html>

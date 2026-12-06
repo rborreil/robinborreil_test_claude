@@ -1,7 +1,7 @@
 import sys
 from playwright.sync_api import sync_playwright
 src,pdf=sys.argv[1],sys.argv[2]
-foot='<div style="width:100%;font-size:8px;color:#55555F;padding:0 16mm;display:flex;justify-content:space-between;font-family:sans-serif"><span>Robin Borreil · Guides d\'intervention · document interne</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
+foot='<div style="width:100%;font-size:8px;color:#55555F;padding:0 16mm;display:flex;justify-content:space-between;font-family:sans-serif"><span>Robin Borreil · Manuel d\'intervention · document interne</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page()
     pg.goto('file:///home/claude/print/'+src); pg.wait_for_timeout(800); pg.evaluate("document.fonts.ready")
