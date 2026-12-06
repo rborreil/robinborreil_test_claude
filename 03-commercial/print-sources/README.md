@@ -3,7 +3,8 @@
 | Document | Source | PDF |
 | --- | --- | --- |
 | Plaquette des offres (6 pages A4) | `plaquette-offres.html` | `exports/plaquette-offres.pdf` |
-| Manuel d'intervention (25 pages, interne) | `manuel-intervention.html` | `exports/manuel-intervention.pdf` |
+| Guides d'intervention (13 pages, interne : déroulés courts) | `guides-intervention.html` | `exports/guides-intervention.pdf` |
+| Manuel d'intervention (25 pages, interne : la matière) | `manuel-intervention.html` | `exports/manuel-intervention.pdf` |
 
 Style commun : `print-base.css` (direction F : Unbounded + Onest, orange, lilas, menthe). Les polices sont incluses dans `fonts/` (licence SIL Open Font License), il n'y a donc aucune dépendance réseau.
 
