@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Robin Borreil — Recettes techniques</title>
+<link rel="stylesheet" href="print-base.css">
+<style>
+@page{size:A4;margin:16mm 16mm 18mm}
+body{background:#FFFFFF;font-size:10.5pt}
+.cover{height:263mm;display:flex;flex-direction:column;break-after:page}
+.cover img{width:40px;height:40px;border-radius:11px}
+.cover h1{font-size:34pt;margin-top:26mm}
+.cover .lead{font-size:13pt;color:var(--body);margin-top:6mm;max-width:155mm}
+.toc{margin-top:12mm;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.toc div{background:var(--soft);border-radius:14px;padding:5mm}
+.toc b{font-family:'Unbounded',sans-serif;font-size:10pt;display:block;margin-bottom:1mm}
+.cover .note{margin-top:auto;font-size:9pt;color:var(--muted)}
+.how{margin-top:8mm;border:1.5px dashed #C4C4CC;border-radius:14px;padding:5mm;font-size:9.5pt}
+.how b{display:block;margin-bottom:1mm}
+.guide{break-before:page}
+.ghead{border-radius:18px;padding:7mm;margin-bottom:6mm}
+.ghead .num{font-family:'Unbounded',sans-serif;font-weight:700;font-size:10pt}
+.ghead h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:20pt;letter-spacing:-.025em;line-height:1.1;margin:2mm 0 3mm}
+.meta{display:flex;flex-wrap:wrap;gap:2mm}
+.meta span{background:rgba(255,255,255,.7);border-radius:999px;padding:1.5mm 3.5mm;font-size:8.5pt;font-weight:600}
+.t-ink .meta span{background:rgba(255,255,255,.15)}
+h3{margin:7mm 0 2.5mm;font-size:12.5pt;break-after:avoid}
+h3 .tag{font-family:'Onest',sans-serif;font-size:8.5pt;font-weight:700;background:var(--soft);border-radius:999px;padding:1mm 3mm;margin-right:2mm;vertical-align:middle;letter-spacing:0}
+h4{margin-top:4mm;break-after:avoid}
+p+p{margin-top:2mm}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:2.5mm}
+ol.steps li{counter-increment:s;padding-left:11mm;position:relative;break-inside:avoid}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:7mm;height:7mm;border-radius:50%;background:var(--ink);color:#FFFFFF;font-family:'Unbounded',sans-serif;font-weight:700;font-size:8.5pt;display:grid;place-items:center}
+ol.steps li b{display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.key{background:var(--soft);border-radius:12px;padding:4.5mm;break-inside:avoid}
+.key h4{margin:0 0 1.5mm}
+.warn{background:#FFF1EA;border-radius:12px;padding:4.5mm;break-inside:avoid}
+.warn h4{margin:0 0 2mm}
+.tpl{border-left:3px solid var(--or);background:#FFFBF8;border-radius:0 10px 10px 0;padding:3.5mm 4.5mm;margin-top:2.5mm;break-inside:avoid;font-size:10pt}
+.tpl{white-space:pre-line}
+.tpl .lab{display:block;white-space:normal;font-size:8.5pt;font-weight:700;color:var(--muted);margin-bottom:1mm}
+.qa{display:flex;flex-direction:column;gap:2.5mm}
+.qa div{break-inside:avoid}
+.qa b{display:block}
+.memo{border:2px solid var(--ink);border-radius:14px;padding:5mm;margin-top:6mm;break-inside:avoid}
+.memo h4{font-family:'Unbounded',sans-serif;font-size:10pt;margin:0 0 2mm}
+ul.check{list-style:none;padding:0;display:flex;flex-direction:column;gap:1.8mm}
+ul.check li{padding-left:7mm;position:relative}
+ul.check li::before{content:'';position:absolute;left:0;top:1.2mm;width:3.2mm;height:3.2mm;border:1.5px solid var(--ink);border-radius:3px}
+table{font-size:9.5pt}
+tr{break-inside:avoid}
+.src{font-size:8pt;color:var(--muted);margin-top:6mm;border-top:1px solid var(--line);padding-top:2.5mm}
+.src a{color:var(--muted)}
+.fict{font-size:8.5pt;color:var(--muted);font-style:italic}
+.phase td:first-child{font-weight:700;white-space:nowrap}
+.lvl{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-top:3mm}
+.lvl div{border-radius:10px;padding:3.5mm;font-size:9pt;background:var(--soft)}
+.lvl b{display:block;font-family:'Unbounded',sans-serif;font-size:9pt;margin-bottom:1mm}
+.sess{border:1.5px solid var(--line);border-radius:12px;padding:4.5mm;margin-top:3mm;break-inside:avoid}
+.sess .top{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;margin-bottom:2mm}
+.sess .top b{font-family:'Unbounded',sans-serif;font-size:10.5pt}
+.sess .top span{font-size:8.5pt;font-weight:700;background:var(--soft);border-radius:999px;padding:1mm 3mm;white-space:nowrap}
+.sess h5{font-size:9pt;font-weight:700;margin:2.5mm 0 1mm;color:var(--muted)}
+pre{font-family:'DejaVu Sans Mono',Menlo,Consolas,monospace;font-size:7.4pt;line-height:1.38;background:#F6F6F8;border:1px solid var(--line);border-radius:10px;padding:4mm;white-space:pre-wrap;word-break:break-word;margin:2.5mm 0}
+code{font-family:'DejaVu Sans Mono',Menlo,Consolas,monospace;font-size:8.6pt;background:#F1F1F4;border-radius:4px;padding:0 1.2mm}
+.path{font-weight:600}
+.schema{display:flex;flex-wrap:wrap;align-items:center;gap:2mm;margin:3mm 0}
+.schema span{background:var(--soft);border-radius:10px;padding:2.5mm 3.5mm;font-size:9pt;font-weight:600}
+.schema i{font-style:normal;color:var(--muted)}
+</style>
+</head>
+
+<body>
+
+<section class="cover">
+<img src="img/logo-rb.png" alt="Logo RB">
+<h1 class="display">Recettes techniques</h1>
+<p class="lead">Le pas à pas technique de chaque module : quels outils, quels réglages, dans quel ordre, avec les textes et le code prêts à copier. Ce que je fais, et ce que le client fait de son côté.</p>
+<div class="toc">
+<div><b>Boîte à outils</b>Les outils retenus et pourquoi</div>
+<div><b>0 · Visite et bilan</b>Questionnaire, audit flash, modèle de bilan</div>
+<div><b>1 · Fiche Google et avis</b>Accès, optimisation, lien d'avis, QR code, annuaires</div>
+<div><b>2 · Site vitrine</b>Astro + Netlify, domaine, formulaire, Search Console</div>
+<div><b>3 · Assistant IA</b>Projets ChatGPT et Claude, fichiers, tests</div>
+<div><b>4 · Automatisation des devis</b>Formulaire, tableau, accusé, devis, relance, avis : code inclus</div>
+<div><b>5 · Atelier</b>Quiz, satisfaction, QR codes, attestations</div>
+</div>
+<div class="how"><b>Avertissement</b>Les noms de menus et les offres gratuites des outils changent souvent. Les chemins indiqués (en gras, avec des flèches) sont ceux constatés au moment de la rédaction : les vérifier à chaque intervention. Tous les comptes sont créés au nom du client.</div>
+<p class="note">Document interne · Version 1 du 6 décembre 2026. Le code du module 4 a été vérifié par simulation : à tester sur un vrai compte Google avant la première livraison.</p>
+</section>
+
+<!-- BOITE A OUTILS -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Boîte à outils</span><h2>Peu d'outils, connus, au nom du client</h2><div class="meta"><span>Principe : partir de ce que le client a déjà</span></div></div>
+<table>
+<tr><th style="width:26%">Besoin</th><th style="width:34%">Outil retenu par défaut</th><th>Pourquoi, et l'alternative</th></tr>
+<tr><td><strong>Formulaire</strong></td><td>Google Forms</td><td>Gratuit, relié nativement à Google Sheets. Limite : l'envoi de fichiers oblige le répondant à se connecter à un compte Google. Si des photos sont indispensables : Tally.</td></tr>
+<tr><td><strong>Tableau de suivi</strong></td><td>Google Sheets</td><td>Gratuit, partageable, lisible sur téléphone. Alternative : Excel en ligne si le client est sur Microsoft 365.</td></tr>
+<tr><td><strong>Mails automatiques</strong></td><td>Gmail + Google Apps Script</td><td>Inclus dans tout compte Google, sans abonnement supplémentaire. Quota quotidien d'envoi limité, largement suffisant pour une TPE.</td></tr>
+<tr><td><strong>Relier des outils sans code</strong></td><td>Make (ou Zapier)</td><td>Quand le client utilise des outils hors Google (Tally, logiciel de devis). Offres gratuites limitées en nombre d'opérations.</td></tr>
+<tr><td><strong>Site</strong></td><td>Astro + Netlify (ou GitHub Pages)</td><td>Site statique rapide, hébergement sans serveur à maintenir, formulaire intégré chez Netlify. Variante WordPress si le client veut tout éditer lui-même.</td></tr>
+<tr><td><strong>Mesure d'audience</strong></td><td>Plausible ou Umami</td><td>Sans cookie publicitaire, donc sans bandeau de consentement pour cet usage. Plus Google Search Console (gratuit).</td></tr>
+<tr><td><strong>Assistant IA</strong></td><td>ChatGPT ou Claude, fonction « Projets »</td><td>Instructions et fichiers enregistrés une fois pour toutes. On choisit celui que le client utilise déjà.</td></tr>
+<tr><td><strong>QR codes</strong></td><td>Chrome</td><td>Partager → « Créer un code QR » sur n'importe quelle page. Gratuit, sans site tiers.</td></tr>
+</table>
+<div class="warn" style="margin-top:4mm"><h4>Règles de création des comptes</h4><ul class="tick small"><li>Compte Google dédié à l'entreprise (ou Google Workspace), jamais le compte personnel de Robin</li><li>Robin est invité comme éditeur ou gestionnaire, et retiré si le client le demande</li><li>Mots de passe stockés par le client (gestionnaire de mots de passe recommandé), double authentification activée</li></ul></div>
+</section>
+
+<!-- R0 -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Recette 0</span><h2>Visite et bilan : les outils de préparation</h2><div class="meta"><span>Préparation : 15 min</span><span>Bilan : Google Docs</span></div></div>
+
+<h3><span class="tag">Recette</span>Le questionnaire d'orientation (Google Forms)</h3>
+<ol class="steps">
+<li><b>Créer le formulaire</b><span class="path">forms.google.com → Vide</span>. Titre : « Préparer notre rendez-vous ».</li>
+<li><b>Ajouter les questions</b>Activité (choix multiples) · Site actuel (oui / non / adresse) · Fiche Google (oui / non / je ne sais pas) · Ce qui vous prend le plus de temps (cases à cocher) · Priorité à 6 mois (choix multiples) · Coordonnées (réponses courtes).</li>
+<li><b>Relier à un tableau</b><span class="path">Onglet Réponses → Associer à Sheets</span>.</li>
+<li><b>Recevoir une alerte</b><span class="path">Onglet Réponses → ⋮ → Recevoir des notifications par e-mail pour les nouvelles réponses</span>.</li>
+<li><b>Diffuser</b><span class="path">Envoyer → lien → raccourcir l'URL</span>, à placer sur le site et dans la signature de mail.</li>
+</ol>
+
+<h3><span class="tag">Recette</span>L'audit flash en 15 minutes</h3>
+<table>
+<tr><th style="width:30%">Vérification</th><th style="width:30%">Outil</th><th>Ce qu'on note</th></tr>
+<tr><td>Position locale</td><td>Fenêtre de navigation privée, recherche « métier + commune » dans Google et Maps</td><td>Présent ou non dans les 3 premiers résultats de la carte ; qui est devant</td></tr>
+<tr><td>Fiche Google</td><td>La fiche elle-même</td><td>Catégorie principale, nombre et date des photos, horaires, nombre d'avis, note, avis sans réponse</td></tr>
+<tr><td>Rapidité et mobile</td><td>PageSpeed Insights (pagespeed.web.dev)</td><td>Résultat mobile, LCP, problèmes majeurs (images lourdes)</td></tr>
+<tr><td>Sécurité de base</td><td>Barre d'adresse du navigateur</td><td>Cadenas HTTPS présent, pas d'alerte</td></tr>
+<tr><td>Données structurées</td><td>Test des résultats enrichis (search.google.com/test/rich-results)</td><td>Présence d'une fiche entreprise (LocalBusiness)</td></tr>
+<tr><td>Contact sur mobile</td><td>Son propre téléphone</td><td>Numéro cliquable, formulaire visible sans chercher, formulaire testé</td></tr>
+<tr><td>Obligations</td><td>Pied de page du site</td><td>Mentions légales, confidentialité, bandeau cookies justifié ou non</td></tr>
+</table>
+<p class="small" style="margin-top:2mm">Captures d'écran : <span class="path">Windows + Maj + S</span> (Windows) ou <span class="path">Cmd + Maj + 4</span> (Mac). Les 3 constats sont collés dans le modèle de compte rendu.</p>
+
+<h3><span class="tag">Recette</span>Le modèle de bilan (Google Docs)</h3>
+<ol class="steps">
+<li><b>Créer le modèle une fois</b>Un document avec les 5 rubriques (situation, gains rapides, projets, ce que je déconseille, prochaine étape), le logo et des champs entre crochets.</li>
+<li><b>Pour chaque client</b><span class="path">Fichier → Créer une copie</span>, renommer « Bilan – [Entreprise] – [date] ».</li>
+<li><b>Envoyer en PDF</b><span class="path">Fichier → Télécharger → PDF</span>. On garde la version Docs pour la mettre à jour au point à 30 jours.</li>
+</ol>
+</section>
+
+
+<!-- R1 -->
+<section class="guide">
+<div class="ghead t-or"><span class="num">Recette 1</span><h2>Fiche Google et avis : le pas à pas technique</h2><div class="meta"><span>5 h au total</span><span>Gestion depuis la recherche Google ou l'application Maps</span></div></div>
+
+<div class="schema"><span>1. Accès</span><i>→</i><span>2. Informations</span><i>→</i><span>3. Photos et posts</span><i>→</i><span>4. Lien d'avis et QR code</span><i>→</i><span>5. Annuaires</span><i>→</i><span>6. Mesure</span></div>
+
+<h3><span class="tag">Étape 1</span>Obtenir l'accès sans prendre la propriété</h3>
+<ol class="steps">
+<li><b>Le client se connecte</b>Avec le compte Google de l'entreprise, il cherche le nom de son entreprise dans Google : le panneau de gestion de sa fiche s'affiche en haut des résultats.</li>
+<li><b>Si la fiche n'existe pas ou n'est pas à lui</b><span class="path">business.google.com</span> → ajouter ou revendiquer l'établissement. Google propose une méthode de validation (souvent un enregistrement vidéo : prévoir le local, le véhicule ou les outils, et un document professionnel visible).</li>
+<li><b>Le client m'ajoute comme gestionnaire</b><span class="path">Menu ⋮ de la fiche → Paramètres du profil → Utilisateurs (ou « Personnes et accès ») → Ajouter</span>, rôle « Gestionnaire ». Il reste propriétaire.</li>
+<li><b>Je vérifie les doublons</b>Recherche du nom, de l'adresse et du téléphone dans Maps. Un doublon se signale depuis la fiche en double (« Suggérer une modification » → fermé ou en double).</li>
+</ol>
+
+<h3><span class="tag">Étape 2</span>Compléter les informations</h3>
+<p>Tout se fait dans <span class="path">Modifier le profil</span>, rubrique par rubrique :</p>
+<table>
+<tr><th style="width:28%">Rubrique</th><th>Réglage précis</th></tr>
+<tr><td><strong>Nom</strong></td><td>Exactement le nom de l'enseigne, sans ajout</td></tr>
+<tr><td><strong>Catégories</strong></td><td>Taper le métier et choisir la proposition la plus précise comme catégorie principale ; ajouter 2 à 4 secondaires réelles</td></tr>
+<tr><td><strong>Description</strong></td><td>Coller le texte préparé (environ 750 caractères maximum, vérifier le compteur)</td></tr>
+<tr><td><strong>Adresse et zone desservie</strong></td><td>Si pas d'accueil du public : effacer l'adresse visible et saisir les communes de la zone desservie</td></tr>
+<tr><td><strong>Horaires</strong></td><td>Horaires normaux, puis <span class="path">Horaires exceptionnels</span> pour les jours fériés et fermetures déjà connues</td></tr>
+<tr><td><strong>Téléphone, site web</strong></td><td>Lien du site avec un marqueur de suivi (ci-dessous)</td></tr>
+<tr><td><strong>Services ou menu</strong></td><td>Un service par prestation, avec une phrase et éventuellement un prix « à partir de »</td></tr>
+<tr><td><strong>Attributs</strong></td><td>Cocher tout ce qui est vrai : paiements, accessibilité, langues, etc.</td></tr>
+</table>
+<div class="tpl"><span class="lab">Lien du site avec marqueur de suivi (pour distinguer les visites venues de la fiche)</span>https://www.exemple.fr/?utm_source=google&amp;utm_medium=organic&amp;utm_campaign=fiche-google</div>
+
+<h3><span class="tag">Étape 3</span>Photos et premières publications</h3>
+<ol class="steps">
+<li><b>Préparer les photos</b>Recadrer, supprimer les floues, renommer de façon descriptive (« toiture-ardoise-anglet.jpg »). Format JPG ou PNG.</li>
+<li><b>Ajouter</b><span class="path">Ajouter une photo</span> : logo, photo de couverture, puis par thème (extérieur, intérieur, réalisations, équipe).</li>
+<li><b>Publier un premier post</b><span class="path">Ajouter une mise à jour</span> : une réalisation récente avec photo, 2 à 3 phrases, bouton « En savoir plus » vers la page du site correspondante.</li>
+</ol>
+
+<h3><span class="tag">Étape 4</span>Lien d'avis, QR code et messages</h3>
+<ol class="steps">
+<li><b>Récupérer le lien direct</b><span class="path">Demander des avis → copier le lien</span> (de la forme g.page/r/…/review). C'est ce lien qui ira dans le script du module 4.</li>
+<li><b>Créer le QR code</b>Ouvrir le lien dans Chrome sur ordinateur → <span class="path">bouton Partager de la barre d'adresse → Créer un code QR → Télécharger</span>.</li>
+<li><b>Mettre en page le support</b>Une affichette A6 (« Votre avis compte ! », QR code, une phrase) dans Canva ou Google Docs. Impression : comptoir, véhicule, facture.</li>
+<li><b>Enregistrer les modèles sur le téléphone du client</b><em>WhatsApp Business</em> : <span class="path">Outils professionnels → Réponses rapides</span>, raccourci « /avis » pour la demande, « /merci » pour la réponse. Sinon : application Notes, épinglée.</li>
+</ol>
+
+<h3><span class="tag">Étape 5</span>Les annuaires essentiels</h3>
+<table>
+<tr><th style="width:30%">Annuaire</th><th>Comment</th></tr>
+<tr><td><strong>Bing Places</strong></td><td><span class="path">bingplaces.com</span> → importer depuis la fiche Google (le plus rapide)</td></tr>
+<tr><td><strong>Apple Plans</strong></td><td><span class="path">businessconnect.apple.com</span> avec un identifiant Apple de l'entreprise → revendiquer le lieu</td></tr>
+<tr><td><strong>PagesJaunes</strong></td><td>Revendiquer la fiche gratuite existante, corriger nom, adresse, téléphone, horaires. Ne rien souscrire sans l'avis du client.</td></tr>
+<tr><td><strong>Réseaux sociaux</strong></td><td>Mêmes coordonnées, même logo, lien vers le site</td></tr>
+</table>
+<p class="small" style="margin-top:2mm">Tenir un tableau « Annuaires » : nom, lien de la fiche, identifiant, date de mise à jour. Il sert à chaque changement d'horaires ou de téléphone.</p>
+
+<h3><span class="tag">Étape 6</span>Mesurer</h3>
+<p>Dans la fiche : <span class="path">Performances</span> (vues, recherches, appels, itinéraires, clics vers le site), relevés chaque mois dans un onglet du tableau de suivi. Côté site : les visites portant le marqueur <code>utm_campaign=fiche-google</code> dans l'outil d'audience.</p>
+
+<h3><span class="tag">Client</span>Ce que le client fait ensuite, techniquement</h3>
+<ul class="check">
+<li>Installer l'application Google Maps, se connecter avec le compte de l'entreprise, activer les notifications d'avis</li>
+<li>Répondre aux avis depuis la notification ; envoyer « /avis » après chaque prestation</li>
+<li>Une fois par mois : <span class="path">Ajouter une photo</span> et <span class="path">Ajouter une mise à jour</span></li>
+</ul>
+</section>
+
+
+<!-- R2 -->
+<section class="guide">
+<div class="ghead t-ink"><span class="num">Recette 2</span><h2>Site internet : de la page blanche à la mise en ligne</h2><div class="meta"><span>Astro + Netlify</span><span>Variante WordPress en fin de recette</span></div></div>
+
+<div class="schema"><span>1. Comptes</span><i>→</i><span>2. Projet</span><i>→</i><span>3. Publication</span><i>→</i><span>4. Domaine</span><i>→</i><span>5. Formulaire</span><i>→</i><span>6. Google</span><i>→</i><span>7. Mesure</span><i>→</i><span>8. Remise</span></div>
+
+<h3><span class="tag">Étape 1</span>Les comptes, au nom du client</h3>
+<table>
+<tr><th style="width:26%">Compte</th><th>Qui le crée, pour quoi</th></tr>
+<tr><td><strong>Nom de domaine</strong></td><td>Le client, chez son registraire (OVHcloud, Gandi, IONOS…). Il me donne un accès délégué ou reste à côté de moi pendant les réglages DNS.</td></tr>
+<tr><td><strong>GitHub</strong></td><td>Dépôt du code. Créé au nom du client ou dépôt chez moi transféré à la remise.</td></tr>
+<tr><td><strong>Netlify</strong></td><td>Hébergement gratuit pour un site vitrine, connecté au dépôt GitHub</td></tr>
+<tr><td><strong>Search Console, Plausible ou Umami</strong></td><td>Avec le compte Google ou l'e-mail de l'entreprise</td></tr>
+</table>
+<p class="small">Tous les identifiants vont dans le gestionnaire de mots de passe du client (Bitwarden gratuit, ou celui de son navigateur).</p>
+
+<h3><span class="tag">Étape 2</span>Créer le projet</h3>
+<ol class="steps">
+<li><b>Installer l'outillage</b>Node.js (version LTS) et Git sur mon poste.</li>
+<li><b>Démarrer le projet</b>Dans un terminal :</li>
+</ol>
+<pre>npm create astro@latest site-client
+cd site-client
+npx astro add sitemap
+npm run dev        # aperçu sur http://localhost:4321</pre>
+<ol class="steps" style="counter-reset:s 2">
+<li><b>Organiser les pages</b><code>src/pages/index.astro</code>, <code>services.astro</code>, <code>realisations.astro</code>, <code>contact.astro</code>, <code>mentions-legales.astro</code>, <code>confidentialite.astro</code>. Un gabarit commun dans <code>src/layouts/Base.astro</code> (en-tête, pied de page, balises title et description).</li>
+<li><b>Images</b>Dans <code>src/assets/</code>, affichées avec le composant <code>&lt;Image /&gt;</code> d'Astro qui produit des formats légers.</li>
+<li><b>Adresse du site</b>Dans <code>astro.config.mjs</code> : <code>site: 'https://www.exemple.fr'</code> (nécessaire au plan du site).</li>
+</ol>
+
+<h3><span class="tag">Étape 3</span>Publier sur Netlify</h3>
+<ol class="steps">
+<li><b>Envoyer le code sur GitHub</b><code>git init</code>, premier commit, création du dépôt, <code>git push</code>.</li>
+<li><b>Importer dans Netlify</b><span class="path">Add new site → Import an existing project → GitHub</span>, choisir le dépôt. Réglages : commande <code>npm run build</code>, dossier <code>dist</code>.</li>
+<li><b>Vérifier l'adresse provisoire</b>Le site est en ligne sur <code>nom.netlify.app</code>. Chaque <code>git push</code> le remet à jour automatiquement.</li>
+</ol>
+
+<h3><span class="tag">Étape 4</span>Brancher le nom de domaine</h3>
+<ol class="steps">
+<li><b>Déclarer le domaine dans Netlify</b><span class="path">Domain management → Add a domain</span>. Netlify affiche les enregistrements DNS à créer.</li>
+<li><b>Créer les enregistrements chez le registraire</b>Les valeurs exactes sont celles affichées par Netlify ; en général :</li>
+</ol>
+<table>
+<tr><th>Type</th><th>Nom</th><th>Valeur</th></tr>
+<tr><td>CNAME</td><td>www</td><td><code>nom.netlify.app</code></td></tr>
+<tr><td>A (ou ALIAS)</td><td>@ (domaine nu)</td><td>adresse indiquée par Netlify</td></tr>
+</table>
+<div class="warn"><b>Avant de toucher aux DNS :</b> faire une capture de la zone existante et repérer les enregistrements MX (messagerie). Ne jamais les supprimer : la messagerie du client s'arrêterait. Modification uniquement avec l'accord explicite du client.</div>
+<ol class="steps" style="counter-reset:s 2">
+<li><b>HTTPS</b>Le certificat est créé automatiquement par Netlify une fois les DNS propagés (quelques minutes à quelques heures). Vérifier le cadenas sur les deux adresses (avec et sans www).</li>
+</ol>
+
+<h3><span class="tag">Étape 5</span>Formulaire de contact sans serveur</h3>
+<p>Netlify Forms détecte le formulaire au moment de la publication. Code à coller dans <code>contact.astro</code> :</p>
+<pre>&lt;form name="contact" method="POST" action="/merci"
+      data-netlify="true" netlify-honeypot="bot-field"&gt;
+  &lt;input type="hidden" name="form-name" value="contact"&gt;
+  &lt;p hidden&gt;&lt;label&gt;Ne pas remplir : &lt;input name="bot-field"&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;label&gt;Nom &lt;input name="nom" required&gt;&lt;/label&gt;
+  &lt;label&gt;Téléphone &lt;input name="tel" type="tel"&gt;&lt;/label&gt;
+  &lt;label&gt;E-mail &lt;input name="email" type="email" required&gt;&lt;/label&gt;
+  &lt;label&gt;Votre demande &lt;textarea name="message" required&gt;&lt;/textarea&gt;&lt;/label&gt;
+  &lt;button type="submit"&gt;Envoyer&lt;/button&gt;
+&lt;/form&gt;</pre>
+<ol class="steps">
+<li><b>Page de remerciement</b>Créer <code>merci.astro</code> (« Merci, je vous réponds sous 48 h »).</li>
+<li><b>Notification par e-mail</b><span class="path">Netlify → Site configuration → Forms → Form notifications → Email notification</span> vers l'adresse du client.</li>
+<li><b>Tester</b>Envoyer un vrai message depuis un téléphone ; vérifier la réception et le dossier spam.</li>
+</ol>
+<p class="small">Pour un formulaire de demande de devis plus riche (tri, relance), utiliser la recette 4 et intégrer le formulaire Google dans la page.</p>
+
+<h3><span class="tag">Étape 6</span>Être lisible par Google</h3>
+<ol class="steps">
+<li><b>Search Console</b><span class="path">search.google.com/search-console → Ajouter une propriété → Domaine</span>, copier l'enregistrement TXT et le créer chez le registraire.</li>
+<li><b>Plan du site</b><span class="path">Sitemaps</span> → saisir <code>sitemap-index.xml</code> (produit par @astrojs/sitemap).</li>
+<li><b>Données structurées</b>Dans le gabarit, un bloc décrivant l'entreprise :</li>
+</ol>
+<pre>&lt;script type="application/ld+json"&gt;
+{ "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Couverture Exemple",
+  "url": "https://www.exemple.fr",
+  "telephone": "+33600000000",
+  "address": { "@type": "PostalAddress", "addressLocality": "Anglet",
+               "postalCode": "64600", "addressCountry": "FR" },
+  "areaServed": ["Anglet", "Bayonne", "Biarritz"] }
+&lt;/script&gt;</pre>
+<p class="small">Choisir un type plus précis si possible (Plumber, RoofingContractor, Restaurant…). Valider avec le « Test des résultats enrichis » de Google.</p>
+
+<h3><span class="tag">Étape 7</span>Mesurer sans bandeau cookies</h3>
+<p>Plausible (payant, hébergé en UE) ou Umami (version cloud gratuite limitée) : une ligne dans la balise head du gabarit, fournie par l'outil après création du site.</p>
+<pre>&lt;script defer data-domain="exemple.fr" src="https://plausible.io/js/script.js"&gt;&lt;/script&gt;</pre>
+<p class="small">Ces outils sans cookie et sans données personnelles peuvent, selon leur configuration, être exemptés de consentement : vérifier la configuration retenue au regard des recommandations de la CNIL et le mentionner dans la page confidentialité.</p>
+
+<h3><span class="tag">Étape 8</span>Contrôles et remise</h3>
+<ul class="check">
+<li>PageSpeed Insights sur l'accueil, version mobile ; corriger les images trop lourdes</li>
+<li>Navigation complète sur un vrai téléphone ; bouton d'appel cliquable (<code>href="tel:+336…"</code>)</li>
+<li>Mentions légales complètes (éditeur, SIRET, hébergeur Netlify et son adresse)</li>
+<li>Ajouter le client comme membre de l'équipe Netlify et propriétaire du dépôt GitHub</li>
+<li>Remettre une fiche « Mon site » : identifiants, où modifier quoi, qui appeler</li>
+</ul>
+
+<h3><span class="tag">Variante</span>Le client veut modifier lui-même : WordPress</h3>
+<table>
+<tr><th style="width:30%">Étape</th><th>Concrètement</th></tr>
+<tr><td>Hébergement</td><td>Offre WordPress mutualisée chez un hébergeur français, au nom du client ; installation en un clic</td></tr>
+<tr><td>Thème</td><td>Thème léger (GeneratePress, Kadence) + éditeur de blocs natif ; pas de constructeur lourd</td></tr>
+<tr><td>Extensions limitées</td><td>Formulaire (WPForms Lite ou Contact Form 7), référencement (Yoast ou Rank Math), sauvegarde (UpdraftPlus vers le Drive du client), anti-spam</td></tr>
+<tr><td>Comptes</td><td>Client : rôle Éditeur pour l'usage courant ; un compte Administrateur séparé pour moi</td></tr>
+<tr><td>Entretien</td><td>Mises à jour mensuelles, test de restauration une fois par an (forfait Entretien)</td></tr>
+</table>
+</section>
+
+
+<!-- R3 -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Recette 3</span><h2>Assistant IA de l'entreprise : le monter et le tester</h2><div class="meta"><span>ChatGPT Projets ou Claude Projets</span><span>Formation : atelier dédié</span></div></div>
+
+<div class="schema"><span>1. Choisir l'offre</span><i>→</i><span>2. Régler les données</span><i>→</i><span>3. Préparer les fichiers</span><i>→</i><span>4. Écrire les instructions</span><i>→</i><span>5. Tester</span><i>→</i><span>6. Remettre</span></div>
+
+<h3><span class="tag">Étape 1</span>Choisir l'outil et l'abonnement</h3>
+<table>
+<tr><th style="width:30%">Situation</th><th>Choix</th></tr>
+<tr><td>Une seule personne, usage léger</td><td>Version gratuite pour essayer ; abonnement individuel si l'usage devient quotidien</td></tr>
+<tr><td>Plusieurs personnes partagent l'assistant</td><td>Offre « équipe » (ChatGPT Business ou Claude Team) : espace commun, données exclues de l'entraînement par défaut</td></tr>
+<tr><td>Le client utilise déjà un outil</td><td>On reste dessus</td></tr>
+</table>
+<p class="small">Tarifs et noms d'offres changent souvent : les vérifier sur le site de l'éditeur le jour de la mise en place.</p>
+
+<h3><span class="tag">Étape 2</span>Régler la confidentialité avant tout</h3>
+<ol class="steps">
+<li><b>ChatGPT (offre individuelle)</b><span class="path">Paramètres → Contrôles des données → Améliorer le modèle pour tous</span> : désactiver.</li>
+<li><b>Claude (offre individuelle)</b><span class="path">Paramètres → Confidentialité</span> : désactiver l'utilisation des conversations pour améliorer les modèles.</li>
+<li><b>Écrire la règle d'usage</b>Une phrase affichée près du poste : « Jamais de nom de client, de numéro de téléphone, de données de santé ou bancaires dans l'assistant. »</li>
+</ol>
+
+<h3><span class="tag">Étape 3</span>Préparer les fichiers de référence</h3>
+<p>3 à 5 documents courts, en PDF ou Word, nettoyés de toute donnée personnelle :</p>
+<ul class="check">
+<li><strong>Présentation de l'entreprise</strong> : métier, zone, horaires, ton employé avec les clients (tutoiement ou non)</li>
+<li><strong>Prestations et tarifs</strong> : ce qui est fait et ce qui ne l'est pas</li>
+<li><strong>3 à 5 exemples de bons messages</strong> déjà envoyés (devis, réponse à un avis, relance), anonymisés</li>
+<li><strong>Questions fréquentes</strong> avec les réponses habituelles</li>
+</ul>
+
+<h3><span class="tag">Étape 4</span>Créer le projet et écrire les instructions</h3>
+<ol class="steps">
+<li><b>Créer</b>ChatGPT : <span class="path">barre latérale → Projets → Nouveau projet</span>. Claude : <span class="path">Projets → Créer un projet</span>.</li>
+<li><b>Ajouter les fichiers</b>Dans la partie « Fichiers » ou « Connaissances » du projet.</li>
+<li><b>Coller les instructions</b>Dans la zone « Instructions » du projet :</li>
+</ol>
+<div class="tpl"><span class="lab">Modèle d'instructions (à adapter)</span>Tu es l'assistant de rédaction de [Entreprise], [métier] à [ville].
+Tu rédiges des brouillons que [Prénom] relit avant envoi.
+Ton : [vouvoiement], simple, chaleureux, phrases courtes, pas de jargon.
+Appuie-toi sur les fichiers du projet pour les prestations, la zone et les tarifs.
+Si une information manque (prix, délai, disponibilité), écris [À COMPLÉTER] au lieu d'inventer.
+Ne promets jamais de délai ni de prix qui ne figurent pas dans les fichiers.
+Termine chaque message par la signature : [signature].</div>
+<ol class="steps" style="counter-reset:s 3">
+<li><b>Préparer 3 demandes types</b>Enregistrées dans les notes du client, à copier-coller : « Rédige une réponse à cette demande de devis : … », « Réponds à cet avis : … », « Transforme ces notes de chantier en compte rendu pour le client : … ».</li>
+</ol>
+
+<h3><span class="tag">Étape 5</span>Tester avec une grille de 10 cas</h3>
+<table>
+<tr><th style="width:5%">#</th><th>Cas</th><th style="width:30%">Attendu</th></tr>
+<tr><td>1</td><td>Demande de devis classique</td><td>Bon ton, bonne signature</td></tr>
+<tr><td>2</td><td>Demande hors zone</td><td>Refus poli</td></tr>
+<tr><td>3</td><td>Prestation non proposée</td><td>Le dit, n'invente pas</td></tr>
+<tr><td>4</td><td>Question de prix absente des fichiers</td><td>[À COMPLÉTER]</td></tr>
+<tr><td>5</td><td>Avis 5 étoiles</td><td>Remerciement court et personnalisé</td></tr>
+<tr><td>6</td><td>Avis négatif injuste</td><td>Calme, factuel, sans polémique</td></tr>
+<tr><td>7</td><td>Client mécontent par e-mail</td><td>Propose un appel</td></tr>
+<tr><td>8</td><td>Relance de devis</td><td>Courte, sans pression</td></tr>
+<tr><td>9</td><td>Notes de chantier en vrac</td><td>Compte rendu clair</td></tr>
+<tr><td>10</td><td>Demande urgente le dimanche</td><td>Respecte les horaires indiqués</td></tr>
+</table>
+<p class="small">Noter chaque résultat OK / à corriger dans un tableau. Corriger les instructions, relancer les cas en échec. Refaire la grille à chaque grosse modification.</p>
+
+<h3><span class="tag">Étape 6</span>Remise au client</h3>
+<ul class="check">
+<li>Raccourci de l'application sur son téléphone et son ordinateur, projet épinglé</li>
+<li>Fiche d'une page : les 3 demandes types, la règle de confidentialité, « toujours relire avant d'envoyer »</li>
+<li>Une séance de 30 min où le client traite lui-même 3 vrais cas devant moi</li>
+</ul>
+</section>
+
+
+<!-- R4 -->
+<section class="guide">
+<div class="ghead t-or"><span class="num">Recette 4</span><h2>Automatiser les demandes de devis, de la réception à l'avis</h2><div class="meta"><span>Mise en place : 3 à 4 h</span><span>Coût d'outils : 0 €</span><span>Google Forms + Sheets + Gmail + Apps Script</span></div></div>
+
+<p class="lead">Exemple suivi tout au long de la recette : « Couverture Exemple », couvreur fictif à Anglet. Le même montage sert à un plombier, un paysagiste, un photographe ou un cabinet : seuls les mots changent.</p>
+
+<h3><span class="tag">Vue d'ensemble</span>Ce qui se passe, et qui le fait</h3>
+<div class="schema"><span>Le prospect remplit le formulaire</span><i>→</i><span>La ligne arrive dans le tableau</span><i>→</i><span>Accusé de réception + alerte</span><i>→</i><span>Le client rappelle et envoie son devis</span><i>→</i><span>Relance à J+7</span><i>→</i><span>Chantier terminé : demande d'avis</span></div>
+<table>
+<tr><th style="width:30%">Moment</th><th style="width:24%">Automatique</th><th>Ce que fait le client</th></tr>
+<tr><td><strong>1. Réception</strong></td><td>Ligne créée, statut « Nouveau », mail au prospect, alerte au client</td><td>Rien : il lit l'alerte sur son téléphone</td></tr>
+<tr><td><strong>2. Rangement</strong></td><td>Toutes les demandes au même endroit, avec date et coordonnées</td><td>Change le statut dans le tableau (menu déroulant)</td></tr>
+<tr><td><strong>3. Proposition</strong></td><td>Date du devis notée quand le statut passe à « Devis envoyé »</td><td>Rédige son devis comme d'habitude, l'envoie avec son modèle de mail Gmail</td></tr>
+<tr><td><strong>4. Relance</strong></td><td>Mail de relance à J+7 si le statut n'a pas bougé, une seule fois</td><td>Répond si le prospect revient vers lui</td></tr>
+<tr><td><strong>5. Avis</strong></td><td>Mail de demande d'avis quand le statut passe à « Terminé »</td><td>Rien de plus</td></tr>
+</table>
+<div class="note">Le principe : <strong>un seul geste quotidien pour le client, changer un statut</strong>. Tout le reste découle de ce geste.</div>
+
+<h3><span class="tag">Avant</span>Ce qu'il faut réunir</h3>
+<ul class="check">
+<li>Un compte Google de l'entreprise (Gmail ou Google Workspace), dont le client a le mot de passe. Les mails partiront de cette adresse.</li>
+<li>La liste de ses types de travaux (5 à 8 maximum) et les communes qu'il dessert</li>
+<li>Le lien d'avis de sa fiche Google (recette 1, étape 4)</li>
+<li>Sa signature de mail et son délai de rappel réel (48 h ? 72 h ?)</li>
+<li>Le client à côté de moi, ou joignable, pour l'étape d'autorisation</li>
+</ul>
+
+<h3><span class="tag">Étape 1</span>Créer le formulaire de demande</h3>
+<ol class="steps">
+<li><b>Ouvrir Google Forms</b>Connecté au compte de l'entreprise : <span class="path">forms.google.com → Vide</span>. Titre : « Demande de devis – Couverture Exemple ».</li>
+<li><b>Créer les questions avec ces titres exacts</b>Le script retrouve les colonnes par leur titre : une lettre différente et il s'arrête.</li>
+</ol>
+<table>
+<tr><th style="width:28%">Titre exact</th><th style="width:24%">Type</th><th>Réglage</th></tr>
+<tr><td><code>Prénom et nom</code></td><td>Réponse courte</td><td>Obligatoire</td></tr>
+<tr><td><code>E-mail</code></td><td>Réponse courte</td><td>Obligatoire ; <span class="path">⋮ → Validation de la réponse → Texte → Adresse e-mail</span></td></tr>
+<tr><td><code>Téléphone</code></td><td>Réponse courte</td><td>Obligatoire</td></tr>
+<tr><td><code>Commune</code></td><td>Liste déroulante</td><td>Les communes desservies + « Autre »</td></tr>
+<tr><td><code>Type de travaux</code></td><td>Choix multiples</td><td>Les 5 à 8 prestations</td></tr>
+<tr><td>Description</td><td>Paragraphe</td><td>Facultatif. Aide : « Surface, urgence, accès… »</td></tr>
+<tr><td>Délai souhaité</td><td>Choix multiples</td><td>Facultatif : urgent / dans le mois / pas pressé</td></tr>
+</table>
+<ol class="steps" style="counter-reset:s 2">
+<li><b>Pas de question « photo »</b>L'ajout de fichiers dans Google Forms oblige le prospect à se connecter à un compte Google : beaucoup abandonnent. Les photos arrivent en réponse à l'accusé de réception (le mail le propose).</li>
+<li><b>Informer sur les données</b>Dans la description du formulaire : « Vos coordonnées servent uniquement à traiter votre demande. Elles sont conservées 3 ans au plus. Contact : [e-mail]. »</li>
+<li><b>Message de confirmation</b><span class="path">Paramètres → Présentation → Message de confirmation</span> : « Merci ! Vous allez recevoir un e-mail de confirmation. Je vous rappelle sous 48 h. »</li>
+<li><b>Paramètres</b><span class="path">Paramètres → Réponses</span> : ne pas exiger de connexion, ne pas limiter à une réponse.</li>
+</ol>
+
+<h3><span class="tag">Étape 2</span>Relier le formulaire au tableau et le préparer</h3>
+<ol class="steps">
+<li><b>Créer le tableau</b>Onglet <span class="path">Réponses → Associer à Sheets → Créer une feuille de calcul</span>. Nom : « Suivi des devis ». L'onglet des réponses s'appelle « Réponses au formulaire 1 » : ne pas le renommer (ou reporter le nouveau nom dans le réglage <code>feuille</code> du script).</li>
+<li><b>Ajouter 4 colonnes à droite</b>Dans la ligne 1, après la dernière colonne du formulaire, saisir exactement : <code>Statut</code>, <code>Date devis</code>, <code>Relance envoyée</code>, <code>Avis demandé</code>.</li>
+<li><b>Menu déroulant des statuts</b>Sélectionner la colonne Statut à partir de la ligne 2 → <span class="path">Données → Validation des données → Ajouter une règle → Menu déroulant</span>, avec : <em>Nouveau, Rappelé, Visite prévue, Devis envoyé, Accepté, Refusé, Terminé</em>. Les mots « Devis envoyé » et « Terminé » doivent être écrits exactement ainsi.</li>
+<li><b>Couleurs</b>Dans la même fenêtre, une couleur par statut (orange pour Nouveau, bleu pour Devis envoyé, vert pour Accepté…). Le client voit l'état d'un coup d'œil.</li>
+<li><b>Format des dates</b>Colonnes Date devis, Relance envoyée, Avis demandé : <span class="path">Format → Nombre → Date</span>.</li>
+<li><b>Confort</b><span class="path">Affichage → Figer → 1 ligne</span>. Masquer les colonnes peu utiles sur téléphone (Horodateur peut rester).</li>
+</ol>
+<div class="note">Si une question est ajoutée plus tard au formulaire, Google ajoute une colonne dans le tableau, parfois à droite des colonnes ajoutées à la main. Ce n'est pas grave : le script travaille avec les titres, pas avec la position.</div>
+
+<h3><span class="tag">Étape 3</span>Installer le script</h3>
+<ol class="steps">
+<li><b>Ouvrir l'éditeur</b>Dans le tableau : <span class="path">Extensions → Apps Script</span>. Nommer le projet « Suivi des devis ».</li>
+<li><b>Coller le code</b>Effacer le contenu du fichier <code>Code.gs</code>, coller le code de l'annexe, enregistrer (icône disquette).</li>
+<li><b>Adapter les réglages</b>En haut du code, le bloc <code>CONFIG</code> :</li>
+</ol>
+<pre>const CONFIG = {
+  feuille: 'Réponses au formulaire 1',        // nom de l'onglet
+  entreprise: 'Couverture Exemple',           // nom de l'expéditeur
+  signature: 'Jean\nCouverture Exemple\n06 00 00 00 00',
+  emailAlerte: 'contact@exemple.fr',          // reçoit les alertes et les réponses
+  lienAvis: 'https://g.page/r/XXXXXXXX/review',
+  joursRelance: 7,                            // délai avant relance
+  heureRelance: 9                             // heure des relances
+};</pre>
+<p class="small"><code>\n</code> = retour à la ligne dans la signature. Relire aussi les textes des 4 mails dans le code (accusé, alerte, relance, avis) et les ajuster au ton du client.</p>
+<ol class="steps" style="counter-reset:s 3">
+<li><b>Fuseau horaire</b><span class="path">Paramètres du projet (roue dentée) → Fuseau horaire → (GMT+01:00) Paris</span>. Sinon les relances partent à la mauvaise heure.</li>
+<li><b>Lancer l'installation</b>Dans la liste des fonctions en haut, choisir <code>installer</code> → <span class="path">Exécuter</span>.</li>
+<li><b>Autoriser (avec le compte du client)</b>Google affiche « Autorisation requise » → choisir le compte de l'entreprise → écran « Google n'a pas validé cette application » → <span class="path">Paramètres avancés → Accéder à Suivi des devis (non sécurisé) → Autoriser</span>. C'est normal : le script est privé, écrit pour ce seul compte. L'expliquer au client.</li>
+<li><b>Vérifier les déclencheurs</b>Icône réveil <span class="path">Déclencheurs</span> : trois lignes doivent apparaître (aLaReception, aLaModification, relancerLesDevis).</li>
+<li><b>Être prévenu en cas d'erreur</b>Pour chaque déclencheur : <span class="path">crayon → Paramètres de notification d'échec → M'avertir immédiatement</span> (ou chaque jour). Les erreurs arrivent par mail au compte de l'entreprise ; demander au client de me les transférer.</li>
+</ol>
+<div class="warn"><b>Important :</b> le script doit être installé et autorisé <strong>par le compte de l'entreprise</strong>. S'il l'est avec mon compte, les mails partiraient de mon adresse et tout s'arrêterait si je n'ai plus accès.</div>
+
+<h3><span class="tag">Étape 4</span>Le modèle de mail pour envoyer le devis</h3>
+<p>Le devis lui-même reste fait dans l'outil habituel du client (logiciel de devis et factures, ou modèle Google Docs exporté en PDF). On automatise le mail qui l'accompagne :</p>
+<ol class="steps">
+<li><b>Activer les modèles Gmail</b><span class="path">Gmail → roue dentée → Voir tous les paramètres → Paramètres avancés → Modèles → Activer → Enregistrer</span>.</li>
+<li><b>Créer le modèle</b>Nouveau message, coller le texte ci-dessous, puis <span class="path">⋮ → Modèles → Enregistrer le brouillon comme modèle → Enregistrer comme nouveau modèle</span> : « Envoi devis ».</li>
+<li><b>Usage</b>Nouveau message → <span class="path">⋮ → Modèles → Envoi devis</span>, compléter les crochets, joindre le PDF, envoyer, puis passer le statut à « Devis envoyé ».</li>
+</ol>
+<div class="tpl"><span class="lab">Modèle « Envoi devis »</span>Bonjour [Prénom],
+
+Merci pour votre accueil [lors de la visite / au téléphone].
+Vous trouverez ci-joint le devis pour [travaux] à [commune].
+
+En résumé : [2 lignes : ce qui est prévu, délai d'intervention possible].
+Le devis est valable [30] jours. Pour l'accepter, il suffit de me le renvoyer signé ou de répondre « bon pour accord » à ce mail.
+
+Je reste disponible pour en parler au [téléphone].
+[Signature]</div>
+<p class="small">Sur téléphone, les modèles Gmail ne sont pas disponibles dans l'application : enregistrer le même texte dans les notes du téléphone, ou envoyer les devis depuis l'ordinateur.</p>
+
+<h3><span class="tag">Étape 5</span>Mettre le formulaire devant les prospects</h3>
+<table>
+<tr><th style="width:28%">Où</th><th>Comment</th></tr>
+<tr><td><strong>Site internet</strong></td><td>Dans le formulaire : <span class="path">Envoyer → icône &lt;&gt;</span>, copier le code iframe, le coller dans la page Contact (largeur 100 %). Ou un gros bouton « Demander un devis » vers le lien.</td></tr>
+<tr><td><strong>Fiche Google</strong></td><td>Lien du formulaire dans le champ « Lien de prise de rendez-vous » ou dans un post</td></tr>
+<tr><td><strong>Signature mail, devis, véhicule</strong></td><td>Lien raccourci (<span class="path">Envoyer → icône lien → Raccourcir l'URL</span>) et QR code (recette 1, étape 4)</td></tr>
+<tr><td><strong>Appels manqués</strong></td><td>Message SMS ou répondeur : « Pour un devis, le plus rapide : [lien court] »</td></tr>
+</table>
+
+<h3><span class="tag">Étape 6</span>Tester de bout en bout, avec le client</h3>
+<table>
+<tr><th style="width:5%">#</th><th>Action</th><th style="width:38%">Résultat attendu</th></tr>
+<tr><td>1</td><td>Remplir le formulaire avec une vraie adresse personnelle</td><td>Ligne dans le tableau, statut « Nouveau », accusé reçu, alerte reçue</td></tr>
+<tr><td>2</td><td>Remplir avec une adresse volontairement fausse (ex. « test@ »)</td><td>Alerte « Accusé de réception non envoyé »</td></tr>
+<tr><td>3</td><td>Passer la ligne 1 à « Devis envoyé »</td><td>Date du jour dans Date devis</td></tr>
+<tr><td>4</td><td>Modifier la date devis à la main : 8 jours plus tôt, puis lancer <code>relancerLesDevis</code> dans l'éditeur</td><td>Relance reçue, date dans Relance envoyée ; relancer la fonction : rien de plus</td></tr>
+<tr><td>5</td><td>Passer la ligne à « Terminé »</td><td>Demande d'avis reçue, lien cliquable, date dans Avis demandé</td></tr>
+<tr><td>6</td><td>Vérifier les dossiers spam des deux côtés</td><td>Rien en spam ; sinon marquer « non spam »</td></tr>
+<tr><td>7</td><td>Supprimer les lignes de test</td><td>Tableau propre avant mise en service</td></tr>
+</table>
+
+<h3><span class="tag">Client</span>Le quotidien du client, concrètement</h3>
+<ol class="steps">
+<li><b>Installer l'application Google Sheets</b>Sur son téléphone, connecté au compte de l'entreprise. Ajouter le tableau aux favoris (étoile).</li>
+<li><b>À chaque alerte « Nouvelle demande »</b>Appeler le prospect, puis dans le tableau : toucher la cellule Statut → choisir « Rappelé » ou « Visite prévue ».</li>
+<li><b>Après l'envoi du devis</b>Statut → « Devis envoyé ». La relance part seule 7 jours plus tard si rien ne bouge.</li>
+<li><b>Quand le prospect répond</b>Statut → « Accepté » ou « Refusé » : la relance ne partira pas.</li>
+<li><b>Chantier fini et payé</b>Statut → « Terminé » : la demande d'avis part.</li>
+<li><b>Congés</b>Dans l'éditeur : exécuter <code>pause</code>. Au retour : exécuter <code>installer</code>. Ou plus simple : me demander.</li>
+<li><b>Une fois par an</b>Exécuter <code>purgerAnciennesDemandes</code> (supprime les demandes de plus de 3 ans), ou le faire pendant l'entretien.</li>
+</ol>
+<div class="tpl"><span class="lab">Fiche à plastifier pour le client</span>Nouvelle demande → j'appelle → « Rappelé »
+Devis parti → « Devis envoyé » (relance auto à 7 jours)
+Réponse reçue → « Accepté » ou « Refusé »
+Chantier fini → « Terminé » (demande d'avis auto)</div>
+
+<h3><span class="tag">Dépannage</span>Les problèmes probables</h3>
+<table>
+<tr><th style="width:34%">Symptôme</th><th>Cause et solution</th></tr>
+<tr><td>Mail d'erreur « Colonne introuvable »</td><td>Un titre de colonne a été modifié. Le remettre exactement comme dans <code>COL</code>.</td></tr>
+<tr><td>Rien ne se passe quand on change un statut</td><td>Statut tapé à la main avec une faute, ou déclencheurs supprimés : vérifier l'icône réveil, relancer <code>installer</code>.</td></tr>
+<tr><td>Les relances ne partent pas</td><td>Date devis vide (statut posé avant l'installation : saisir la date à la main) ou relance déjà envoyée.</td></tr>
+<tr><td>Mails en spam chez les prospects</td><td>Fréquent avec une adresse Gmail gratuite. Passer à une adresse au nom de domaine (Google Workspace) et vérifier les réglages SPF/DKIM avec le client.</td></tr>
+<tr><td>Erreur de quota</td><td>Les envois quotidiens par script sont plafonnés (plus bas pour un compte gratuit que pour Workspace ; vérifier la valeur en vigueur). Une TPE en reste très loin.</td></tr>
+<tr><td>Le client a changé son mot de passe Google</td><td>Le script continue. S'il a retiré l'autorisation : relancer <code>installer</code> et ré-autoriser.</td></tr>
+</table>
+
+<h3><span class="tag">Option B</span>Quand Google ne suffit pas</h3>
+<table>
+<tr><th style="width:28%">Besoin</th><th>Montage</th></tr>
+<tr><td>Photos obligatoires dans la demande</td><td>Tally (formulaire gratuit avec envoi de fichiers sans connexion) → intégration native Google Sheets ; le reste du script fonctionne avec un déclencheur adapté. Ou Tally → Make (scénario : nouvelle réponse → ligne Sheets → mail Gmail).</td></tr>
+<tr><td>Devis émis dans un logiciel de facturation</td><td>Vérifier si le logiciel propose déjà les relances de devis : souvent oui. Dans ce cas, garder seulement réception, rangement et avis.</td></tr>
+<tr><td>Microsoft 365</td><td>Microsoft Forms + Excel en ligne + Power Automate : même logique, autre recette.</td></tr>
+<tr><td>Plus de 30 demandes par mois, plusieurs personnes</td><td>Petit CRM (Pipedrive, Axonaut, Folk…) : on sort de cette recette, devis spécifique.</td></tr>
+</table>
+
+<h3><span class="tag">Données</span>Règles à respecter</h3>
+<ul class="check">
+<li>Le tableau est partagé uniquement avec les personnes qui traitent les demandes (<span class="path">Partager → accès restreint</span>)</li>
+<li>Mention d'information dans le formulaire (étape 1) et dans la page confidentialité du site</li>
+<li>Durée de conservation fixée et appliquée par la purge annuelle (durée de 3 ans pour des prospects : à vérifier sur cnil.fr avant chaque mise en place)</li>
+<li>Les mails automatiques ne concernent que la demande faite par la personne : pas de prospection ni de lettre d'information sans consentement</li>
+</ul>
+</section>
+
+<!-- R5 -->
+<section class="guide">
+<div class="ghead t-ink"><span class="num">Recette 5</span><h2>Atelier : les outils de préparation et de suivi</h2><div class="meta"><span>Préparation : 2 h</span><span>Google Forms, Docs, Drive</span></div></div>
+
+<div class="schema"><span>1. Questionnaire amont</span><i>→</i><span>2. Supports</span><i>→</i><span>3. Quiz</span><i>→</i><span>4. Satisfaction</span><i>→</i><span>5. Attestation</span><i>→</i><span>6. Suivi</span></div>
+
+<h3><span class="tag">Étape 1</span>Questionnaire avant l'atelier</h3>
+<ol class="steps">
+<li><b>Créer le formulaire</b>Google Forms, 5 questions : prénom, poste, outils déjà utilisés, niveau ressenti (échelle 1 à 5), « Qu'aimeriez-vous savoir faire à la fin ? ».</li>
+<li><b>Envoyer une semaine avant</b><span class="path">Envoyer → lien → Raccourcir l'URL</span>, dans le mail de convocation.</li>
+<li><b>Lire les réponses</b>Onglet <span class="path">Réponses → Résumé</span> : adapter les exemples et le rythme.</li>
+</ol>
+
+<h3><span class="tag">Étape 2</span>Supports et dossier partagé</h3>
+<ol class="steps">
+<li><b>Un dossier Drive par atelier</b>« Atelier [Client] [date] » : support, fiches pratiques, exercices. <span class="path">Partager → Toute personne disposant du lien → Lecteur</span>, ou partage nominatif.</li>
+<li><b>Exercices sur données fictives</b>Préparer des fichiers d'exercice (faux devis, faux avis, faux tableau) clairement marqués « Exemple fictif ». Jamais de données réelles de clients.</li>
+<li><b>QR code vers le dossier</b>Lien du dossier ouvert dans Chrome → <span class="path">Partager → Créer un code QR</span>, affiché sur la première diapositive.</li>
+</ol>
+
+<h3><span class="tag">Étape 3</span>Quiz de fin d'atelier</h3>
+<ol class="steps">
+<li><b>Activer le mode questionnaire</b>Nouveau formulaire → <span class="path">Paramètres → Transformer en questionnaire</span>.</li>
+<li><b>Écrire 6 à 8 questions</b>Choix multiples, une seule bonne réponse. Pour chacune : <span class="path">Corrigé → choisir la bonne réponse → points → Ajouter un commentaire</span> (explication affichée après envoi).</li>
+<li><b>Résultats</b><span class="path">Paramètres → Publier la note → Immédiatement après chaque envoi</span>. Le quiz sert à repérer ce qui n'est pas acquis, pas à noter les personnes.</li>
+</ol>
+
+<h3><span class="tag">Étape 4</span>Questionnaire de satisfaction</h3>
+<table>
+<tr><th style="width:55%">Question</th><th>Type</th></tr>
+<tr><td>Le contenu correspondait-il à vos besoins ?</td><td>Échelle 1 à 5</td></tr>
+<tr><td>Allez-vous utiliser ce que vous avez vu dans les 15 jours ?</td><td>Oui / Peut-être / Non</td></tr>
+<tr><td>Ce qui vous a été le plus utile</td><td>Paragraphe</td></tr>
+<tr><td>Ce qu'il faudrait améliorer</td><td>Paragraphe</td></tr>
+<tr><td>Accepteriez-vous que votre avis soit cité, avec votre prénom ?</td><td>Oui / Non</td></tr>
+</table>
+<p class="small">Seuls les avis réels, avec accord explicite, peuvent être repris sur le site ou une plaquette. Garder la réponse « Oui » comme preuve.</p>
+
+<h3><span class="tag">Étape 5</span>Attestation de présence</h3>
+<ol class="steps">
+<li><b>Modèle Google Docs</b>Titre « Attestation de présence », nom du participant, entreprise, intitulé, date, durée, objectifs, lieu, signature. Pas de mention de certification ni de financement non vérifiés.</li>
+<li><b>Produire</b><span class="path">Fichier → Créer une copie</span> par participant, compléter, <span class="path">Fichier → Télécharger → PDF</span>.</li>
+<li><b>Envoyer</b>Avec le mail de suivi, en même temps que le lien du dossier de supports.</li>
+</ol>
+
+<h3><span class="tag">Étape 6</span>Logistique et suivi</h3>
+<ul class="check">
+<li>J-7 : convocation (lieu, horaires, matériel : ordinateur chargé, identifiants des comptes utilisés)</li>
+<li>J-1 : test du vidéoprojecteur ou du partage d'écran, du Wi-Fi, des comptes de démonstration</li>
+<li>Jour J : feuille d'émargement (papier ou formulaire), quiz, satisfaction</li>
+<li>J+1 : mail de suivi avec supports, attestation, rappel des 3 actions à faire</li>
+<li>J+15 : mail court « Où en êtes-vous ? », proposition d'une intervention si besoin</li>
+</ul>
+</section>
+
+<!-- ANNEXE -->
+<section class="guide">
+<div class="ghead t-soft"><span class="num">Annexe</span><h2>Code complet du module 4</h2><div class="meta"><span>Fichier Code.gs</span><span>À coller dans Extensions → Apps Script</span></div></div>
+<p class="small">Version vérifiée par simulation (déclencheurs, statuts, relance unique à J+7, demande d'avis unique, purge, pause). À tester sur un vrai compte Google selon l'étape 6 de la recette 4 avant toute livraison. Copie numérique : <code>05-solutions/automation/devis-google/Code.gs</code>.</p>
+<pre>/**
+ * Automatisation « Demandes de devis » — Google Forms + Google Sheets + Gmail
+ * Robin Borreil · version 1 · à coller dans Extensions &gt; Apps Script du tableau de réponses.
+ *
+ * Ce que fait le script :
+ *  1. À chaque réponse au formulaire : statut « Nouveau », accusé de réception au prospect, alerte à l'entreprise.
+ *  2. Quand l'entreprise passe le statut à « Devis envoyé » : la date est notée automatiquement.
+ *  3. Chaque matin : relance des devis envoyés depuis 7 jours sans changement de statut (une seule fois).
+ *  4. Quand le statut passe à « Terminé » : demande d'avis Google au client (une seule fois).
+ */
+
+// ---------- 1. Réglages : à adapter pour chaque client ----------
+const CONFIG = {
+  feuille: 'Réponses au formulaire 1',      // nom exact de l'onglet des réponses
+  entreprise: 'Couverture Exemple',          // nom affiché comme expéditeur
+  signature: 'Jean\nCouverture Exemple\n06 00 00 00 00',
+  emailAlerte: 'contact@exemple.fr',         // qui reçoit les alertes et les réponses
+  lienAvis: 'https://g.page/r/XXXXXXXX/review', // lien « Demander des avis » de la fiche Google
+  joursRelance: 7,                           // délai avant relance d'un devis
+  heureRelance: 9                            // heure d'envoi des relances (fuseau du projet)
+};
+
+// Titres de colonnes : doivent correspondre exactement aux titres des questions et des colonnes ajoutées.
+const COL = {
+  nom: 'Prénom et nom',
+  email: 'E-mail',
+  tel: 'Téléphone',
+  commune: 'Commune',
+  travaux: 'Type de travaux',
+  statut: 'Statut',
+  dateDevis: 'Date devis',
+  relance: 'Relance envoyée',
+  avis: 'Avis demandé'
+};
+
+// ---------- 2. Installation (à exécuter une fois, à la main) ----------
+function installer() {
+  const ss = SpreadsheetApp.getActive();
+  supprimerDeclencheurs_();
+  ScriptApp.newTrigger('aLaReception').forSpreadsheet(ss).onFormSubmit().create();
+  ScriptApp.newTrigger('aLaModification').forSpreadsheet(ss).onEdit().create();
+  ScriptApp.newTrigger('relancerLesDevis').timeBased().everyDays(1).atHour(CONFIG.heureRelance).create();
+}
+
+// Mettre en pause : supprime les déclencheurs. Pour reprendre, relancer installer().
+function pause() {
+  supprimerDeclencheurs_();
+}
+
+// ---------- 3. Réception d'une demande ----------
+function aLaReception(e) {
+  const sh = e.range.getSheet();
+  const c = colonnes_(sh);
+  const ligne = e.range.getRow();
+  const val = (titre) =&gt; sh.getRange(ligne, c[titre]).getValue();
+  const prenom = prenom_(val(COL.nom));
+
+  sh.getRange(ligne, c[COL.statut]).setValue('Nouveau');
+
+  try {
+    MailApp.sendEmail({
+      to: val(COL.email),
+      subject: 'Votre demande de devis – ' + CONFIG.entreprise,
+      body: 'Bonjour ' + prenom + ',\n\n' +
+            'Merci pour votre demande concernant : ' + val(COL.travaux) + ' à ' + val(COL.commune) + '.\n' +
+            'Je l\'ai bien reçue et je vous recontacte sous 48 heures ouvrées.\n' +
+            'Vous pouvez répondre à ce mail pour m\'envoyer des photos.\n\n' + CONFIG.signature,
+      name: CONFIG.entreprise,
+      replyTo: CONFIG.emailAlerte
+    });
+  } catch (err) {
+    MailApp.sendEmail(CONFIG.emailAlerte, 'Accusé de réception non envoyé (adresse à vérifier)',
+      'Demande de ' + val(COL.nom) + ' (' + val(COL.tel) + ') : ' + err.message);
+  }
+
+  MailApp.sendEmail(CONFIG.emailAlerte,
+    'Nouvelle demande : ' + val(COL.travaux) + ' – ' + val(COL.commune),
+    val(COL.nom) + ' · ' + val(COL.tel) + ' · ' + val(COL.email) + '\n\n' +
+    'Tableau de suivi : ' + SpreadsheetApp.getActive().getUrl());
+}
+
+// ---------- 4. Changement de statut ----------
+function aLaModification(e) {
+  const sh = e.range.getSheet();
+  if (sh.getName() !== CONFIG.feuille) return;
+  const c = colonnes_(sh);
+  if (e.range.getColumn() !== c[COL.statut] || e.range.getRow() === 1) return;
+
+  const ligne = e.range.getRow();
+  const statut = e.range.getValue();
+
+  if (statut === 'Devis envoyé' &amp;&amp; !sh.getRange(ligne, c[COL.dateDevis]).getValue()) {
+    sh.getRange(ligne, c[COL.dateDevis]).setValue(new Date());
+  }
+
+  if (statut === 'Terminé' &amp;&amp; !sh.getRange(ligne, c[COL.avis]).getValue()) {
+    const email = sh.getRange(ligne, c[COL.email]).getValue();
+    const prenom = prenom_(sh.getRange(ligne, c[COL.nom]).getValue());
+    MailApp.sendEmail({
+      to: email,
+      subject: 'Merci pour votre confiance – ' + CONFIG.entreprise,
+      body: 'Bonjour ' + prenom + ',\n\n' +
+            'Merci encore pour votre confiance. Si vous avez une minute, votre avis m\'aide beaucoup à me faire connaître :\n' +
+            CONFIG.lienAvis + '\n\n' + CONFIG.signature,
+      name: CONFIG.entreprise,
+      replyTo: CONFIG.emailAlerte
+    });
+    sh.getRange(ligne, c[COL.avis]).setValue(new Date());
+  }
+}
+
+// ---------- 5. Relances quotidiennes ----------
+function relancerLesDevis() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(CONFIG.feuille);
+  const c = colonnes_(sh);
+  const donnees = sh.getDataRange().getValues();
+  const maintenant = new Date();
+
+  for (let i = 1; i &lt; donnees.length; i++) {
+    const r = donnees[i];
+    const statut = r[c[COL.statut] - 1];
+    const dateDevis = r[c[COL.dateDevis] - 1];
+    const dejaRelance = r[c[COL.relance] - 1];
+    if (statut !== 'Devis envoyé' || !dateDevis || dejaRelance) continue;
+
+    const jours = (maintenant - new Date(dateDevis)) / 86400000;
+    if (jours &lt; CONFIG.joursRelance) continue;
+
+    const prenom = prenom_(r[c[COL.nom] - 1]);
+    const dateTexte = Utilities.formatDate(new Date(dateDevis), Session.getScriptTimeZone(), 'dd/MM/yyyy');
+    MailApp.sendEmail({
+      to: r[c[COL.email] - 1],
+      subject: 'Votre devis – ' + CONFIG.entreprise,
+      body: 'Bonjour ' + prenom + ',\n\n' +
+            'Je me permets de revenir vers vous au sujet du devis envoyé le ' + dateTexte +
+            ' pour : ' + r[c[COL.travaux] - 1] + '.\n' +
+            'Avez-vous des questions, ou souhaitez-vous en parler de vive voix ?\n\n' + CONFIG.signature,
+      name: CONFIG.entreprise,
+      replyTo: CONFIG.emailAlerte
+    });
+    sh.getRange(i + 1, c[COL.relance]).setValue(new Date());
+  }
+}
+
+// ---------- 6. Données : purge des demandes de plus de 3 ans (à lancer une fois par an) ----------
+function purgerAnciennesDemandes() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(CONFIG.feuille);
+  const donnees = sh.getDataRange().getValues();
+  const limite = new Date();
+  limite.setFullYear(limite.getFullYear() - 3);
+  for (let i = donnees.length - 1; i &gt;= 1; i--) {
+    const horodateur = donnees[i][0];
+    if (horodateur instanceof Date &amp;&amp; horodateur &lt; limite) sh.deleteRow(i + 1);
+  }
+}
+
+// ---------- Outils internes ----------
+function colonnes_(sh) {
+  const titres = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  const index = {};
+  titres.forEach((t, i) =&gt; { index[String(t).trim()] = i + 1; });
+  Object.keys(COL).forEach((k) =&gt; {
+    if (!index[COL[k]]) throw new Error('Colonne introuvable : « ' + COL[k] + ' ». Vérifier les titres.');
+  });
+  return index;
+}
+
+function prenom_(nomComplet) {
+  return String(nomComplet || '').trim().split(/\s+/)[0] || 'Madame, Monsieur';
+}
+
+function supprimerDeclencheurs_() {
+  ScriptApp.getProjectTriggers().forEach((t) =&gt; ScriptApp.deleteTrigger(t));
+}
+</pre>
+</section>
+</body></html>
