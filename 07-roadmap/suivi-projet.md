@@ -18,6 +18,7 @@ Mis à jour le 02/12/2026.
 | 24/11/2026 | Formation | Pas de NDA. Démarrage par un atelier pilote. Déclaration d'activité dans les 3 mois suivant la première convention. |
 | 25/11/2026 | Revue critique (à confirmer) | Accroche « Plus de clients, moins de temps perdu. » ; entrée par une visite gratuite de 45 min, bilan à 290 € facultatif ; 4 produits (Google 390 €, site dès 1 290 €, Gagner du temps 590 €, ateliers) ; abonnements 49 € et 149 € plus sur mesure (remplace 99/249/490) ; 2 secteurs prioritaires ; programme pilote IA. Voir `00-strategy/revue-critique.md`. |
 | 02/12/2026 | Interventions ponctuelles et zone | Grille unique : 50 € (jusqu'à 30 min, dossier connu), 150 € (jusqu'à 2 h), 300 € la demi-journée, 550 € la journée (TJM). Elle remplace le taux de 85 €/h. Zone affichée dans l'accroche. « Formation continue » au lieu de « reconversion ». |
+| 06/12/2026 | Références | Deux clients réels : Jeu Formation (site) et La Canaillerie (transfert d'hébergement et reprise du dossier web, pas de site). Les autres sites sont présentés comme « projets de démonstration ». La Quincaillerie n'est pas affichée. Programme pilote élargi au pack Google et aux sites. |
 
 ## Avancement
 

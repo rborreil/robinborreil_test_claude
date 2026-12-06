@@ -6,7 +6,7 @@ Version 1 du 25/11/2026. Le site ne fera pas venir de clients avant plusieurs mo
 
 | Canal | Pourquoi | Effort | Délai avant le premier client |
 | --- | --- | --- | --- |
-| 1. Clients existants (9 références) | Ils te connaissent déjà : passer à l'Entretien ou à l'Accompagnement, recommander, autoriser une étude de cas | Faible | Immédiat |
+| 1. Clients existants (Jeu Formation, La Canaillerie) et réseau personnel | Ils te connaissent déjà : entretien ou accompagnement, recommandation, témoignage. Le réseau personnel (famille, anciens collègues, ESSEC) apporte les premières introductions | Faible | Immédiat |
 | 2. Terrain : le « constat Google » | Montrer à un artisan ou un restaurateur trois choses concrètes à corriger sur sa fiche Google, préparées en 15 min. C'est tangible, gratuit, et ça ouvre la visite | Moyen | 2 à 6 semaines |
 | 3. Prescripteurs | Experts-comptables, coworkings, graphistes, photographes, imprimeurs : ils voient passer les besoins | Moyen | 1 à 3 mois |
 | 4. Réseaux d'entreprises locaux | Clubs d'entreprises, rencontres CCI et CMA, associations de commerçants | Moyen | 1 à 3 mois |
@@ -48,7 +48,7 @@ Les modèles (fiche constat, scripts) sont produits dans le kit de prospection, 
 
 | Période | Priorités |
 | --- | --- |
-| Semaines 1 à 2 | Appeler les 9 clients existants : point sur leur site, proposition d'Entretien, demande d'autorisation pour une étude de cas, demande de recommandation. Créer et compléter ta propre fiche Google. |
+| Semaines 1 à 2 | Appeler les 2 clients (Jeu Formation, La Canaillerie) : proposition d'Entretien, demande de témoignage et de recommandation. Lister 30 contacts du réseau personnel et leur annoncer l'activité. Créer et compléter ta propre fiche Google. |
 | Semaines 3 à 6 | Démarrer la routine. Recruter les 3 clients pilotes « Gagner du temps ». Rencontrer 3 experts-comptables. |
 | Semaines 7 à 10 | Proposer l'atelier pilote « L'IA au quotidien pour les artisans » à la CMA ou à la CCI, ou à un coworking (atelier gratuit possible pour le premier). Mettre le site en ligne. |
 | Semaines 11 à 13 | Premiers résultats des clients pilotes ; publier les premières études de cas ; ajuster les prix si les taux de signature sont trop hauts (prix trop bas) ou trop faibles. |

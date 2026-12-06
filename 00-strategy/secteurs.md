@@ -6,17 +6,19 @@ Version 1, du 24/11/2026, révisée le 25/11/2026. Cette analyse repose sur des 
 
 Révisée le 25/11/2026 après la revue critique : **deux secteurs prioritaires** au lieu de six. Un indépendant qui démarre gagne en répétant la même offre auprès du même type de client : le vocabulaire, les exemples et le bouche-à-oreille s'accumulent.
 
+**Mise à jour du 06/12/2026** : seuls deux clients sont réels, Jeu Formation (site) et La Canaillerie (transfert d'hébergement et reprise du dossier web). Les autres sites sont des projets de démonstration et doivent toujours être présentés comme tels.
+
 Les notes vont de 1 (faible) à 3 (fort). « Accès » mesure la facilité à rencontrer ces clients au Pays basque.
 
 | Secteur | Solvabilité | Récurrence | Accès | Preuve existante | Rôle |
 | --- | --- | --- | --- | --- | --- |
-| Artisans du bâtiment | 3 | 2 | 3 | Couverture Puel | **Prioritaire** : page dédiée, prospection active |
-| Restauration, hébergement, conciergeries | 2 à 3 | 2 à 3 | 3 | La Canaillerie (transfert d'hébergement, restitution du projet complet), La Quincaillerie | **Prioritaire** : page dédiée, prospection hors saison (novembre à mars) |
+| Artisans du bâtiment | 3 | 2 | 3 | Projet de démonstration (Couverture Puel) | **Prioritaire** : page dédiée, prospection active |
+| Restauration, hébergement, conciergeries | 2 à 3 | 2 à 3 | 3 | Client La Canaillerie : transfert d'hébergement et reprise du dossier web, sans création de site | **Prioritaire** : page dédiée, prospection hors saison (novembre à mars) |
 | Commerçants | 2 | 1 | 3 | — | Pack Google et ateliers collectifs via les associations de commerçants |
 | TPE et PME de services | 3 | 3 | 2 | — | Sur mesure via le réseau et les ateliers intra-entreprise ; pas de prospection à froid |
-| Professions libérales | 3 | 2 | 2 | B.M.C & Associés | Au cas par cas : contraintes déontologiques fortes |
-| Coachs, consultants, indépendants | 1 à 2 | 1 | 3 | Baba Yoga | Ateliers ; souvent prescripteurs |
-| Organismes de formation | 3 | 3 | 2 | Jeu Formation | D'abord partenaires (porter des ateliers), ensuite clients |
+| Professions libérales | 3 | 2 | 2 | Projet de démonstration (B.M.C & Associés) | Au cas par cas : contraintes déontologiques fortes |
+| Coachs, consultants, indépendants | 1 à 2 | 1 | 3 | Projet de démonstration (Baba Yoga) | Ateliers ; souvent prescripteurs |
+| Organismes de formation | 3 | 3 | 2 | Client Jeu Formation : site internet | D'abord partenaires (porter des ateliers), ensuite clients |
 | Entrepreneurs en création, associations | 1 | 1 | 2 | — | Ateliers via BGE, pépinières, réseaux ; tarif adapté |
 
 Les analyses détaillées ci-dessous restent valables comme référence. Elles servent à préparer une visite, pas à définir des offres par secteur.
@@ -72,7 +74,7 @@ Les analyses détaillées ci-dessous restent valables comme référence. Elles s
 - **Gains à mesurer** : temps passé sur des tâches rédactionnelles récurrentes ; appels pour prendre rendez-vous.
 - **Objections** : « Secret professionnel. » (Légitime : on y répond par la charte et par le choix des cas d'usage.) « Mon Ordre interdit la publicité. »
 - **Contraintes** : secret professionnel ; règles déontologiques de communication propres à chaque Ordre (à vérifier profession par profession) ; données de santé soumises à des hébergeurs certifiés HDS. **On n'automatise aucun traitement de données de santé ou de dossiers clients sans validation du professionnel et vérification réglementaire.**
-- **Récurrence possible** : Essentiel ou Évolution. Exemple de dossier : B.M.C & Associés.
+- **Récurrence possible** : Essentiel ou Évolution. Projet de démonstration : B.M.C & Associés.
 
 ## 5. Coachs et consultants
 
@@ -94,7 +96,7 @@ Les analyses détaillées ci-dessous restent valables comme référence. Elles s
 - **Gains à mesurer** : temps administratif par session ; taux de retour des questionnaires.
 - **Objections** : « Notre logiciel fait déjà tout. » « L'audit Qualiopi nous fait peur, on ne touche à rien. »
 - **Contraintes** : exigences Qualiopi (ne jamais prétendre garantir la réussite d'un audit) ; données des stagiaires ; accessibilité aux personnes handicapées. Double intérêt : client potentiel et partenaire pour porter tes propres formations.
-- **Récurrence possible** : forte. Exemple de dossier : Jeu Formation.
+- **Récurrence possible** : forte. Client : Jeu Formation (site internet).
 
 ## 7. TPE et PME de services (agences, cabinets, entreprises de 5 à 50 personnes)
 

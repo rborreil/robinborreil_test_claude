@@ -31,6 +31,8 @@ Préparation de la visite : 15 min sur la fiche Google, le site et deux concurre
 
 Il vise les 3 premiers clients, à 350 € au lieu de 590 €. En échange : mesure du temps passé avant et 30 jours après, sur une tâche précise, et témoignage écrit autorisé, même si le résultat est modeste. C'est la seule façon honnête de construire une preuve sur l'IA. On le présente comme tel : « client pilote ».
 
+**Programme pilote élargi (décision du 06/12/2026)** : comme il n'y a que deux clients réels à ce jour, les 3 premiers clients du pack « Être trouvé sur Google » ou d'un site vitrine dans les secteurs prioritaires peuvent aussi bénéficier d'un tarif pilote (−30 %), en échange d'un témoignage et d'une étude de cas autorisée.
+
 Déclinaisons du pack, mêmes outils et même prix :
 
 | Problème | Ce qui est livré |

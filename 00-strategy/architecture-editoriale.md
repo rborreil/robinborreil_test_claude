@@ -28,7 +28,7 @@ Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert 
 | Site vitrine | /offres/site-internet/ | Produit à partir de 1 290 € |
 | Gagner du temps | /offres/gagner-du-temps/ | Produit à 590 €, ses 3 déclinaisons, programme pilote |
 | Entretien et accompagnement | /offres/abonnements/ | 49 € et 149 € par mois, sur mesure |
-| Pour les artisans | /artisans/ | Devis, chantiers, Google, cas Couverture Puel |
+| Pour les artisans | /artisans/ | Devis, chantiers, Google ; projet de démonstration Couverture Puel, signalé comme tel |
 | Pour les restaurants et hébergements | /restaurants-hebergements/ | Saison, avis, bilingue, conciergeries |
 | Réalisations | /realisations/ + études de cas | Preuves réelles |
 | Ateliers | /ateliers/ + une page par atelier | Pour les réseaux et les entreprises |
