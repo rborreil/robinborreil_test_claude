@@ -55,7 +55,7 @@ Les ateliers et les exemples illustratifs ont leurs propres pages. L'accueil y r
 | Page | Title | H1 |
 | --- | --- | --- |
 | Accueil | Robin Borreil · Site, Google et outils pour TPE · Pays basque | Plus de clients, moins de temps perdu. |
-| Visite et bilan | Visite découverte gratuite · Pays basque · Robin Borreil | 45 minutes chez vous, et un avis honnête. |
+| Visite et bilan | Visite découverte gratuite · Pays basque · Robin Borreil | 45 minutes chez vous (Bayonne, Anglet, Biarritz) ou en visio, et un avis honnête. |
 | Offres | Offres et tarifs · Site, Google, IA · Robin Borreil | Quatre offres, des prix fixes, des limites écrites. |
 | Être trouvé sur Google | Optimisation fiche Google · Pays basque · 390 € | Que l'on vous trouve, et qu'on vous choisisse. |
 | Site vitrine | Création de site internet · Pays basque · dès 1 290 € | Un site qui vous amène des demandes. |
