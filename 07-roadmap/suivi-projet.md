@@ -20,6 +20,7 @@ Mis à jour le 02/12/2026.
 | 02/12/2026 | Interventions ponctuelles et zone | Grille unique : 50 € (jusqu'à 30 min, dossier connu), 150 € (jusqu'à 2 h), 300 € la demi-journée, 550 € la journée (TJM). Elle remplace le taux de 85 €/h. Zone affichée dans l'accroche. « Formation continue » au lieu de « reconversion ». |
 | 06/12/2026 | Références | Deux clients réels : Jeu Formation (site) et La Canaillerie (transfert d'hébergement et reprise du dossier web, pas de site). Les autres sites sont présentés comme « projets de démonstration ». La Quincaillerie n'est pas affichée. Programme pilote élargi au pack Google et aux sites. |
 | 08/12/2026 | Zone de la visite gratuite | Visite gratuite de 45 min sur place uniquement à Bayonne, Anglet, Biarritz (BAB) ; en visio ailleurs. Hors BAB, la venue sur place passe par le bilan payant. Lieu par défaut : chez le client ; coworking ou salle louée pour les ateliers collectifs. |
+| 08/12/2026 | Appel de cadrage et lieu de visite | Appel de 15 min (prise d'info) avant la visite de 45 min. Visite chez le client ou dans un café/restaurant au BAB ; visio si pas d'autre possibilité. |
 
 ## Avancement
 

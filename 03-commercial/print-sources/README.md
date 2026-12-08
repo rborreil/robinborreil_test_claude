@@ -19,6 +19,7 @@ python3 render.py plaquette-offres.html ../../exports/plaquette-offres.pdf
 python3 render_flow.py manuel-intervention.html ../../exports/manuel-intervention.pdf
 python3 render_fc.py formation-client.html ../../exports/formation-client.pdf
 python3 render_rt.py recettes-techniques.html ../../exports/recettes-techniques.pdf
+python3 build_so.py   # après modification des fichiers Markdown
 python3 render_so.py strategie-offres.html ../../exports/strategie-offres.pdf
 ```
 

@@ -21,7 +21,7 @@ J'aide les artisans, les restaurants et les petites entreprises du Pays basque �
 
 ## Trois différenciateurs vérifiables
 
-1. **Je viens chez vous.** Une première visite de 45 min, gratuite, sur place à Bayonne, Anglet et Biarritz (en visio ailleurs). Preuve : c'est la porte d'entrée affichée partout.
+1. **Je viens chez vous.** Un appel de cadrage de 15 min, puis une visite gratuite de 45 min chez le client ou dans un café à Bayonne, Anglet et Biarritz (en visio sinon). Preuve : c'est la porte d'entrée affichée partout.
 2. **Prix fixes et limites écrites.** Quatre produits à prix public, des abonnements à temps inclus, la réversibilité garantie. Preuve : la page Tarifs.
 3. **Le business avant l'outil.** Formation ESSEC (BBA), gestion de projet, puis développement web par la formation continue : on parle de chantiers, de couverts, de clients, avant de parler de technique. Et parfois la réponse est de ne rien acheter. Preuve : le bilan comporte une rubrique « Ce que je vous déconseille ».
 

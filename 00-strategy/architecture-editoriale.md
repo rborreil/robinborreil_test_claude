@@ -42,7 +42,7 @@ Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert 
 1. **Accroche** : « Plus de clients, moins de temps perdu. », sous-titre, bouton « Demander une visite gratuite », téléphone, zone (Pays basque, déplacements en Île-de-France, à Bordeaux, Toulouse et Montpellier, à distance partout en France), photo réelle.
 2. **Vous vous reconnaissez ?** : 4 situations dans les mots du client.
 3. **Les offres** : les 4 produits avec leur prix, plus une ligne sur les abonnements. Elle remplace les anciennes sections « Trois façons de travailler », « Méthode » et « Tarifs ».
-4. **Comment ça se passe** : 3 étapes (visite gratuite → proposition à prix fixe → mise en place et suivi).
+4. **Comment ça se passe** : 3 étapes (appel de 15 min puis visite gratuite → proposition à prix fixe → mise en place et suivi).
 5. **Réalisations** : 3 projets réels.
 6. **Qui je suis** : court, avec photo, parcours et zone.
 7. **Questions fréquentes** : 5 questions, dont « J'ai déjà eu un diagnostic CCI ».
@@ -55,7 +55,7 @@ Les ateliers et les exemples illustratifs ont leurs propres pages. L'accueil y r
 | Page | Title | H1 |
 | --- | --- | --- |
 | Accueil | Robin Borreil · Site, Google et outils pour TPE · Pays basque | Plus de clients, moins de temps perdu. |
-| Visite et bilan | Visite découverte gratuite · Pays basque · Robin Borreil | 45 minutes chez vous (Bayonne, Anglet, Biarritz) ou en visio, et un avis honnête. |
+| Visite et bilan | Visite découverte gratuite · Pays basque · Robin Borreil | 15 minutes au téléphone, 45 minutes ensemble, et un avis honnête. |
 | Offres | Offres et tarifs · Site, Google, IA · Robin Borreil | Quatre offres, des prix fixes, des limites écrites. |
 | Être trouvé sur Google | Optimisation fiche Google · Pays basque · 390 € | Que l'on vous trouve, et qu'on vous choisisse. |
 | Site vitrine | Création de site internet · Pays basque · dès 1 290 € | Un site qui vous amène des demandes. |

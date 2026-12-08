@@ -11,8 +11,8 @@ Version 2 du 25/11/2026, simplifiée après la revue critique (`00-strategy/revu
 | | Visite découverte | Bilan et plan d'action |
 | --- | --- | --- |
 | Prix | Gratuit | 290 € (déduit de toute prestation signée sous 60 jours) |
-| Format | 45 min sur place uniquement à Bayonne, Anglet, Biarritz (BAB) ; en visio partout ailleurs. Hors BAB, pas de déplacement gratuit : la visite sur place devient le bilan à 290 € (+ frais de déplacement hors Pays basque) | Entretien de 1 h 30, analyse, restitution de 45 min, plan d'action de 2 à 3 pages |
-| Charge | 1 h avec la préparation | Environ 4 h (environ 72 €/h) |
+| Format | Appel de cadrage de 15 min (prise d'info : la visite vaut-elle le coup ?), puis 45 min chez le client ou dans un café/restaurant, uniquement à Bayonne, Anglet, Biarritz (BAB) ; en visio hors BAB ou si aucun lieu ne convient. Hors BAB, pas de déplacement gratuit : la venue sur place passe par le bilan à 290 € (+ frais de déplacement hors Pays basque) | Entretien de 1 h 30, analyse, restitution de 45 min, plan d'action de 2 à 3 pages |
+| Charge | 1 h 15 avec l'appel et la préparation | Environ 4 h (environ 72 €/h) |
 | Quand la proposer | Toujours, c'est le premier rendez-vous | Seulement si plusieurs chantiers se dessinent, ou pour une structure de plus de 5 personnes |
 | Phrase clé | « Je viens voir comment vous travaillez, et je vous dis honnêtement ce qui vaut le coup. » | « Vous avez déjà eu un diagnostic CCI ou CMA ? Apportez-le, je pars de là. » |
 
