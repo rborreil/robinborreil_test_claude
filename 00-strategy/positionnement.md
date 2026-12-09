@@ -15,7 +15,7 @@ J'aide les artisans, les restaurants et les petites entreprises du Pays basque �
 | Promesse | Un seul interlocuteur, des prix fixes, et quelqu'un qui décroche après la livraison. |
 | Signature courte | Partenaire numérique des petites entreprises · Pays basque |
 | Zone (affichée dans l'accroche du site) | Basé au Pays basque. Je me déplace aussi en Île-de-France, à Bordeaux, Toulouse et Montpellier, et j'interviens à distance partout en France. |
-| Parcours | « Je suis Robin Borreil, basé au Pays basque. Diplômé de l'ESSEC (BBA), j'ai d'abord travaillé en gestion de projet, puis je me suis formé en continu au développement web et à ses écosystèmes. » On ne dit jamais « reconversion ». |
+| Parcours | « Je suis Robin Borreil, basé au Pays basque. Diplômé de l'ESSEC (BBA), j'ai d'abord travaillé en gestion de projet, puis je me suis formé en continu au développement web et à ses écosystèmes depuis 5 ans. » On ne dit jamais « reconversion ». |
 
 **Pourquoi ce changement** : l'ancienne accroche (« Le web, l'IA et les bons outils, au service de votre activité. Pas l'inverse. ») décrivait des moyens. La nouvelle annonce deux résultats que tout dirigeant de petite entreprise reconnaît, et le sous-titre dit pour qui, où et comment.
 

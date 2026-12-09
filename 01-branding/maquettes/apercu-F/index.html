@@ -108,7 +108,8 @@ body{margin:0;background:#FFFFFF;color:var(--ink);font:17px/1.6 'Onest',system-u
 .ctrl{display:flex;gap:8px}
 .cbtn{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:#FFFFFF;color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .cbtn:hover{background:var(--ink);color:#FFFFFF}.cbtn:disabled{opacity:.3;cursor:default;background:#FFFFFF;color:var(--ink)}
-.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:32px;padding-bottom:14px;scrollbar-width:thin}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:32px;padding-bottom:4px;scrollbar-width:none;-ms-overflow-style:none}
+.track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:12px}
 .track .case{flex:0 0 calc((100% - 48px) / 3.3);scroll-snap-align:start;text-decoration:none;color:var(--ink)}
 .case{border-radius:22px;background:var(--soft);padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -194,7 +195,7 @@ body.lock{overflow:hidden}
   .list .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 20px}.list .r p{grid-column:1 / -1;grid-row:2;font-size:15px}
   .steps{grid-template-columns:minmax(0,1fr);gap:28px}.rb .steps{margin-top:48px}.steps::before{left:27px;right:auto;top:28px;bottom:28px;border-top:0;border-left:2px dashed #C9C9D1}
   .steps li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px}.steps .n{grid-row:span 2;margin:0}
-  .track{margin-inline:-18px;padding:0 18px 12px;scroll-padding-inline:18px;gap:12px}.track .case{flex-basis:80%}.cbtn{width:46px;height:46px}
+  .track{margin-inline:-18px;padding:0 18px 4px;scroll-padding-inline:18px;gap:12px}.track .case{flex-basis:80%}.cbtn{width:46px;height:46px}
   .about{grid-template-columns:minmax(0,1fr);padding:28px;gap:20px}.avatar{width:150px;height:150px}
   .cta{padding:32px 24px;border-radius:26px}.cta .btn{width:100%}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr));padding:48px 0 24px}
@@ -374,8 +375,8 @@ body.lock{overflow:hidden}
 <div class="avatar"><img src="img/robin.webp" alt="Robin Borreil" width="440" height="440"></div>
 <div>
 <h2 class="display h2">Un parcours business, un métier technique.</h2>
-<p style="margin-top: 18px; color: #33333D">Je suis Robin Borreil, basé au Pays basque. Diplômé de l'ESSEC (BBA), j'ai d'abord travaillé en gestion de projet, puis je me suis formé en continu au développement web et à ses écosystèmes.</p>
-<p style="margin-top: 12px; color: #33333D">Je parle de vos chantiers, de vos couverts et de vos clients avant de parler d'outils.</p>
+<p style="margin-top: 18px; color: #33333D">Je suis Robin Borreil, basé au Pays basque. Diplômé de l'ESSEC (BBA), j'ai d'abord travaillé en gestion de projet, puis je me suis formé en continu au développement web et à ses écosystèmes depuis 5 ans.</p>
+<p style="margin-top: 12px; color: #33333D">Je parle de vos clients avant de parler d'outils.</p>
 <div class="chips"><span>ESSEC BBA</span><span>Gestion de projet</span><span>Développement web</span><span>Pays basque</span></div>
 </div>
 </div>
