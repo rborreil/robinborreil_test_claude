@@ -22,6 +22,7 @@ Mis à jour le 02/12/2026.
 | 08/12/2026 | Zone de la visite gratuite | Visite gratuite de 45 min sur place uniquement à Bayonne, Anglet, Biarritz (BAB) ; en visio ailleurs. Hors BAB, la venue sur place passe par le bilan payant. Lieu par défaut : chez le client ; coworking ou salle louée pour les ateliers collectifs. |
 | 08/12/2026 | Appel de cadrage et lieu de visite | Appel de 15 min (prise d'info) avant la visite de 45 min. Visite chez le client ou dans un café/restaurant au BAB ; visio si pas d'autre possibilité. |
 | 09/12/2026 | Bouton principal et accroche | Bouton « Être rappelé (15 min) » (le premier pas réel est l'appel) ; accroche : « On s'appelle 15 minutes, je viens voir comment vous travaillez… » ; « restaurants » remplacé par « commerçants ». Le mot « cadrage » reste interne. |
+| 09/12/2026 | Langues et thème | Site en français + version anglaise (sélecteur FR/EN) et mode sombre. Espagnol abandonné ; basque seulement si Robin le parle. Stratégie locale d'abord (BAB, Pays basque) ; Europe à distance acceptée au cas par cas, non affichée. Sur le vrai site : pages /en/ distinctes pour le référencement. |
 
 ## Avancement
 
