@@ -14,6 +14,7 @@
    COLOUR and TYPE: blanc, encre, orange #FF5A1F, lilas #CDBDFF, menthe #BDEFD3 ; Unbounded + Onest
    LAYOUT: grille bento pour les offres, bulles de discussion, bandeau défilant des métiers */
 :root{color-scheme:light;--ink:#111114;--muted:#5A5A66;--line:#E6E6EA;--soft:#F4F4F1;--or:#FF5A1F;--li:#CDBDFF;--mi:#BDEFD3;--r:28px}
+:where(button){color:var(--ink)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:#FFFFFF;color:var(--ink);font:17px/1.6 'Onest',system-ui,sans-serif;overflow-x:clip}
@@ -43,7 +44,7 @@ body{margin:0;background:#FFFFFF;color:var(--ink);font:17px/1.6 'Onest',system-u
 .nav{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:500}
 .nav a{text-decoration:none;padding:10px 14px;border-radius:999px}.nav a:hover{background:var(--soft)}
 .nav .btn{min-height:46px;padding:0 20px;margin-left:8px}.nav .btn:hover{background:var(--ink)}
-.burger{display:none;width:48px;height:48px;border-radius:14px;border:0;background:var(--soft);align-items:center;justify-content:center;cursor:pointer}
+.burger{display:none;width:48px;height:48px;border-radius:14px;border:0;background:var(--soft);color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
 .burger .i-close{display:none}.burger[aria-expanded=true] .i-open{display:none}.burger[aria-expanded=true] .i-close{display:block}
 .drawer{padding:8px 0 24px}.drawer[hidden]{display:none}
 .drawer a.item{display:flex;justify-content:space-between;align-items:center;min-height:62px;border-bottom:1px solid var(--line);text-decoration:none;font-family:'Unbounded',sans-serif;font-weight:600;font-size:20px}
