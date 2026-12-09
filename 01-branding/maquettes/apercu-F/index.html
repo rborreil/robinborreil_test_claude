@@ -263,6 +263,7 @@ html,body{transition:background-color .25s ease,color .25s ease}
 @media (max-width:1280px) and (min-width:1081px){.nav a[href^="tel:"]{display:none}}
 @media (max-width:1080px){.tools{margin-left:auto}}
 @media (max-width:400px){.lang button{min-width:32px;font-size:12px}.theme{width:38px;height:38px}.top{gap:10px}}
+.rb footer ul.plain li{color:var(--muted)}
 </style>
 <script>(function(){var t=null,l=null;try{t=localStorage.getItem('rb-theme');l=localStorage.getItem('rb-lang')}catch(e){}
 if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);
@@ -446,7 +447,7 @@ var q=new URLSearchParams(location.search).get('lang');window.__rbLang=(q||l)===
 <p class="muted">Partenaire numérique des petites entreprises. Basé au Pays basque, intervention dans toute la France.</p>
 </div>
 <div><h3>Offres</h3><ul><li><a href="#offres">Être trouvé sur Google</a></li><li><a href="#offres">Site internet</a></li><li><a href="#offres">Gagner du temps</a></li><li><a href="#offres">Entretien et accompagnement</a></li></ul></div>
-<div><h3>Pour qui</h3><ul><li><a href="#" data-soon="Page Artisans : arrive avec le site.">Artisans</a></li><li><a href="#" data-soon="Page Restaurants et hébergements : arrive avec le site.">Restaurants et hébergements</a></li><li><a href="#" data-soon="Les guides pratiques seront publiés avec le site.">Ressources</a></li></ul></div>
+<div><h3>Pour qui</h3><ul class="plain"><li>Artisans</li><li>Commerçants</li><li>Indépendants</li><li>Professions libérales</li><li>TPE et PME</li></ul></div>
 <div><h3>Contact</h3><ul><li><a href="tel:+33777890103">07 77 89 01 03</a></li><li><a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a></li><li><a href="#visite" data-diag>Être rappelé</a></li></ul></div>
 </div>
 <div class="legal">
