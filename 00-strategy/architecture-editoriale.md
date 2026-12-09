@@ -11,8 +11,8 @@ Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert 
 
 ## Règles globales
 
-- **Menu** : Offres · Réalisations · Ateliers · À propos, plus le bouton « Demander une visite ». Ressources et Contact sont dans le pied de page.
-- **Un seul appel à l'action principal** : « Demander une visite gratuite », qui ouvre le questionnaire de 2 minutes puis la prise de rendez-vous. Le téléphone est toujours visible sur mobile.
+- **Menu** : Offres · Réalisations · Ateliers · À propos, plus le bouton « Être rappelé ». Ressources et Contact sont dans le pied de page.
+- **Un seul appel à l'action principal** : « Être rappelé (15 min) », qui ouvre le questionnaire de 2 minutes puis la prise de rendez-vous. Le téléphone est toujours visible sur mobile.
 - **Pied de page** : coordonnées, zone, pages « Pour qui », pages légales, mention TVA.
 - **Données structurées** : `ProfessionalService` (accueil, contact), `Course` (ateliers), `FAQPage` seulement si la FAQ est visible. Aucun avis en données structurées.
 - **Preuves** : réalisations et témoignages autorisés uniquement ; « Exemple illustratif » ou « Client pilote » quand c'est le cas.
@@ -39,7 +39,7 @@ Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert 
 
 ## Accueil en 8 sections
 
-1. **Accroche** : « Plus de clients, moins de temps perdu. », sous-titre, bouton « Demander une visite gratuite », téléphone, zone (Pays basque, déplacements en Île-de-France, à Bordeaux, Toulouse et Montpellier, à distance partout en France), photo réelle.
+1. **Accroche** : « Plus de clients, moins de temps perdu. », sous-titre, bouton « Être rappelé (15 min) », téléphone, zone (Pays basque, déplacements en Île-de-France, à Bordeaux, Toulouse et Montpellier, à distance partout en France), photo réelle.
 2. **Vous vous reconnaissez ?** : 4 situations dans les mots du client.
 3. **Les offres** : les 4 produits avec leur prix, plus une ligne sur les abonnements. Elle remplace les anciennes sections « Trois façons de travailler », « Méthode » et « Tarifs ».
 4. **Comment ça se passe** : 3 étapes (appel de 15 min puis visite gratuite → proposition à prix fixe → mise en place et suivi).
