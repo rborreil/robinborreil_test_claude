@@ -22,7 +22,7 @@ Langue de travail : **français**.
 - `00-strategy/` : positionnement, secteurs, acquisition, architecture éditoriale, revue critique.
 - `03-commercial/offers/` : catalogue interne et abonnements (les prix de référence).
 - `03-commercial/print-sources/` : sources HTML des PDF, style commun `print-base.css`, polices locales dans `fonts/`.
-- `01-branding/maquettes/apercu-F/` : aperçu actuel du site (FR, avec pages légales simulées). La direction visuelle F (Unbounded + Onest, orange, lilas, menthe) est celle des documents imprimables.
+- `01-branding/maquettes/apercu-F/` : aperçu actuel du site (FR/EN, mode sombre, pages légales simulées). La direction visuelle F (Unbounded + Onest, orange, lilas, menthe) est celle des documents imprimables.
 - `02-website/` : prévu pour le futur site (Astro, sortie statique, contenus en Markdown, pas de backend). Encore vide.
 - `05-solutions/` : fiches solutions réutilisables (ex. `automation/devis-google/`, Apps Script).
 - Les dossiers qui ne contiennent qu'un `.gitkeep` sont des emplacements prévus, pas encore remplis.
@@ -45,4 +45,4 @@ Le tableau complet (quel script pour quel document) est dans `03-commercial/prin
 
 ## Pages légales de l'aperçu
 
-Les pages `mentions-legales.html`, `confidentialite.html` et `cgv.html` de `apercu-F/` sont générées par `apercu-F/legal/build.py` à partir des fichiers `*.frag.html`. Modifier les fragments, puis relancer le script. La syntaxe `[[texte]]` marque un élément à compléter (forme juridique, SIRET, etc.).
+Les pages `mentions-legales.html`, `confidentialite.html` et `cgv.html` de `apercu-F/` sont générées par `apercu-F/legal/build.py` à partir des fichiers `*.frag.html` (français) et `*.en.frag.html` (anglais, affichés par le sélecteur FR/EN). Modifier les deux fragments d'une même page, puis relancer le script. La syntaxe `[[texte]]` marque un élément à compléter (forme juridique, SIRET, etc.).
