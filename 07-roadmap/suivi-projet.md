@@ -1,6 +1,6 @@
 # Suivi de projet
 
-Mis à jour le 02/12/2026.
+Mis à jour le 11/12/2026.
 
 ## Décisions validées
 
@@ -23,6 +23,7 @@ Mis à jour le 02/12/2026.
 | 08/12/2026 | Appel de cadrage et lieu de visite | Appel de 15 min (prise d'info) avant la visite de 45 min. Visite chez le client ou dans un café/restaurant au BAB ; visio si pas d'autre possibilité. |
 | 09/12/2026 | Bouton principal et accroche | Bouton « Être rappelé (15 min) » (le premier pas réel est l'appel) ; accroche : « On s'appelle 15 minutes, je viens voir comment vous travaillez… » ; « restaurants » remplacé par « commerçants ». Le mot « cadrage » reste interne. |
 | 09/12/2026 | Langues et thème | Site en français + version anglaise (sélecteur FR/EN) et mode sombre. Espagnol abandonné ; basque seulement si Robin le parle. Stratégie locale d'abord (BAB, Pays basque) ; Europe à distance acceptée au cas par cas, non affichée. Sur le vrai site : pages /en/ distinctes pour le référencement. |
+| 11/12/2026 | Forme juridique | Robin exerce en entreprise individuelle (EI) relevant du régime fiscal et social de la micro-entreprise. La micro-entreprise est un régime, pas une forme juridique : écrire « entrepreneur individuel (EI) » (obligatoire) et préciser le régime à part. |
 
 ## Avancement
 
@@ -43,7 +44,7 @@ Mis à jour le 02/12/2026.
 
 - Nom du dépôt GitHub créé, pour y pousser ce travail.
 - Ville affichée au Pays basque (fiche Google, données structurées).
-- Forme juridique et SIRET (mentions légales, CGV).
+- SIRET, adresse de domiciliation et code APE (mentions légales, CGV). Forme juridique connue : entreprise individuelle (EI) au régime de la micro-entreprise.
 - Réalisations et témoignages utilisables, avec l'accord des clients.
 - Nombre de clients en maintenance à 49 € et à 119 €, et choix de migration.
 - Expérience réelle en IA et automatisation, et outils maîtrisés.
