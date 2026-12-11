@@ -23,7 +23,7 @@ Langue de travail : **français**.
 - `03-commercial/offers/` : catalogue interne et abonnements (les prix de référence).
 - `03-commercial/print-sources/` : sources HTML des PDF, style commun `print-base.css`, polices locales dans `fonts/`.
 - `01-branding/maquettes/apercu-F/` : aperçu actuel du site (FR/EN, mode sombre, pages légales simulées). La direction visuelle F (Unbounded + Onest, orange, lilas, menthe) est celle des documents imprimables.
-- `02-website/` : prévu pour le futur site (Astro, sortie statique, contenus en Markdown, pas de backend). Encore vide.
+- `02-website/site/` : **le site en production** (HTML/CSS/JS statiques, sans construction, une fonction Netlify pour le formulaire). Il se modifie à la main ; voir `02-website/site/README.md`. `02-website/tools/export_site.py` l'a généré depuis la maquette et l'écraserait : ne le relancer qu'exprès.
 - `05-solutions/` : fiches solutions réutilisables (ex. `automation/devis-google/`, Apps Script).
 - Les dossiers qui ne contiennent qu'un `.gitkeep` sont des emplacements prévus, pas encore remplis.
 

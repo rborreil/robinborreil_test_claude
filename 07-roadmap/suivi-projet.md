@@ -24,6 +24,7 @@ Mis à jour le 11/12/2026.
 | 09/12/2026 | Bouton principal et accroche | Bouton « Être rappelé (15 min) » (le premier pas réel est l'appel) ; accroche : « On s'appelle 15 minutes, je viens voir comment vous travaillez… » ; « restaurants » remplacé par « commerçants ». Le mot « cadrage » reste interne. |
 | 09/12/2026 | Langues et thème | Site en français + version anglaise (sélecteur FR/EN) et mode sombre. Espagnol abandonné ; basque seulement si Robin le parle. Stratégie locale d'abord (BAB, Pays basque) ; Europe à distance acceptée au cas par cas, non affichée. Sur le vrai site : pages /en/ distinctes pour le référencement. |
 | 11/12/2026 | Forme juridique | Robin exerce en entreprise individuelle (EI) relevant du régime fiscal et social de la micro-entreprise. La micro-entreprise est un régime, pas une forme juridique : écrire « entrepreneur individuel (EI) » (obligatoire) et préciser le régime à part. |
+| 11/12/2026 | Site de production | Le site est livré en HTML/CSS/JS statiques (02-website/site/), sans Astro, pour rester modifiable à la main. Formulaire : fonction Netlify existante (SMTP OVH), reCAPTCHA retiré au profit d'un champ piège et d'un délai minimal. Polices hébergées sur le site. |
 
 ## Avancement
 

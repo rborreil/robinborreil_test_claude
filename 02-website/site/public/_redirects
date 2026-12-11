@@ -1,0 +1,7 @@
+# Ancienne adresse Netlify vers le domaine
+https://robdev-portfolio.netlify.app/*   https://robinborreil.fr/:splat   301!
+# Anciennes pages du site précédent
+/politique-confidentialite.html   /confidentialite.html   301
+/cookies.html                     /confidentialite.html#cookies   301
+/index-lab.html                   /   301
+/about                            /#a-propos   301

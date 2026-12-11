@@ -1,0 +1,12 @@
+{
+  "name": "robinborreil-fr",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site robinborreil.fr : pages HTML statiques et une fonction Netlify d'envoi du formulaire.",
+  "scripts": {
+    "dev": "netlify dev"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.12"
+  }
+}
