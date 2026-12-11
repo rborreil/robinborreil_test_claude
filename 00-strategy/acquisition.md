@@ -21,7 +21,7 @@ Version 1 du 25/11/2026. Le site ne fera pas venir de clients avant plusieurs mo
 2. Pour chacune, 15 min de préparation : fiche Google (catégories, photos, horaires, avis sans réponse), comparaison avec deux concurrents proches, état du site.
 3. Une page imprimée ou envoyée par WhatsApp : « 3 choses que je corrigerais sur votre fiche Google ». C'est gratuit, sans engagement, et réellement utile même si la personne ne donne pas suite.
 4. Passer en personne (restaurants : entre 15 h et 17 h, hors saison) ou appeler (artisans : de 7 h 30 à 8 h, ou en fin de journée).
-5. Proposer la visite découverte de 45 min.
+5. Proposer l'appel de 15 min, puis la visite découverte de 45 min.
 
 Les modèles (fiche constat, scripts) sont produits dans le kit de prospection, phase 7a.
 

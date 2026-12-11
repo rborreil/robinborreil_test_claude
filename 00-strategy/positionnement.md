@@ -11,7 +11,7 @@ J'aide les artisans, les restaurants et les petites entreprises du Pays basque �
 | Usage | Texte |
 | --- | --- |
 | Accroche (titre du site) | Plus de clients, moins de temps perdu. |
-| Sous-titre | Site internet, fiche Google et outils simples pour les artisans, restaurants et petites entreprises. Je viens chez vous, je regarde comment vous travaillez, et je ne vous propose que ce qui sert. |
+| Sous-titre | Site internet, fiche Google et outils simples pour les artisans, commerçants et petites entreprises. On s'appelle 15 minutes, je viens voir comment vous travaillez, et je ne vous propose que ce qui sert. |
 | Promesse | Un seul interlocuteur, des prix fixes, et quelqu'un qui décroche après la livraison. |
 | Signature courte | Partenaire numérique des petites entreprises · Pays basque |
 | Zone (affichée dans l'accroche du site) | Basé au Pays basque. Je me déplace aussi en Île-de-France, à Bordeaux, Toulouse et Montpellier, et j'interviens à distance partout en France. |

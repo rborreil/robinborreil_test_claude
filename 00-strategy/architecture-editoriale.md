@@ -4,7 +4,7 @@ Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert 
 
 ## Ce qui change par rapport à la version 1
 
-- L'appel à l'action principal devient la **visite découverte gratuite**. Le diagnostic payant passe au second plan.
+- L'appel à l'action principal devient **« Être rappelé (15 min) »**, porte d'entrée vers la visite découverte gratuite. Le diagnostic payant passe au second plan.
 - Les pages Solutions sont organisées autour des **4 produits**, et non plus de catégories abstraites.
 - **2 pages « Pour qui »** au lieu de 3. Les indépendants sont servis par les ateliers et la page IA.
 - L'accueil passe de **12 à 8 sections**.
@@ -21,7 +21,7 @@ Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert 
 
 | Page | URL | Rôle |
 | --- | --- | --- |
-| Accueil | / | Comprendre en 10 secondes, demander une visite |
+| Accueil | / | Comprendre en 10 secondes, demander à être rappelé |
 | Visite et bilan | /visite-et-bilan/ | Déroulé de la visite gratuite et du bilan à 290 € ; complément aux diagnostics CCI et CMA |
 | Offres | /offres/ | Les 4 produits, les abonnements, tous les prix, les exclusions |
 | Être trouvé sur Google | /offres/visibilite-google/ | Produit à 390 € |
@@ -46,7 +46,7 @@ Version 2 du 25/11/2026, simplifiée après la revue critique. Ce document sert 
 5. **Réalisations** : 3 projets réels.
 6. **Qui je suis** : court, avec photo, parcours et zone.
 7. **Questions fréquentes** : 5 questions, dont « J'ai déjà eu un diagnostic CCI ».
-8. **Appel final** : visite gratuite.
+8. **Appel final** : être rappelé (15 min), puis visite gratuite.
 
 Les ateliers et les exemples illustratifs ont leurs propres pages. L'accueil y renvoie par un lien, sans section dédiée.
 
