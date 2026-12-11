@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>(function(){var t=null,l=null;try{t=localStorage.getItem('rb-theme');l=localStorage.getItem('rb-lang')}catch(e){}
-if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);window.__rbLang=l;})();</script>
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);window.__rbLang=l;if(l==='en')document.documentElement.lang='en';})();</script>
 <style>
 :root{color-scheme:light;--ink:#111114;--paper:#FFFFFF;--body:#33333D;--muted:#5A5A66;--line:#E6E6EA;--soft:#F4F4F1;--or:#FF5A1F;--todo:#FFE7A3;--todo-ink:#4A3500}
 html[data-theme=dark]{color-scheme:dark;--ink:#F3F1EC;--paper:#111114;--body:#D2D2DA;--muted:#A3A3AE;--line:#2E2E36;--soft:#1D1D23;--todo:#5A4300;--todo-ink:#FFE7A3}
@@ -49,20 +49,25 @@ mark.todo{background:var(--todo);color:var(--todo-ink);padding:1px 6px;border-ra
 footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
 footer nav{display:flex;flex-wrap:wrap;gap:18px;margin-top:8px}
 footer a[aria-current]{font-weight:700;text-decoration:none}
-.en{display:none}
+html[lang=en] .L-fr,html:not([lang=en]) .L-en,html[lang=en] .t-fr,html:not([lang=en]) .t-en{display:none}
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;font:600 13px 'Onest',sans-serif;min-width:38px;height:36px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.lang button:focus-visible,.theme:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 @media (max-width:640px){dl{grid-template-columns:1fr;gap:2px 0}dd{margin-bottom:10px}.toc ol{columns:1}.back{padding:9px 12px;font-size:14px}main{padding-top:32px}}
 @media print{header,.note,footer nav,.theme{display:none}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
-<div class="note">Aperçu de maquette, version F : pages légales simulées, à faire relire avant publication.</div>
+<div class="note"><span class="t-fr">Aperçu de maquette, version F : pages légales simulées, à faire relire avant publication.</span><span class="t-en">Mock-up preview, version F: simulated legal pages, to be reviewed before publication.</span></div>
 <header><div class="wrap top">
 <a href="index.html" aria-label="Robin Borreil, retour à l'accueil"><img src="img/logo-rb.png" alt="" width="40" height="40"></a>
-<a class="back" href="index.html">← Retour au site</a>
+<a class="back" href="index.html"><span class="t-fr">← Retour au site</span><span class="t-en">← Back to site</span></a>
+<div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true" lang="fr">FR</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button></div>
 <button type="button" class="theme" id="theme" aria-label="Changer de thème"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></header>
 <main class="wrap">
-<p class="sim en" lang="en"><strong>Legal pages are available in French only.</strong> The French version is the only legally binding one.</p>
+<div lang="fr" class="L-fr">
 <h1>Mentions légales</h1>
 <p class="maj">Dernière mise à jour : 9 décembre 2026</p>
 <div class="sim"><strong>Simulation.</strong> Ce texte est un modèle rédigé à partir des informations connues (micro-entreprise, offres et prix du catalogue). Les éléments <mark class="todo">surlignés</mark> sont à compléter. À faire relire par un juriste avant toute mise en ligne.</div>
@@ -109,14 +114,69 @@ footer a[aria-current]{font-weight:700;text-decoration:none}
 <h2 id="contact">6. Contact</h2>
 <p>Pour toute question sur le site ou pour signaler un contenu : <a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a>.</p>
 
+</div>
+<div lang="en" class="L-en">
+<h1>Legal notice</h1>
+<p class="maj">Last updated: 9 December 2026</p>
+<div class="sim"><strong>Simulation.</strong> This text is a template based on known information (micro-enterprise, offers and prices from the catalogue). <mark class="todo">Highlighted</mark> items are to be completed. To be reviewed by a lawyer before going live. This English version is a translation provided for convenience: in case of discrepancy, the French version prevails.</div>
+<nav class="toc" aria-label="Contents"><strong>Contents</strong><ol><li><a href="#en-editeur">Website publisher</a></li><li><a href="#en-hebergeur">Hosting provider</a></li><li><a href="#en-propriete">Intellectual property</a></li><li><a href="#en-responsabilite">Liability</a></li><li><a href="#en-donnees">Personal data and cookies</a></li><li><a href="#en-contact">Contact</a></li></ol></nav>
+<h2 id="en-editeur">1. Website publisher</h2>
+<dl>
+<dt>Name</dt><dd>Robin Borreil, sole trader (entrepreneur individuel, EI), under the French micro-enterprise scheme</dd>
+<dt>Address</dt><dd><mark class="todo">business address</mark>, French Basque Country, France</dd>
+<dt>Phone</dt><dd><a href="tel:+33777890103">+33 7 77 89 01 03</a></dd>
+<dt>Email</dt><dd><a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a></dd>
+<dt>SIRET number</dt><dd><mark class="todo">SIRET number (14 digits)</mark></dd>
+<dt>Registration</dt><dd>French national business register (RNE) <mark class="todo">+ "RCS Bayonne" if the activity is registered as commercial rather than liberal</mark></dd>
+<dt>APE code</dt><dd><mark class="todo">APE code shown on the Insee registration notice</mark></dd>
+<dt>VAT</dt><dd>VAT not applicable, article 293 B of the French General Tax Code (VAT exemption scheme). <mark class="todo">EU VAT number, only if one has been issued</mark></dd>
+<dt>Publication director</dt><dd>Robin Borreil</dd>
+</dl>
+
+<h2 id="en-hebergeur">2. Hosting provider</h2>
+<dl>
+<dt>Company</dt><dd>Netlify, Inc.</dd>
+<dt>Address</dt><dd>101 2nd Street, Suite 575, San Francisco, CA 94105, United States</dd>
+<dt>Website</dt><dd><a href="https://www.netlify.com" rel="noopener">www.netlify.com</a></dd>
+<dt>Phone</dt><dd><mark class="todo">hosting provider's phone number, required: to be taken from Netlify's website</mark></dd>
+</dl>
+<p><mark class="todo">If the site is finally hosted elsewhere (OVHcloud, o2switch…), replace this block with that provider's details.</mark></p>
+
+<h2 id="en-propriete">3. Intellectual property</h2>
+<p>The texts, layout, illustrations, "RB" logo and code of this website belong to Robin Borreil, unless stated otherwise. Any reproduction or reuse, even partial, without written permission is prohibited.</p>
+<p>The screenshots shown in the "Projects" section remain the property of their respective owners. They are shown:</p>
+<ul>
+<li>for clients (Jeu Formation, La Canaillerie), with their consent;</li>
+<li>for <strong>demonstration projects</strong>, as examples of work: these sites were designed to show skills and are not client commissions. Each card says so.</li>
+</ul>
+<p>Typefaces: Unbounded and Onest, released under the SIL Open Font License. <mark class="todo">Photos: credit the author or image library for each photo added.</mark></p>
+
+<h2 id="en-responsabilite">4. Liability</h2>
+<p>The information on this website is provided for guidance and updated as often as possible. Prices are shown excluding VAT, as VAT does not apply. Only a signed quote and the <a href="cgv.html">terms and conditions of sale</a> bind the parties.</p>
+<p>The call-back questionnaire gives a first, automatic suggestion based on the answers entered. It is neither an assessment nor an offer.</p>
+<p>The website may link to other websites. Robin Borreil is not responsible for their content.</p>
+
+<h2 id="en-donnees">5. Personal data and cookies</h2>
+<p>How data collected on the website is handled (call-back requests, emails) is described in the <a href="confidentialite.html">privacy policy</a>. The website uses no advertising cookies.</p>
+
+<h2 id="en-contact">6. Contact</h2>
+<p>For any question about the website, or to report content: <a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a>.</p>
+
+</div>
 </main>
 <footer><div class="wrap">
-<div>© 2026 Robin Borreil EI · Prix HT, TVA non applicable, art. 293 B du CGI</div>
-<nav aria-label="Pages légales"><a href="mentions-legales.html" aria-current="page">Mentions légales</a><a href="confidentialite.html">Confidentialité</a><a href="cgv.html">Conditions générales de vente</a><a href="index.html">Accueil</a></nav>
+<div><span class="t-fr">© 2026 Robin Borreil EI · Prix HT, TVA non applicable, art. 293 B du CGI</span><span class="t-en">© 2026 Robin Borreil EI · Prices excl. VAT, VAT not applicable, art. 293 B of the French tax code</span></div>
+<nav aria-label="Pages légales"><a href="mentions-legales.html" aria-current="page"><span class="t-fr">Mentions légales</span><span class="t-en">Legal notice</span></a><a href="confidentialite.html"><span class="t-fr">Confidentialité</span><span class="t-en">Privacy</span></a><a href="cgv.html"><span class="t-fr">Conditions générales de vente</span><span class="t-en">Terms and conditions</span></a><a href="index.html"><span class="t-fr">Accueil</span><span class="t-en">Home</span></a></nav>
 </div></footer>
 <script>
 (function(){var th=document.getElementById('theme');th.addEventListener('click',function(){var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('rb-theme',t)}catch(e){}});
-if(window.__rbLang==='en')document.querySelectorAll('.en').forEach(function(e){e.style.display='block'});})();
+var T={fr:document.title,en:'Legal notice · Robin Borreil'};
+function setLang(l){document.documentElement.lang=l;document.title=T[l];document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.lang===l))});th.setAttribute('aria-label',l==='en'?'Change theme':'Changer de thème');try{localStorage.setItem('rb-lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
+setLang(window.__rbLang==='en'?'en':'fr');
+function jump(){if(location.hash&&document.documentElement.lang==='en'){var h=location.hash.slice(1),t=document.getElementById(h.indexOf('en-')===0?h:'en-'+h);if(t)t.scrollIntoView()}
+else if(location.hash.indexOf('#en-')===0){var f=document.getElementById(location.hash.slice(4));if(f)f.scrollIntoView()}}
+if(document.readyState==='complete')jump();else addEventListener('load',function(){setTimeout(jump,0)});})();
 </script>
 </body>
 </html>
