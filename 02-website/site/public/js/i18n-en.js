@@ -3,6 +3,7 @@
    Si vous modifiez un texte français dans index.html, modifiez aussi sa clé ici,
    sinon ce texte restera en français dans la version anglaise. Voir README.md. */
 window.RB_EN = {
+  "Vitrine du restaurant La Canaillerie, à Anglet": "Shopfront of La Canaillerie restaurant in Anglet",
   "J'ai pris connaissance de l'utilisation de mes données, décrite ci-dessous.": "I have read how my data is used, as described below.",
   "Vos données servent uniquement à vous rappeler au sujet de votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection, et sont conservées 3 ans au plus. Pour en savoir plus et exercer vos droits :": "Your data is used only to call you back about your request. It is never sold or used for marketing, and is kept for 3 years at most. To learn more and exercise your rights:",
   "politique de confidentialité": "privacy policy",
