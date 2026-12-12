@@ -26,6 +26,7 @@ Mis à jour le 12/12/2026.
 | 11/12/2026 | Forme juridique | Robin exerce en entreprise individuelle (EI) relevant du régime fiscal et social de la micro-entreprise. La micro-entreprise est un régime, pas une forme juridique : écrire « entrepreneur individuel (EI) » (obligatoire) et préciser le régime à part. |
 | 11/12/2026 | Site de production | Le site est livré en HTML/CSS/JS statiques (02-website/site/), sans Astro, pour rester modifiable à la main. Formulaire : fonction Netlify existante (SMTP OVH), reCAPTCHA retiré au profit d'un champ piège et d'un délai minimal. Polices hébergées sur le site. |
 | 12/12/2026 | Pages légales finalisées | Siège affiché : Anglet (64600), sans adresse personnelle. Immatriculation RNE. APE 62.01Z (à confirmer sur l'avis Insee). Hébergeur Netlify, contact support@netlify.com. Messagerie OVHcloud (UE). Facturation : Abby, offre gratuite, plateforme agréée de facturation électronique. Aucun cookie ni mesure d'audience. Barème d'annulation des ateliers validé. Pas d'assurance RC Pro : non obligatoire pour l'activité, aucune mention. Pas de clause d'attribution de compétence (nulle face à des clients non commerçants). |
+| 12/12/2026 | RGPD du formulaire | Mention d'information sous le formulaire de rappel, avec lien vers la politique de confidentialité ; case reformulée en « J'ai pris connaissance… » (base légale : demande de la personne, pas le consentement). Registre des traitements tenu dans 06-operations/rgpd/, revue chaque décembre. |
 
 ## Avancement
 

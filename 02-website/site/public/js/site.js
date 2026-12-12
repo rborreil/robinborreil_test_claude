@@ -45,7 +45,8 @@ function render(){
       '<div class="fld"><label for="f-t">Téléphone (facultatif)</label><input id="f-t" type="tel" autocomplete="tel"><span class="err" id="e-t"></span></div>'+
       '<div class="fld"><label for="f-c">Entreprise et commune</label><input id="f-c" autocomplete="organization"><span class="err"></span></div>'+
       '<div class="hp" aria-hidden="true"><label for="f-w">Site web</label><input id="f-w" tabindex="-1" autocomplete="off"></div>'+
-      '<label class="chk"><input type="checkbox" id="f-ok"><span>J\'accepte que ces informations servent uniquement à répondre à ma demande.</span></label><p class="err" id="e-ok"></p>'+
+      '<label class="chk"><input type="checkbox" id="f-ok"><span>J\'ai pris connaissance de l\'utilisation de mes données, décrite ci-dessous.</span></label><p class="err" id="e-ok"></p>'+
+      '<p class="fnote">Vos données servent uniquement à vous rappeler au sujet de votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection, et sont conservées 3 ans au plus. Pour en savoir plus et exercer vos droits : <a href="confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</p>'+
       '<div class="nav2"><button type="button" class="btn btn-ghost" id="prev">Retour</button><button type="submit" class="btn">Envoyer ma demande</button></div></form>';
     $('#prev').addEventListener('click',()=>{i--;render();});
     $('#f').addEventListener('submit',e=>{

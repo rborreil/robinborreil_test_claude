@@ -260,3 +260,5 @@ html,body{transition:background-color .25s ease,color .25s ease}
 /* Champ piège anti-robots du questionnaire, et message d'envoi réussi. */
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .warn.ok{border-color:var(--mi);background:color-mix(in srgb,var(--mi) 30%,transparent)}
+/* Mention d'information sous le formulaire de rappel. */
+.fnote{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 0 0}.fnote a{color:inherit}

@@ -14,6 +14,7 @@ Ce dépôt réunit tout ce qui sert à vendre, livrer et faire connaître l'acti
 | Chiffrer une prestation ponctuelle | `03-commercial/offers/catalogue-interne.md` |
 | Expliquer ou contractualiser un abonnement | `03-commercial/offers/abonnements.md` |
 | Rédiger ou modifier une page du site | `00-strategy/architecture-editoriale.md`, puis `02-website/` |
+| Données personnelles (RGPD) : registre, revue annuelle | `06-operations/rgpd/registre-traitements.md` |
 | Voir l'avancement et les décisions | `07-roadmap/suivi-projet.md` |
 
 ## Organisation
@@ -25,7 +26,7 @@ Ce dépôt réunit tout ce qui sert à vendre, livrer et faire connaître l'acti
 03-commercial/      Plaquettes, offres, propositions, prospection, partenariats
 04-training/        Catalogue, ateliers, guides participants
 05-solutions/       Fiches solutions réutilisables (web, IA, automatisation, visibilité)
-06-operations/      Audit, onboarding, maintenance, reporting
+06-operations/      Audit, onboarding, maintenance, reporting, RGPD
 07-roadmap/         Suivi de projet, décisions, feuille de route
 08-documentation/   Déploiement, conventions, guides techniques
 exports/            Versions finales destinées aux clients (PDF, DOCX, HTML)

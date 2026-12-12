@@ -3,6 +3,9 @@
    Si vous modifiez un texte français dans index.html, modifiez aussi sa clé ici,
    sinon ce texte restera en français dans la version anglaise. Voir README.md. */
 window.RB_EN = {
+  "J'ai pris connaissance de l'utilisation de mes données, décrite ci-dessous.": "I have read how my data is used, as described below.",
+  "Vos données servent uniquement à vous rappeler au sujet de votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection, et sont conservées 3 ans au plus. Pour en savoir plus et exercer vos droits :": "Your data is used only to call you back about your request. It is never sold or used for marketing, and is kept for 3 years at most. To learn more and exercise your rights:",
+  "politique de confidentialité": "privacy policy",
   "Partenaire numérique des petites entreprises": "Digital partner for small businesses",
   "Plus de clients, moins de temps perdu.": "More customers, less time wasted.",
   "Site internet, fiche Google et outils simples pour les artisans, commerçants et petites entreprises. On s'appelle 15 minutes, je viens voir comment vous travaillez, et je ne vous propose que ce qui sert.": "Website, Google profile and simple tools for tradespeople, shops and small businesses. We talk for 15 minutes, I come and see how you work, and I only suggest what actually helps.",
@@ -180,7 +183,6 @@ window.RB_EN = {
   "Email": "Email",
   "Téléphone (facultatif)": "Phone (optional)",
   "Entreprise et commune": "Business and town",
-  "J'accepte que ces informations servent uniquement à répondre à ma demande.": "I agree that this information is used only to answer my request.",
   "Envoyer ma demande": "Send my request",
   "Indiquez votre nom.": "Please enter your name.",
   "Indiquez une adresse email valide.": "Please enter a valid email address.",
