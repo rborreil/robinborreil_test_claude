@@ -3,7 +3,7 @@
 import re, pathlib
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent
-MAJ = "9 décembre 2026"
+MAJ = "12 décembre 2026"
 
 def todo(s):  # [[texte]] -> élément à compléter
     return re.sub(r"\[\[(.+?)\]\]", r'<mark class="todo">\1</mark>', s)
@@ -85,14 +85,14 @@ html[lang=en] .L-fr,html:not([lang=en]) .L-en,html[lang=en] .t-fr,html:not([lang
 <div lang="fr" class="L-fr">
 <h1>{title}</h1>
 <p class="maj">Dernière mise à jour : {maj}</p>
-<div class="sim"><strong>Simulation.</strong> Ce texte est un modèle rédigé à partir des informations connues (micro-entreprise, offres et prix du catalogue). Les éléments <mark class="todo">surlignés</mark> sont à compléter. À faire relire par un juriste avant toute mise en ligne.</div>
+<div class="sim"><strong>Simulation.</strong> Version de l'aperçu, identique au site de production. Faire relire les CGV par un juriste.</div>
 {toc}
 {body}
 </div>
 <div lang="en" class="L-en">
 <h1>{title_en}</h1>
 <p class="maj">Last updated: {maj_en}</p>
-<div class="sim"><strong>Simulation.</strong> This text is a template based on known information (micro-enterprise, offers and prices from the catalogue). <mark class="todo">Highlighted</mark> items are to be completed. To be reviewed by a lawyer before going live. This English version is a translation provided for convenience: in case of discrepancy, the French version prevails.</div>
+<div class="sim"><strong>Simulation.</strong> Preview version, identical to the production website. Terms to be reviewed by a lawyer. This English version is a translation provided for convenience: in case of discrepancy, the French version prevails.</div>
 {toc_en}
 {body_en}
 </div>
@@ -116,7 +116,7 @@ if(document.readyState==='complete')jump();else addEventListener('load',function
 """
 
 PAGES = [("mentions-legales", "Mentions légales", "Legal notice"), ("confidentialite", "Politique de confidentialité", "Privacy policy"), ("cgv", "Conditions générales de vente", "Terms and conditions of sale")]
-MAJ_EN = "9 December 2026"
+MAJ_EN = "12 December 2026"
 
 def mktoc(body, label):
     heads = re.findall(r'<h2 id="([^"]+)">(.+?)</h2>', body)

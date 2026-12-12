@@ -1,6 +1,6 @@
 # Suivi de projet
 
-Mis à jour le 11/12/2026.
+Mis à jour le 12/12/2026.
 
 ## Décisions validées
 
@@ -25,6 +25,7 @@ Mis à jour le 11/12/2026.
 | 09/12/2026 | Langues et thème | Site en français + version anglaise (sélecteur FR/EN) et mode sombre. Espagnol abandonné ; basque seulement si Robin le parle. Stratégie locale d'abord (BAB, Pays basque) ; Europe à distance acceptée au cas par cas, non affichée. Sur le vrai site : pages /en/ distinctes pour le référencement. |
 | 11/12/2026 | Forme juridique | Robin exerce en entreprise individuelle (EI) relevant du régime fiscal et social de la micro-entreprise. La micro-entreprise est un régime, pas une forme juridique : écrire « entrepreneur individuel (EI) » (obligatoire) et préciser le régime à part. |
 | 11/12/2026 | Site de production | Le site est livré en HTML/CSS/JS statiques (02-website/site/), sans Astro, pour rester modifiable à la main. Formulaire : fonction Netlify existante (SMTP OVH), reCAPTCHA retiré au profit d'un champ piège et d'un délai minimal. Polices hébergées sur le site. |
+| 12/12/2026 | Pages légales finalisées | Siège affiché : Anglet (64600), sans adresse personnelle. Immatriculation RNE. APE 62.01Z (à confirmer sur l'avis Insee). Hébergeur Netlify, contact support@netlify.com. Messagerie OVHcloud (UE). Facturation : Abby, offre gratuite, plateforme agréée de facturation électronique. Aucun cookie ni mesure d'audience. Barème d'annulation des ateliers validé. Pas d'assurance RC Pro : non obligatoire pour l'activité, aucune mention. Pas de clause d'attribution de compétence (nulle face à des clients non commerçants). |
 
 ## Avancement
 
@@ -45,7 +46,6 @@ Mis à jour le 11/12/2026.
 
 - Nom du dépôt GitHub créé, pour y pousser ce travail.
 - Ville affichée au Pays basque (fiche Google, données structurées).
-- SIRET, adresse de domiciliation et code APE (mentions légales, CGV). Forme juridique connue : entreprise individuelle (EI) au régime de la micro-entreprise.
 - Réalisations et témoignages utilisables, avec l'accord des clients.
 - Nombre de clients en maintenance à 49 € et à 119 €, et choix de migration.
 - Expérience réelle en IA et automatisation, et outils maîtrisés.

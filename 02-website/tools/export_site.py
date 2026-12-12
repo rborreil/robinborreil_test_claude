@@ -200,8 +200,8 @@ def export_legal():
         s = re.sub(r'<link rel="preconnect"[^>]*>\n<link href="https://fonts.googleapis.com[^>]*>\n', "", s)
         s = s.replace('<meta name="robots" content="noindex">\n', "")
         s = re.sub(r'<div class="note">.*?</div>\n', "", s, count=1, flags=re.S)
-        s = re.sub(r'<div class="sim"><strong>Simulation\.</strong> Ce texte.*?</div>\n', "", s, flags=re.S)
-        s = re.sub(r'<div class="sim"><strong>Simulation\.</strong> This text.*?</div>\n',
+        s = re.sub(r'<div class="sim"><strong>Simulation\.</strong> (?:Ce texte|Version).*?</div>\n', "", s, flags=re.S)
+        s = re.sub(r'<div class="sim"><strong>Simulation\.</strong> (?:This text|Preview).*?</div>\n',
                    '<p class="lead-note">This English version is a translation provided for convenience. In case of discrepancy, the French version prevails.</p>\n', s, flags=re.S)
         js = re.findall(r"<script>(.*?)</script>", s, re.S)
         if len(js) != 2:

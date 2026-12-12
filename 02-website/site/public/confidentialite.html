@@ -19,12 +19,12 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';docume
 <main class="wrap">
 <div lang="fr" class="L-fr">
 <h1>Politique de confidentialité</h1>
-<p class="maj">Dernière mise à jour : 9 décembre 2026</p>
+<p class="maj">Dernière mise à jour : 12 décembre 2026</p>
 <nav class="toc" aria-label="Sommaire"><strong>Sommaire</strong><ol><li><a href="#responsable">Qui est responsable de vos données ?</a></li><li><a href="#donnees">Quelles données, pour quoi faire ?</a></li><li><a href="#destinataires">Qui y a accès ?</a></li><li><a href="#durees">Combien de temps sont-elles gardées ?</a></li><li><a href="#cookies">Cookies et stockage dans votre navigateur</a></li><li><a href="#droits">Vos droits</a></li><li><a href="#securite">Sécurité</a></li><li><a href="#clients">Données que vous nous confiez en tant que client</a></li><li><a href="#modif">Modifications</a></li></ol></nav>
 <p>Cette page explique, simplement, quelles données sont collectées sur robinborreil.fr et lors de nos échanges, pourquoi, combien de temps elles sont gardées et comment exercer vos droits. Elle s'applique au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.</p>
 
 <h2 id="responsable">1. Qui est responsable de vos données ?</h2>
-<p>Robin Borreil, entrepreneur individuel (EI), <mark class="todo">adresse de domiciliation</mark>. Contact pour toute question sur vos données : <a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a>. Compte tenu de la taille de l'activité, aucun délégué à la protection des données n'a été désigné.</p>
+<p>Robin Borreil, entrepreneur individuel (EI), Anglet (64600). Contact pour toute question sur vos données : <a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a>. Compte tenu de la taille de l'activité, aucun délégué à la protection des données n'a été désigné.</p>
 
 <h2 id="donnees">2. Quelles données, pour quoi faire ?</h2>
 <div class="tbl"><table>
@@ -33,7 +33,7 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';docume
 <tr><td>Échanges par e-mail ou téléphone</td><td>Coordonnées, contenu des messages</td><td>Répondre à vos questions</td><td>Intérêt légitime à répondre aux demandes</td></tr>
 <tr><td>Devis, contrat, abonnement</td><td>Identité, coordonnées, entreprise, éléments du projet</td><td>Exécuter la prestation, assurer le suivi</td><td>Exécution du contrat</td></tr>
 <tr><td>Facturation et comptabilité</td><td>Identité, coordonnées de facturation, montants</td><td>Émettre les factures, tenir la comptabilité</td><td>Obligation légale</td></tr>
-<tr><td>Fréquentation du site</td><td>Statistiques anonymes (pages vues, provenance, type d'appareil), sans cookie</td><td>Améliorer le site</td><td>Intérêt légitime</td></tr>
+<tr><td>Visite du site</td><td>Journaux techniques de l'hébergeur (adresse IP, page demandée, date et heure)</td><td>Faire fonctionner et sécuriser le site</td><td>Intérêt légitime</td></tr>
 </table></div>
 <p>Vos données ne sont jamais vendues, ni utilisées pour de la publicité. Aucune lettre d'information n'est envoyée sans votre accord explicite.</p>
 
@@ -42,9 +42,8 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';docume
 <div class="tbl"><table>
 <tr><th>Prestataire</th><th>Rôle</th><th>Localisation</th></tr>
 <tr><td>Netlify, Inc.</td><td>Hébergement du site, transmission du formulaire de rappel par e-mail</td><td>États-Unis : transfert encadré par le cadre de protection des données UE–États-Unis (Data Privacy Framework), auquel Netlify est certifié</td></tr>
-<tr><td>OVHcloud</td><td>Messagerie professionnelle, réception des demandes envoyées par le site</td><td>Union européenne <mark class="todo">à confirmer</mark></td></tr>
-<tr><td>Plausible Analytics</td><td>Mesure d'audience sans cookie</td><td>Union européenne</td></tr>
-<tr><td><mark class="todo">logiciel de facturation (ex. Abby, Freebe, Indy)</mark></td><td>Devis et factures</td><td><mark class="todo">à compléter</mark></td></tr>
+<tr><td>OVHcloud</td><td>Messagerie professionnelle, réception des demandes envoyées par le site</td><td>Union européenne</td></tr>
+<tr><td>Abby</td><td>Devis et factures (plateforme agréée de facturation électronique)</td><td>France</td></tr>
 </table></div>
 <p>Les polices de caractères sont hébergées directement sur le site : votre navigateur ne se connecte à aucun service tiers pour les afficher.</p>
 
@@ -54,16 +53,13 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';docume
 <tr><td>Demande de rappel sans suite</td><td>3 ans après le dernier contact de votre part</td></tr>
 <tr><td>Données des clients</td><td>Durée de la relation commerciale, puis 3 ans</td></tr>
 <tr><td>Factures et pièces comptables</td><td>10 ans (obligation du Code de commerce)</td></tr>
-<tr><td>Statistiques de fréquentation</td><td>Anonymes, sans limite</td></tr>
+<tr><td>Journaux techniques de l'hébergeur</td><td>Selon la politique de conservation de Netlify</td></tr>
 </table></div>
 
 <h2 id="cookies">5. Cookies et stockage dans votre navigateur</h2>
-<p>Le site n'utilise <strong>aucun cookie publicitaire ni de réseau social</strong>, et donc aucun bandeau de consentement n'est nécessaire.</p>
-<ul>
-<li><strong>Mesure d'audience</strong> : Plausible fonctionne sans cookie et sans collecter de donnée permettant de vous identifier. <mark class="todo">Vérifier, à la mise en place, que la configuration retenue respecte les conditions d'exemption de consentement de la CNIL.</mark></li>
-<li><strong>Vos préférences d'affichage</strong> : si vous choisissez le mode sombre ou la langue anglaise, ce choix est enregistré dans votre navigateur (stockage local) pour être conservé d'une page à l'autre. Il n'est jamais transmis. Vous pouvez l'effacer à tout moment depuis les réglages de votre navigateur.</li>
-</ul>
-
+<p>Le site ne dépose <strong>aucun cookie</strong> et n'utilise aucun outil de mesure d'audience, de publicité ou de réseau social. Aucun bandeau de consentement n'est donc nécessaire.</p>
+<p>Une seule information est enregistrée dans votre navigateur (stockage local), et seulement si vous le demandez : votre choix d'affichage, mode sombre ou langue anglaise, pour le conserver d'une page à l'autre. Il n'est jamais transmis. Ce stockage sert uniquement le service que vous demandez ; la loi le dispense de consentement (article 82 de la loi Informatique et Libertés). Vous pouvez l'effacer à tout moment depuis les réglages de votre navigateur.</p>
+<p>Si un outil de mesure d'audience est ajouté un jour, il sera choisi parmi ceux que la CNIL dispense de consentement, et cette page sera mise à jour.</p>
 <h2 id="droits">6. Vos droits</h2>
 <p>Vous pouvez à tout moment demander l'accès à vos données, leur rectification, leur effacement, la limitation du traitement, leur portabilité, ou vous opposer à leur traitement. Écrivez simplement à <a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a> : une réponse vous est apportée sous un mois au plus. Une pièce d'identité peut être demandée en cas de doute sur votre identité.</p>
 <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>
@@ -80,13 +76,13 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';docume
 </div>
 <div lang="en" class="L-en">
 <h1>Privacy policy</h1>
-<p class="maj">Last updated: 9 December 2026</p>
+<p class="maj">Last updated: 12 December 2026</p>
 <p class="lead-note">This English version is a translation provided for convenience. In case of discrepancy, the French version prevails.</p>
 <nav class="toc" aria-label="Contents"><strong>Contents</strong><ol><li><a href="#en-responsable">Who is responsible for your data?</a></li><li><a href="#en-donnees">What data, and what for?</a></li><li><a href="#en-destinataires">Who has access?</a></li><li><a href="#en-durees">How long is it kept?</a></li><li><a href="#en-cookies">Cookies and browser storage</a></li><li><a href="#en-droits">Your rights</a></li><li><a href="#en-securite">Security</a></li><li><a href="#en-clients">Data you entrust to us as a client</a></li><li><a href="#en-modif">Changes</a></li></ol></nav>
 <p>This page explains, in plain words, what data is collected on robinborreil.fr and in our exchanges, why, how long it is kept and how to exercise your rights. It applies the General Data Protection Regulation (GDPR) and the French Data Protection Act.</p>
 
 <h2 id="en-responsable">1. Who is responsible for your data?</h2>
-<p>Robin Borreil, sole trader (EI), <mark class="todo">business address</mark>. Contact for any question about your data: <a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a>. Given the size of the business, no data protection officer has been appointed.</p>
+<p>Robin Borreil, sole trader (EI), Anglet (64600). Contact for any question about your data: <a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a>. Given the size of the business, no data protection officer has been appointed.</p>
 
 <h2 id="en-donnees">2. What data, and what for?</h2>
 <div class="tbl"><table>
@@ -95,7 +91,7 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';docume
 <tr><td>Email or phone exchanges</td><td>Contact details, message content</td><td>Answering your questions</td><td>Legitimate interest in answering requests</td></tr>
 <tr><td>Quote, contract, subscription</td><td>Identity, contact details, business, project details</td><td>Delivering the service, follow-up</td><td>Performance of the contract</td></tr>
 <tr><td>Invoicing and accounting</td><td>Identity, billing details, amounts</td><td>Issuing invoices, keeping accounts</td><td>Legal obligation</td></tr>
-<tr><td>Website traffic</td><td>Anonymous statistics (pages viewed, referrer, device type), no cookies</td><td>Improving the website</td><td>Legitimate interest</td></tr>
+<tr><td>Visiting the website</td><td>Hosting provider's technical logs (IP address, page requested, date and time)</td><td>Running and securing the website</td><td>Legitimate interest</td></tr>
 </table></div>
 <p>Your data is never sold or used for advertising. No newsletter is sent without your explicit consent.</p>
 
@@ -104,9 +100,8 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';docume
 <div class="tbl"><table>
 <tr><th>Provider</th><th>Role</th><th>Location</th></tr>
 <tr><td>Netlify, Inc.</td><td>Website hosting, forwarding the call-back form by email</td><td>United States: transfer covered by the EU–US Data Privacy Framework, under which Netlify is certified</td></tr>
-<tr><td>OVHcloud</td><td>Business email, receiving requests sent from the website</td><td>European Union <mark class="todo">to confirm</mark></td></tr>
-<tr><td>Plausible Analytics</td><td>Cookie-free audience measurement</td><td>European Union</td></tr>
-<tr><td><mark class="todo">invoicing software (e.g. Abby, Freebe, Indy)</mark></td><td>Quotes and invoices</td><td><mark class="todo">to complete</mark></td></tr>
+<tr><td>OVHcloud</td><td>Business email, receiving requests sent from the website</td><td>European Union</td></tr>
+<tr><td>Abby</td><td>Quotes and invoices (approved e-invoicing platform)</td><td>France</td></tr>
 </table></div>
 <p>Typefaces are served from the website itself: your browser does not connect to any third-party service to display them.</p>
 
@@ -116,16 +111,13 @@ if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';docume
 <tr><td>Call-back request with no follow-up</td><td>3 years after your last contact</td></tr>
 <tr><td>Client data</td><td>Length of the business relationship, then 3 years</td></tr>
 <tr><td>Invoices and accounting records</td><td>10 years (French Commercial Code)</td></tr>
-<tr><td>Traffic statistics</td><td>Anonymous, no limit</td></tr>
+<tr><td>Hosting provider's technical logs</td><td>According to Netlify's retention policy</td></tr>
 </table></div>
 
 <h2 id="en-cookies">5. Cookies and browser storage</h2>
-<p>The website uses <strong>no advertising or social media cookies</strong>, so no consent banner is needed.</p>
-<ul>
-<li><strong>Audience measurement</strong>: Plausible works without cookies and collects no data that can identify you. <mark class="todo">Check, when set up, that the chosen configuration meets the CNIL's conditions for consent exemption.</mark></li>
-<li><strong>Your display preferences</strong>: if you choose dark mode or English, this choice is saved in your browser (local storage) so it carries over from page to page. It is never sent anywhere. You can clear it at any time in your browser settings.</li>
-</ul>
-
+<p>The website sets <strong>no cookies</strong> and uses no audience measurement, advertising or social media tools. No consent banner is therefore needed.</p>
+<p>Only one item is saved in your browser (local storage), and only if you ask for it: your display choice, dark mode or English, so it carries over from page to page. It is never sent anywhere. This storage only serves the service you request; French law exempts it from consent (article 82 of the French Data Protection Act). You can clear it at any time in your browser settings.</p>
+<p>If an audience measurement tool is ever added, it will be one the CNIL exempts from consent, and this page will be updated.</p>
 <h2 id="en-droits">6. Your rights</h2>
 <p>You may at any time ask to access, correct or erase your data, restrict its processing, receive it in a portable format, or object to its processing. Simply write to <a href="mailto:contact@robinborreil.fr">contact@robinborreil.fr</a>: you will receive an answer within one month at most. Proof of identity may be requested if there is doubt about your identity.</p>
 <p>If, after contacting us, you believe your rights are not respected, you may lodge a complaint with the CNIL, the French data protection authority (<a href="https://www.cnil.fr" rel="noopener">cnil.fr</a>).</p>

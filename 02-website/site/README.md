@@ -37,7 +37,7 @@ public/                       tout ce qui est en ligne
    `RECAPTCHA_SECRET` ne sert plus : vous pouvez la supprimer.
 4. Pousser sur GitHub. Après la publication, faire le test du formulaire (plus bas).
 
-Avant la mise en ligne, compléter les zones surlignées en jaune des pages légales (voir « Pages légales »).
+Avant la mise en ligne, vérifier le code APE indiqué dans les mentions légales (62.01Z) sur votre avis de situation Insee.
 
 ## Modifier un texte de l'accueil
 
@@ -72,13 +72,9 @@ En haut de `css/site.css`, la ligne `:root{…}` contient les couleurs : `--ink`
 
 Chaque page contient le texte français puis le texte anglais (blocs `<div class="L-fr">` et `<div class="L-en">`). Modifier les deux.
 
-Les éléments à compléter sont surlignés : `<mark class="todo">…</mark>`. Pour les retrouver :
+Elles sont complètes au 12/12/2026 : siège à Anglet (sans adresse personnelle), RNE, APE 62.01Z, hébergeur Netlify, facturation avec Abby, aucun cookie. Faire relire les CGV par un juriste avant de les joindre aux devis.
 
-```bash
-grep -n 'mark class="todo"' public/*.html
-```
-
-Il faut au minimum : l'adresse de domiciliation, le code APE, le type d'immatriculation (RNE seul ou RNE et RCS), le téléphone de Netlify, l'assurance responsabilité civile professionnelle, le logiciel de facturation. Remplacer chaque `<mark class="todo">…</mark>` par le texte définitif, sans les balises. Faire relire les CGV par un juriste.
+Si une information change (adresse, outil de facturation, ajout d'un outil de mesure d'audience), modifier le texte français **et** le texte anglais de la page concernée, et la date « Dernière mise à jour / Last updated » en haut.
 
 ## Formulaire « Être rappelé »
 
