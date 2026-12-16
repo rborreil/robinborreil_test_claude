@@ -117,6 +117,12 @@ n.addEventListener('click',()=>t.scrollBy({left:step()}));
 t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();t.scrollBy({left:step()});}if(e.key==='ArrowLeft'){e.preventDefault();t.scrollBy({left:-step()});}});
 t.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
 }
+/* ---- Projets de démonstration : afficher / masquer ---- */
+{
+const b=document.querySelector('.more'),d=document.getElementById('demos');
+if(b&&d)b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));d.hidden=open;});
+}
+
 
 /* ---- Apparition des blocs au défilement ---- */
 (function(){
