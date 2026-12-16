@@ -79,7 +79,7 @@ Les ateliers intra-entreprise restent à 690 € la demi-journée et 1 190 € l
 ## Déplacements
 
 - Pays basque, dans un rayon d'environ 40 km : inclus.
-- Île-de-France, Bordeaux, Toulouse, Montpellier : transport et hébergement au réel, ou forfait annoncé sur le devis. On regroupe les rendez-vous.
+- Île-de-France, Bordeaux, Toulouse : transport et hébergement au réel, ou forfait annoncé sur le devis. On regroupe les rendez-vous.
 
 ## Ce qu'on ne vend pas
 

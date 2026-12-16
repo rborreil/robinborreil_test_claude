@@ -29,6 +29,7 @@ Mis à jour le 17/12/2026.
 | 12/12/2026 | RGPD du formulaire | Mention d'information sous le formulaire de rappel, avec lien vers la politique de confidentialité ; case reformulée en « J'ai pris connaissance… » (base légale : demande de la personne, pas le consentement). Registre des traitements tenu dans 06-operations/rgpd/, revue chaque décembre. |
 | 16/12/2026 | Espacement des sections | Espace entre sections porté à 128 px (ordinateur), 104 px (tablette), 80 px (mobile), réglable par la variable --gap de site.css. Appliqué au site, à la maquette apercu-F et à l'aperçu. |
 | 17/12/2026 | Réalisation Avenir En Héritage | Troisième client réel : association à La Rochelle, audit SEO, accessibilité et performances de son site (analyse Lighthouse). Carte ajoutée aux réalisations, illustrée par un visuel maison (style F, sans score) ; source : 01-branding/illustrations/avenir-en-heritage.html. La photo de groupe n'est pas utilisée. |
+| 17/12/2026 | Zone de déplacement | Montpellier retiré (trop loin). Déplacements : Pays basque, Île-de-France, Bordeaux et Toulouse ; à distance partout en France. Remplace la décision du 24/11/2026 sur ce point. |
 
 ## Avancement
 
