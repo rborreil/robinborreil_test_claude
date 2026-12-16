@@ -10,7 +10,7 @@ window.RB_EN = {
   "Illustration du paramétrage d'un assistant IA : instructions, réponses, réglages": "Illustration of an AI assistant set-up: instructions, replies, settings",
   "Indépendante · Bayonne": "Freelancer · Bayonne",
   "Boutique de vêtements en ligne": "Online clothing shop",
-  "Premiers réglages de ChatGPT adaptés à sa façon de travailler : instructions, préférences de réponse et quelques paramètres.": "First ChatGPT set-up tailored to how she works: instructions, response preferences and a few settings.",
+  "Réglages de ChatGPT adaptés à sa façon de travailler (instructions, préférences de réponse, paramètres), puis conseil régulier.": "ChatGPT set up to match how she works (instructions, response preferences, settings), followed by regular advice.",
   "Organisme de formation · Paris": "Training organisation · Paris",
   "Vitrine du restaurant La Canaillerie, à Anglet": "Shopfront of La Canaillerie restaurant in Anglet",
   "J'ai pris connaissance de l'utilisation de mes données, décrite ci-dessous.": "I have read how my data is used, as described below.",

@@ -11,7 +11,7 @@ Langue de travail : **français**.
 
 ## Règles non négociables
 
-- **Honnêteté** : aucun faux témoignage, chiffre, client, certification ou résultat. Les seuls clients réels sont Jeu Formation (site), La Canaillerie (transfert d'hébergement et reprise du dossier web, **pas** de site) Avenir En Héritage (audit SEO, accessibilité et performances, **pas** de site) et une indépendante de Bayonne qui gère une boutique de vêtements en ligne (premiers réglages de ChatGPT, client **anonymisé** à sa demande : ne jamais la nommer). Les autres réalisations sont des « projets de démonstration ». Toute démonstration fictive est signalée.
+- **Honnêteté** : aucun faux témoignage, chiffre, client, certification ou résultat. Les seuls clients réels sont Jeu Formation (site), La Canaillerie (transfert d'hébergement et reprise du dossier web, **pas** de site) Avenir En Héritage (audit SEO, accessibilité et performances, **pas** de site) et une indépendante de Bayonne qui gère une boutique de vêtements en ligne (réglages de ChatGPT puis conseil régulier, client **anonymisé** à sa demande : ne jamais la nommer). Les autres réalisations sont des « projets de démonstration ». Toute démonstration fictive est signalée.
 - **Prix** : toujours HT, avec « TVA non applicable, art. 293 B du CGI ». Ce sont des hypothèses de travail tant qu'ils ne sont pas marqués validés. Vérifier `03-commercial/offers/` avant toute diffusion.
 - **Secrets** : aucune clé ni identifiant dans le dépôt.
 - **Interne / client** : Markdown pour l'interne. Tout document destiné à un client est exporté (PDF, DOCX ou HTML) dans `exports/`.

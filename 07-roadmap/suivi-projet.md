@@ -30,7 +30,7 @@ Mis à jour le 17/12/2026.
 | 16/12/2026 | Espacement des sections | Espace entre sections porté à 128 px (ordinateur), 104 px (tablette), 80 px (mobile), réglable par la variable --gap de site.css. Appliqué au site, à la maquette apercu-F et à l'aperçu. |
 | 17/12/2026 | Réalisation Avenir En Héritage | Troisième client réel : association à La Rochelle, audit SEO, accessibilité et performances de son site (analyse Lighthouse). Carte ajoutée aux réalisations, illustrée par un visuel maison (style F, sans score) ; source : 01-branding/illustrations/avenir-en-heritage.html. La photo de groupe n'est pas utilisée. |
 | 17/12/2026 | Zone de déplacement | Montpellier retiré (trop loin). Déplacements : Pays basque, Île-de-France, Bordeaux et Toulouse ; à distance partout en France. Remplace la décision du 24/11/2026 sur ce point. |
-| 17/12/2026 | Réalisation IA anonymisée | Carte « Boutique de vêtements en ligne · Indépendante · Bayonne » : premiers réglages de ChatGPT (instructions, préférences de réponse, quelques paramètres). Cliente anonymisée pour le moment. Visuel maison : 01-branding/illustrations/ia-boutique-vetements.html. Les entrepreneurs individuels qui achètent pour leur activité sont des professionnels : pas d'offre aux particuliers pour l'instant. |
+| 17/12/2026 | Réalisation IA anonymisée | Carte « Boutique de vêtements en ligne · Indépendante · Bayonne » : réglages de ChatGPT (instructions, préférences de réponse, paramètres), puis conseil régulier. Cliente anonymisée pour le moment. Visuel maison : 01-branding/illustrations/ia-boutique-vetements.html. Les entrepreneurs individuels qui achètent pour leur activité sont des professionnels : pas d'offre aux particuliers pour l'instant. |
 
 ## Avancement
 
