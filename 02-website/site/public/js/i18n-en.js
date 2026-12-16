@@ -7,6 +7,7 @@ window.RB_EN = {
   "Association · La Rochelle": "Non-profit · La Rochelle",
   "Audit SEO, accessibilité et performances du site, à partir d'une analyse Lighthouse.": "SEO, accessibility and performance audit of the website, based on a Lighthouse analysis.",
   "Des clients accompagnés, et des projets de démonstration réalisés pour montrer concrètement ce que je sais faire.": "Client projects, plus demonstration projects built to show concretely what I can do.",
+  "Organisme de formation · Paris": "Training organisation · Paris",
   "Vitrine du restaurant La Canaillerie, à Anglet": "Shopfront of La Canaillerie restaurant in Anglet",
   "J'ai pris connaissance de l'utilisation de mes données, décrite ci-dessous.": "I have read how my data is used, as described below.",
   "Vos données servent uniquement à vous rappeler au sujet de votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection, et sont conservées 3 ans au plus. Pour en savoir plus et exercer vos droits :": "Your data is used only to call you back about your request. It is never sold or used for marketing, and is kept for 3 years at most. To learn more and exercise your rights:",
