@@ -34,7 +34,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Onest',sys
 .btn svg{flex:none}
 .btn-ghost{background:var(--paper);color:var(--ink)!important}
 .btn-light{background:var(--paper);color:var(--ink)!important;border-color:var(--paper)}
-.section{padding-block:96px}
+.section{--gap:128px;padding-block:calc(var(--gap) / 2)}
+#situations{padding-top:96px}#faq{padding-bottom:96px}
 /* en-tête */
 .rb header{position:sticky;top:0;z-index:10;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
 .rb header.scrolled{border-bottom-color:var(--line)}
@@ -173,7 +174,7 @@ body.lock{overflow:hidden}
 @media (min-width:1081px){.drawer{display:none!important}}
 @media (max-width:1080px){
   .nav{display:none}.burger{display:inline-flex}
-  .section{padding-block:72px}
+  .section{--gap:104px}#situations{padding-top:72px}#faq{padding-bottom:80px}
   .hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:32px}
   .stage{min-height:500px}
   .chat,.faqw{grid-template-columns:minmax(0,1fr);gap:28px}
@@ -190,7 +191,7 @@ body.lock{overflow:hidden}
   .stage{min-height:460px;border-radius:22px}.phone{width:232px;height:440px}.notif{left:12px;top:24px;width:220px}.sticker{width:92px;height:92px;font-size:10.5px;right:12px;top:auto;bottom:70px}
   .zone{flex-direction:column;align-items:flex-start;padding:16px 18px}
   .marquee{margin-top:48px;padding:16px 0}.marquee .tr{font-size:19px;gap:28px}.marquee .tr span::after{margin-left:28px;width:9px;height:9px}
-  .section{padding-block:56px}
+  .section{--gap:80px}#situations{padding-top:56px}#faq{padding-bottom:64px}
   .b{max-width:90%;font-size:17px}
   .bento{grid-template-columns:minmax(0,1fr);gap:12px}.t1,.t2,.t3,.t4{grid-column:auto}.tile{min-height:0;padding:24px}
   .list .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 20px}.list .r p{grid-column:1 / -1;grid-row:2;font-size:15px}
@@ -359,7 +360,7 @@ var q=new URLSearchParams(location.search).get('lang');window.__rbLang=(q||l)===
 </div>
 </section>
 
-<section class="wrap section" id="offres" style="padding-top: 0">
+<section class="wrap section" id="offres">
 <h2 class="display h2">Quatre offres, des prix fixes, des limites écrites.</h2>
 <p class="muted" style="margin-top: 14px">Prix HT, TVA non applicable (art. 293 B du CGI).</p>
 <div class="bento">
@@ -376,7 +377,7 @@ var q=new URLSearchParams(location.search).get('lang');window.__rbLang=(q||l)===
 </div>
 </section>
 
-<section class="wrap section" id="methode" style="padding-top: 0">
+<section class="wrap section" id="methode">
 <h2 class="display h2">Comment ça se passe.</h2>
 <ol class="steps">
 <li><span class="n">1</span><h3 class="h3">Un appel, puis une visite</h3><p class="muted">15 minutes au téléphone pour faire le point. Si ça vaut le coup, 45 minutes ensemble pour regarder votre fiche Google, votre site et votre façon de travailler. Gratuit.</p></li>
@@ -385,7 +386,7 @@ var q=new URLSearchParams(location.search).get('lang');window.__rbLang=(q||l)===
 </ol>
 </section>
 
-<section class="wrap section" id="realisations" style="padding-top: 0">
+<section class="wrap section" id="realisations">
 <div class="rhead">
 <div><h2 class="display h2">Réalisations et projets.</h2><p class="muted" style="margin-top: 12px; max-width: 640px">Deux clients accompagnés, et des projets de démonstration réalisés pour montrer concrètement ce que je sais faire.</p></div>
 <div class="ctrl"><button type="button" class="cbtn" id="cprev" aria-label="Projets précédents"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4L6 9l5 5"/></svg></button><button type="button" class="cbtn" id="cnext" aria-label="Projets suivants"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l5 5-5 5"/></svg></button></div>
@@ -403,7 +404,7 @@ var q=new URLSearchParams(location.search).get('lang');window.__rbLang=(q||l)===
 </div>
 </section>
 
-<section class="wrap section" id="a-propos" style="padding-top: 0">
+<section class="wrap section" id="a-propos">
 <div class="about">
 <div class="avatar"><img src="img/robin.webp" alt="Robin Borreil" width="440" height="440"></div>
 <div>
@@ -415,7 +416,7 @@ var q=new URLSearchParams(location.search).get('lang');window.__rbLang=(q||l)===
 </div>
 </section>
 
-<section class="wrap section" id="faq" style="padding-top: 0">
+<section class="wrap section" id="faq">
 <div class="faqw">
 <h2 class="display h2">Questions fréquentes.</h2>
 <div class="faq">
