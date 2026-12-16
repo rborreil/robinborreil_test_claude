@@ -3,6 +3,10 @@
    Si vous modifiez un texte français dans index.html, modifiez aussi sa clé ici,
    sinon ce texte restera en français dans la version anglaise. Voir README.md. */
 window.RB_EN = {
+  "Soirée interculturelle de l'association Avenir En Héritage, à La Rochelle": "Intercultural evening held by the Avenir En Héritage association in La Rochelle",
+  "Association · La Rochelle": "Non-profit · La Rochelle",
+  "Audit SEO, accessibilité et performances du site, à partir d'une analyse Lighthouse.": "SEO, accessibility and performance audit of the website, based on a Lighthouse analysis.",
+  "Des clients accompagnés, et des projets de démonstration réalisés pour montrer concrètement ce que je sais faire.": "Client projects, plus demonstration projects built to show concretely what I can do.",
   "Vitrine du restaurant La Canaillerie, à Anglet": "Shopfront of La Canaillerie restaurant in Anglet",
   "J'ai pris connaissance de l'utilisation de mes données, décrite ci-dessous.": "I have read how my data is used, as described below.",
   "Vos données servent uniquement à vous rappeler au sujet de votre demande. Elles ne sont ni revendues, ni utilisées pour de la prospection, et sont conservées 3 ans au plus. Pour en savoir plus et exercer vos droits :": "Your data is used only to call you back about your request. It is never sold or used for marketing, and is kept for 3 years at most. To learn more and exercise your rights:",

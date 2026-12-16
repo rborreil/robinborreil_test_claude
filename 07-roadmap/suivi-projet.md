@@ -1,6 +1,6 @@
 # Suivi de projet
 
-Mis à jour le 12/12/2026.
+Mis à jour le 17/12/2026.
 
 ## Décisions validées
 
@@ -27,6 +27,8 @@ Mis à jour le 12/12/2026.
 | 11/12/2026 | Site de production | Le site est livré en HTML/CSS/JS statiques (02-website/site/), sans Astro, pour rester modifiable à la main. Formulaire : fonction Netlify existante (SMTP OVH), reCAPTCHA retiré au profit d'un champ piège et d'un délai minimal. Polices hébergées sur le site. |
 | 12/12/2026 | Pages légales finalisées | Siège affiché : Anglet (64600), sans adresse personnelle. Immatriculation RNE. APE 62.01Z (à confirmer sur l'avis Insee). Hébergeur Netlify, contact support@netlify.com. Messagerie OVHcloud (UE). Facturation : Abby, offre gratuite, plateforme agréée de facturation électronique. Aucun cookie ni mesure d'audience. Barème d'annulation des ateliers validé. Pas d'assurance RC Pro : non obligatoire pour l'activité, aucune mention. Pas de clause d'attribution de compétence (nulle face à des clients non commerçants). |
 | 12/12/2026 | RGPD du formulaire | Mention d'information sous le formulaire de rappel, avec lien vers la politique de confidentialité ; case reformulée en « J'ai pris connaissance… » (base légale : demande de la personne, pas le consentement). Registre des traitements tenu dans 06-operations/rgpd/, revue chaque décembre. |
+| 16/12/2026 | Espacement des sections | Espace entre sections porté à 128 px (ordinateur), 104 px (tablette), 80 px (mobile), réglable par la variable --gap de site.css. Appliqué au site, à la maquette apercu-F et à l'aperçu. |
+| 17/12/2026 | Réalisation Avenir En Héritage | Troisième client réel : association à La Rochelle, audit SEO, accessibilité et performances de son site (analyse Lighthouse). Carte ajoutée aux réalisations avec une photo de soirée de l'association (accord de l'association à obtenir pour la photo). |
 
 ## Avancement
 
