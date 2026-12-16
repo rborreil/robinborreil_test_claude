@@ -3,7 +3,7 @@
    Si vous modifiez un texte français dans index.html, modifiez aussi sa clé ici,
    sinon ce texte restera en français dans la version anglaise. Voir README.md. */
 window.RB_EN = {
-  "Soirée interculturelle de l'association Avenir En Héritage, à La Rochelle": "Intercultural evening held by the Avenir En Héritage association in La Rochelle",
+  "Illustration de l'audit du site Avenir En Héritage : SEO, accessibilité, performances": "Illustration of the Avenir En Héritage website audit: SEO, accessibility, performance",
   "Association · La Rochelle": "Non-profit · La Rochelle",
   "Audit SEO, accessibilité et performances du site, à partir d'une analyse Lighthouse.": "SEO, accessibility and performance audit of the website, based on a Lighthouse analysis.",
   "Des clients accompagnés, et des projets de démonstration réalisés pour montrer concrètement ce que je sais faire.": "Client projects, plus demonstration projects built to show concretely what I can do.",

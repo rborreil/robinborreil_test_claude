@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:U;font-weight:600;src:url('../../02-website/site/public/fonts/unbounded-latin-600-normal.woff2')}
+@font-face{font-family:U;font-weight:700;src:url('../../02-website/site/public/fonts/unbounded-latin-700-normal.woff2')}
+@font-face{font-family:O;font-weight:400;src:url('../../02-website/site/public/fonts/onest-latin-400-normal.woff2')}
+@font-face{font-family:O;font-weight:600;src:url('../../02-website/site/public/fonts/onest-latin-600-normal.woff2')}
+*{box-sizing:border-box;margin:0}
+body{width:960px;height:600px;background:#CDBDFF;font-family:O;color:#111114;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%}
+.card{position:absolute;left:64px;top:52px;width:832px;height:496px;background:#fff;border-radius:32px;box-shadow:0 30px 60px rgba(17,17,20,.18);padding:38px 44px}
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:30px}.bar i{width:12px;height:12px;border-radius:50%;background:#E6E6EA;display:block}
+.url{margin-left:14px;flex:1;height:40px;border-radius:999px;background:#F4F4F1;display:flex;align-items:center;padding:0 18px;font-size:19px;color:#5A5A66;gap:8px}
+.pill{display:inline-block;background:#111114;color:#fff;font:600 18px O;padding:8px 16px;border-radius:999px;margin-bottom:12px}
+h1{font:700 48px/1.05 U;letter-spacing:-.02em;margin-bottom:30px}
+.rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.r{border-radius:24px;padding:26px 24px;height:196px;display:flex;flex-direction:column;justify-content:space-between}
+.r svg{width:56px;height:56px}
+.r b{font:600 21px U;letter-spacing:-.01em}
+.r span{font-size:15px;line-height:1.35;color:#33333D}
+.a{background:#FF5A1F}.a span{color:#111114}.b{background:#BDEFD3}.c{background:#111114;color:#fff}.c span{color:#D2D2DA}
+</style></head><body>
+<div class="blob" style="width:260px;height:260px;background:#BDEFD3;right:-70px;top:-80px"></div>
+<div class="blob" style="width:180px;height:180px;background:#FF5A1F;left:-60px;bottom:-70px"></div>
+<div class="card">
+ <div class="bar"><i></i><i></i><i></i><div class="url"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#5A5A66" stroke-width="1.6"><rect x="3" y="6" width="8" height="6" rx="1.5"/><path d="M5 6V4.5a2 2 0 0 1 4 0V6"/></svg>avenirenheritage.com</div></div>
+ <span class="pill">Audit du site</span>
+ <h1>Avenir En Héritage</h1>
+ <div class="rows">
+  <div class="r a"><svg viewBox="0 0 38 38" fill="none" stroke="#111114" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="16" r="10"/><path d="M24 24l9 9"/></svg><b>SEO</b></div>
+  <div class="r b"><svg viewBox="0 0 38 38" fill="none" stroke="#111114" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="7" r="3.5"/><path d="M6 14l13 3 13-3M19 17v7l-6 10M19 24l6 10"/></svg><b>Accessibilité</b></div>
+  <div class="r c"><svg viewBox="0 0 38 38" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><path d="M5 27a14 14 0 1 1 28 0"/><path d="M19 27l7-9"/></svg><b>Performances</b></div>
+ </div>
+</div></body></html>
