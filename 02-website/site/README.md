@@ -89,3 +89,8 @@ Ouvrir `public/index.html` dans un navigateur suffit pour vérifier l'affichage 
 ## Sauvegarde et retour en arrière
 
 Chaque modification est conservée par Git. Pour revenir à une version précédente : dans Netlify, **Deploys**, choisir une ancienne publication et cliquer **Publish deploy**.
+
+## Partage et données structurées
+
+- Image d'aperçu des liens (WhatsApp, LinkedIn…) : `public/img/og-image.jpg` (1200 × 630). Source : `01-branding/illustrations/og-image.html`, à rendre avec Playwright si le texte change.
+- Données structurées : bloc `application/ld+json` dans `public/index.html`. **Quand la fiche Google sera créée**, ajouter son lien (et celui de Bing Places) dans un champ `"sameAs": ["https://…"]`.
