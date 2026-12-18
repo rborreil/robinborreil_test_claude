@@ -97,7 +97,7 @@ Rappels pour ces missions (repris des CGV, article 14) : instructions écrites d
 | --- | --- | --- | --- |
 | Netlify, Inc. | Hébergement, formulaire | DPA de Netlify (intégré à ses conditions) : à télécharger et archiver | |
 | OVHcloud | Messagerie | Annexe « traitement de données » des conditions OVHcloud : à archiver | |
-| Calendly, LLC | Réservation de l'appel de 15 min | DPA de Calendly (calendly.com/dpa), intégré à ses conditions : à télécharger et archiver | |
+| Calendly, LLC | Réservation de l'appel de 15 min | DPA de Calendly, version du 01/06/2026, intégré à ses conditions : fiche `dpa/calendly.md` | 18/12/2026 |
 | Abby | Devis, factures | Conditions générales d'Abby (section données) : à archiver | |
 | Gestionnaire de mots de passe | Accès clients | Conditions de l'éditeur choisi | |
 
