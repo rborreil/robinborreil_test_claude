@@ -19,8 +19,8 @@ Ce registre est exigé par l'article 30 du RGPD. Il est interne : on ne le publi
 | Données | Prénom et nom, e-mail, téléphone (facultatif), entreprise et commune, réponses aux 5 questions, échanges ultérieurs |
 | Source | Formulaire « Être rappelé » du site, téléphone, e-mail, rencontres |
 | Destinataires | Robin Borreil uniquement |
-| Sous-traitants | Netlify (transmission du formulaire), OVHcloud (messagerie) |
-| Transferts hors UE | Netlify, Inc. (États-Unis) : cadre UE–États-Unis de protection des données (Data Privacy Framework) |
+| Sous-traitants | Netlify (transmission du formulaire), OVHcloud (messagerie), Calendly (réservation de l'appel, si la personne choisit ce lien) |
+| Transferts hors UE | Netlify, Inc. et Calendly, LLC (États-Unis) : cadre UE–États-Unis de protection des données (Data Privacy Framework) |
 | Durée de conservation | 3 ans après le dernier contact de la personne, puis suppression |
 | Sécurité | HTTPS, aucun stockage sur le site, boîte mail protégée par mot de passe unique et double authentification |
 
@@ -97,6 +97,7 @@ Rappels pour ces missions (repris des CGV, article 14) : instructions écrites d
 | --- | --- | --- | --- |
 | Netlify, Inc. | Hébergement, formulaire | DPA de Netlify (intégré à ses conditions) : à télécharger et archiver | |
 | OVHcloud | Messagerie | Annexe « traitement de données » des conditions OVHcloud : à archiver | |
+| Calendly, LLC | Réservation de l'appel de 15 min | DPA de Calendly (calendly.com/dpa), intégré à ses conditions : à télécharger et archiver | |
 | Abby | Devis, factures | Conditions générales d'Abby (section données) : à archiver | |
 | Gestionnaire de mots de passe | Accès clients | Conditions de l'éditeur choisi | |
 

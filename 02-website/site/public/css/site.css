@@ -275,3 +275,4 @@ html,body{transition:background-color .25s ease,color .25s ease}
 @media (max-width:1080px){.demos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.demos{gap:12px}.demos .case{padding:10px;border-radius:18px;gap:8px}.demos .case .h3{font-size:16px}.demos .case .go{font-size:13px}.demos .badge{font-size:11px}.demos .case .k{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.more svg{transition:none}}
+.cal{margin-top:12px;font-size:15px}.cal a{font-weight:600;text-decoration:underline;text-underline-offset:3px}

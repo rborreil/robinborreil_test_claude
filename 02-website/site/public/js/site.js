@@ -85,6 +85,9 @@ function send(){
       st.classList.toggle('ok',res.ok);
       st.textContent=res.ok?'Votre demande est bien envoyée. Je vous appelle sous 48 h ouvrées pour un premier échange de 15 minutes.'
         :'L\'envoi n\'a pas fonctionné. Appelez-moi au 07 77 89 01 03 ou écrivez à contact@robinborreil.fr.';
+      if(res.ok&&!document.getElementById('cal')){const p=document.createElement('p');p.id='cal';p.className='cal';
+        p.innerHTML='Vous préférez choisir votre créneau ? <a href="https://calendly.com/robin-borreil-web/15min" target="_blank" rel="noopener">Réservez directement</a>';
+        st.after(p);}
     });
 }
 function reco(){

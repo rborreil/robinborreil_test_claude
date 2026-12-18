@@ -1,6 +1,6 @@
 # Suivi de projet
 
-Mis à jour le 17/12/2026.
+Mis à jour le 18/12/2026.
 
 ## Décisions validées
 
@@ -32,6 +32,7 @@ Mis à jour le 17/12/2026.
 | 17/12/2026 | Zone de déplacement | Montpellier retiré (trop loin). Déplacements : Pays basque, Île-de-France, Bordeaux et Toulouse ; à distance partout en France. Remplace la décision du 24/11/2026 sur ce point. |
 | 17/12/2026 | Réalisation IA anonymisée | Carte « Boutique de vêtements en ligne · Indépendante · Bayonne » : réglages de ChatGPT (instructions, préférences de réponse, paramètres), puis conseil régulier. Cliente anonymisée pour le moment. Visuel maison : 01-branding/illustrations/ia-boutique-vetements.html. Les entrepreneurs individuels qui achètent pour leur activité sont des professionnels : pas d'offre aux particuliers pour l'instant. |
 | 17/12/2026 | Réalisations : clients d'abord | Le carrousel ne montre que les clients réels. Les 7 projets de démonstration sont rangés derrière le bouton « Voir les projets de démonstration (7) », avec la mention qu'aucun n'a été commandé par un client. |
+| 18/12/2026 | Réservation Calendly | Lien simple (pas d'intégration, donc pas de cookies) vers calendly.com/robin-borreil-web/15min : dans le message de confirmation du formulaire et dans le bloc Contact du pied de page. Le bouton principal reste « Être rappelé (15 min) ». Calendly ajouté à la page de confidentialité et au registre RGPD. |
 
 ## Avancement
 
