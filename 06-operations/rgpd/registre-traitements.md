@@ -24,6 +24,21 @@ Ce registre est exigé par l'article 30 du RGPD. Il est interne : on ne le publi
 | Durée de conservation | 3 ans après le dernier contact de la personne, puis suppression |
 | Sécurité | HTTPS, aucun stockage sur le site, boîte mail protégée par mot de passe unique et double authentification |
 
+### 1 bis. Prospection B2B (entreprises que je contacte)
+
+| Rubrique | Contenu |
+| --- | --- |
+| Finalité | Contacter des entreprises locales susceptibles d'être intéressées par mes offres (appel, visite, e-mail professionnel) |
+| Base légale | Intérêt légitime (art. 6.1.f) : prospection d'entreprises sur une offre en rapport avec leur activité |
+| Personnes concernées | Dirigeants d'entreprises et entrepreneurs individuels |
+| Données | Nom ou dénomination, nom commercial, activité, commune, date de création, statut du contact, notes d'échange. Aucune donnée personnelle hors activité professionnelle |
+| Source | Données publiques : annuaire des entreprises (recherche-entreprises.api.gouv.fr), Google Maps, sites des entreprises |
+| Destinataires | Robin Borreil uniquement |
+| Outil | Tableau « Prospects BAB » (Claude, Anthropic) |
+| Information des personnes | Au premier contact : qui je suis, d'où vient leur coordonnée, droit de s'opposer à tout moment |
+| Durée de conservation | 3 ans après le dernier contact ; suppression immédiate en cas d'opposition |
+| Sécurité | Accès réservé, tableau non partagé |
+
 ### 2. Gestion des clients (devis, missions, abonnements)
 
 | Rubrique | Contenu |
