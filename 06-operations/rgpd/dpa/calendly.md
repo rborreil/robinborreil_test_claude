@@ -1,7 +1,7 @@
 # Calendly — accord de traitement des données (DPA)
 
 - Prestataire : Calendly LLC (Buford, Géorgie, États-Unis), sous-traitant.
-- Usage : réservation en ligne de l'appel de 15 min (calendly.com/robin-borreil-web/15min).
+- Usage : réservation en ligne de l'appel de 15 min (calendly.com/robin-borreil/15min).
 - Texte de référence : https://calendly.com/dpa — version en vigueur au 1er juin 2026, consultée le 18/12/2026.
 - Signature : aucune signature séparée. Le DPA est intégré aux conditions client de Calendly et réputé accepté avec elles.
 - Transferts hors UE : cadre UE–États-Unis de protection des données (Data Privacy Framework), auquel Calendly est auto-certifié. En secours, clauses contractuelles types de la Commission européenne (module 2).
