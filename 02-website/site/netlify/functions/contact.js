@@ -74,6 +74,14 @@ exports.handler = async (event) => {
     <table style="font-family:sans-serif;font-size:14px;border-collapse:collapse">${lignes}</table>
     <p style="font-family:sans-serif;font-size:12px;color:#5A5A66">Consentement donné dans le formulaire. Données à supprimer 3 ans après le dernier contact.</p>`;
 
+  // Diagnostic : une variable manquante est la cause la plus fréquente d'échec.
+  const requises = ["SMTP_HOST", "SMTP_USER", "SMTP_PASS", "MAIL_FROM", "MAIL_TO"];
+  const manquantes = requises.filter((k) => !process.env[k]);
+  if (manquantes.length) {
+    console.error("Variables d'environnement manquantes :", manquantes.join(", "));
+    return json(500, { ok: false, error: "Envoi impossible." });
+  }
+
   const transporter = nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT || 465),
@@ -91,7 +99,8 @@ exports.handler = async (event) => {
     });
     return json(200, { ok: true });
   } catch (err) {
-    console.error("Envoi impossible :", err && err.message);
+    // Le code (EAUTH, ECONNECTION, EENVELOPE…) dit si c'est le mot de passe, le serveur ou l'expéditeur.
+    console.error("Envoi impossible :", err && err.code, err && err.message);
     return json(500, { ok: false, error: "Envoi impossible." });
   }
 };
