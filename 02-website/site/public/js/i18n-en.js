@@ -17,6 +17,7 @@ window.RB_EN = {
   "Réserver un créneau": "Book a slot",
   "Vous préférez choisir votre créneau ?": "Prefer to pick your own time?",
   "Réservez directement": "Book directly",
+  "Portrait illustré de Robin Borreil": "Illustrated portrait of Robin Borreil",
   "Organisme de formation · Paris": "Training organisation · Paris",
   "Vitrine du restaurant La Canaillerie, à Anglet": "Shopfront of La Canaillerie restaurant in Anglet",
   "J'ai pris connaissance de l'utilisation de mes données, décrite ci-dessous.": "I have read how my data is used, as described below.",
